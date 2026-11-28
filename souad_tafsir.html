@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>روضة أحكام القرآن — الملخص التفاعلي وبنك الأسئلة (الأعراف – الكهف)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+  :root {
+    --font-scale: 1;
+    --em-deep: #022c22;
+    --em-main: #065f46;
+    --em-mid: #059669;
+    --em-soft: #ecfdf5;
+    --em-border: #a7f3d0;
+    --gold-deep: #78350f;
+    --gold-main: #b45309;
+    --gold-soft: #fffbeb;
+    --gold-border: #fcd34d;
+    --bg-page: #f7fbf9;
+    --bg-card: #ffffff;
+    --ink: #0f172a;
+    --muted: #334155;
+    --border-soft: #d1fae5;
+  }
+
+  html.dark {
+    --em-deep: #a7f3d0;
+    --em-main: #34d399;
+    --em-mid: #10b981;
+    --em-soft: #062c22;
+    --em-border: #065f46;
+    --gold-deep: #fde68a;
+    --gold-main: #f59e0b;
+    --gold-soft: #2a1d06;
+    --gold-border: #92400e;
+    --bg-page: #0b1215;
+    --bg-card: #111c21;
+    --ink: #f1f5f9;
+    --muted: #cbd5e1;
+    --border-soft: #1e3a34;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    font-size: 16.5px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Cairo', 'Noto Sans Arabic', sans-serif;
+    background: var(--bg-page);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.8;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .font-amiri {
+    font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+  }
+
+  /* Hero */
+  .hero-banner {
+    position: relative;
+    border-radius: 26px;
+    overflow: hidden;
+    background: linear-gradient(125deg, #022c22 0%, #065f46 55%, #78350f 100%);
+    border: 2px solid rgba(251, 191, 36, 0.55);
+    box-shadow: 0 20px 45px -18px rgba(2, 44, 34, 0.45);
+  }
+
+  /* Sticky Glass Bar */
+  .glass-bar {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 10px 28px -12px rgba(2, 44, 34, 0.14);
+  }
+  html.dark .glass-bar {
+    background: rgba(17, 28, 33, 0.94);
+    border-color: #26423d;
+    box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Chapter Cards */
+  .chapter-card {
+    background: var(--bg-card);
+    border-radius: 20px;
+    border: 1.5px solid var(--border-soft);
+    box-shadow: 0 8px 24px -14px rgba(2, 44, 34, 0.12);
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .chapter-card.gold-card {
+    border-color: #fde68a;
+  }
+  html.dark .chapter-card.gold-card {
+    border-color: #78350f;
+  }
+  .chapter-card.studied {
+    border-color: #10b981 !important;
+  }
+  .chapter-title { color: var(--em-deep); }
+  .chapter-card.gold-card .chapter-title { color: var(--gold-deep); }
+  .chapter-meta { color: var(--muted); }
+
+  /* Study Button */
+  .study-btn {
+    background: var(--em-soft);
+    color: var(--em-deep);
+    border-color: var(--em-border);
+  }
+  .study-btn.done {
+    background: #059669;
+    color: #ffffff;
+    border-color: #059669;
+  }
+  .chevron-icon {
+    background: var(--em-soft);
+    color: var(--em-deep);
+  }
+  .chevron-icon.rotated {
+    transform: rotate(180deg);
+  }
+
+  /* Content inside Chapter Body */
+  .issue {
+    border: 1px solid #d1fae5;
+    border-radius: 16px;
+    padding: 1rem 1.15rem;
+    margin-bottom: 1rem;
+    background: #fbfffe;
+  }
+  html.dark .issue {
+    background: #0d171c;
+    border-color: #1e3a34;
+  }
+
+  .issue h3 {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--em-deep);
+    margin: 0 0 0.65rem 0;
+    padding-bottom: 0.45rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  html.dark .issue h3 {
+    border-bottom-color: #243b42;
+  }
+
+  .ayah {
+    font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+    font-size: 1.32rem;
+    font-weight: 700;
+    line-height: 2;
+    color: #022c22;
+    background: #ecfdf5;
+    border-inline-start: 4px solid #059669;
+    border-radius: 10px;
+    padding: 0.65rem 1rem;
+    margin: 0 0 0.75rem 0;
+  }
+  html.dark .ayah {
+    color: #d1fae5;
+    background: #072b22;
+    border-inline-start-color: #10b981;
+  }
+
+  .rajih {
+    background: #fffbeb;
+    border-inline-start: 4px solid #d97706;
+    border-radius: 10px;
+    padding: 0.65rem 1rem;
+    margin: 0.75rem 0 0.25rem 0;
+    font-size: 1rem;
+    color: #1c1917;
+  }
+  .rajih strong { color: #92400e; }
+  html.dark .rajih {
+    background: #2b1d07;
+    border-inline-start-color: #f59e0b;
+    color: #fef3c7;
+  }
+  html.dark .rajih strong { color: #fcd34d; }
+
+  .issue p {
+    margin: 0 0 0.6rem 0;
+    font-size: 1.04rem;
+    line-height: 1.85;
+    color: var(--ink);
+  }
+
+  ul.clean-ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.4rem 0 0.65rem 0;
+  }
+  ul.clean-ul li {
+    position: relative;
+    padding-inline-start: 1.2rem;
+    margin-bottom: 0.5rem;
+    font-size: 1.03rem;
+    line-height: 1.82;
+    color: var(--ink);
+  }
+  ul.clean-ul li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.72rem;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--em-mid);
+  }
+
+  .issue strong {
+    font-weight: 800;
+    color: #020617;
+  }
+  html.dark .issue strong {
+    color: #ffffff;
+  }
+
+  /* Tables */
+  .issue table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.75rem 0;
+    font-size: 0.96rem;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .issue th {
+    background: #064e3b;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: start;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid #064e3b;
+  }
+  .issue td {
+    padding: 0.65rem 0.8rem;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+    color: var(--ink);
+  }
+  .issue tbody tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+  html.dark .issue th {
+    background: #065f46;
+    border-color: #047857;
+  }
+  html.dark .issue td {
+    border-color: #243b42;
+  }
+  html.dark .issue tbody tr:nth-child(even) td {
+    background: #132229;
+  }
+
+  /* Pills & Tabs */
+  .main-tab {
+    background: var(--bg-card);
+    color: var(--ink);
+    border: 1.5px solid #cbd5e1;
+  }
+  html.dark .main-tab {
+    border-color: #2a4640;
+  }
+  .main-tab.active {
+    background: linear-gradient(135deg, #065f46, #047857);
+    color: #ffffff;
+    border-color: #047857;
+    box-shadow: 0 8px 20px -8px rgba(4, 120, 87, 0.55);
+  }
+
+  .filter-pill {
+    background: var(--bg-card);
+    color: var(--muted);
+    border: 1px solid #cbd5e1;
+  }
+  html.dark .filter-pill {
+    border-color: #2a4640;
+  }
+  .filter-pill.active {
+    background: #065f46;
+    color: #ffffff;
+    border-color: #065f46;
+  }
+  .filter-pill.active-gold {
+    background: #b45309;
+    color: #ffffff;
+    border-color: #b45309;
+  }
+
+  /* Quiz Cards & High-Contrast Option Colors */
+  .quiz-card {
+    background: var(--bg-card);
+    border: 1.5px solid #cbd5e1;
+    border-radius: 18px;
+    padding: 1.15rem 1.25rem;
+    box-shadow: 0 6px 20px -12px rgba(2, 44, 34, 0.14);
+  }
+  html.dark .quiz-card {
+    border-color: #26423d;
+  }
+
+  .opt-btn {
+    width: 100%;
+    text-align: start;
+    padding: 0.72rem 1rem;
+    border-radius: 12px;
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    font-weight: 600;
+    font-size: 0.98rem;
+    transition: all 0.16s ease;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: #059669;
+    background: #ecfdf5;
+  }
+  html.dark .opt-btn {
+    background: #16242b;
+    border-color: #2d4a52;
+    color: #f1f5f9;
+  }
+  html.dark .opt-btn:hover:not(:disabled) {
+    border-color: #34d399;
+    background: #0b2e26;
+  }
+
+  .opt-btn.correct {
+    background: #dcfce7 !important;
+    border-color: #16a34a !important;
+    color: #14532d !important;
+    font-weight: 800;
+  }
+  html.dark .opt-btn.correct {
+    background: #064e3b !important;
+    border-color: #34d399 !important;
+    color: #ecfdf5 !important;
+  }
+
+  .opt-btn.wrong {
+    background: #fee2e2 !important;
+    border-color: #dc2626 !important;
+    color: #7f1d1d !important;
+    font-weight: 800;
+  }
+  html.dark .opt-btn.wrong {
+    background: #450a0a !important;
+    border-color: #f87171 !important;
+    color: #fee2e2 !important;
+  }
+
+  .exp-box {
+    margin-top: 0.8rem;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    background: #ecfdf5;
+    border-inline-start: 4px solid #059669;
+    color: #064e3b;
+    font-size: 0.96rem;
+    font-weight: 600;
+  }
+  html.dark .exp-box {
+    background: #072b22;
+    border-inline-start-color: #34d399;
+    color: #d1fae5;
+  }
+
+  .essay-ans {
+    margin-top: 0.8rem;
+    padding: 0.85rem 1.05rem;
+    border-radius: 12px;
+    background: #fffbeb;
+    border-inline-start: 4px solid #d97706;
+    color: #1c1917;
+    font-size: 0.98rem;
+    line-height: 1.85;
+    white-space: pre-line;
+  }
+  html.dark .essay-ans {
+    background: #2b1d07;
+    border-inline-start-color: #f59e0b;
+    color: #fef3c7;
+  }
+
+  .search-input {
+    background: var(--bg-card);
+    color: var(--ink);
+    border: 1.5px solid #cbd5e1;
+  }
+  html.dark .search-input {
+    background: #0d171c;
+    border-color: #2a4640;
+    color: #f1f5f9;
+  }
+</style>
+</head>
+<body class="pb-16">
+
+  <div class="max-w-5xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
+
+    <!-- HERO BANNER -->
+    <header class="hero-banner p-6 sm:p-8 mb-5 text-white">
+      <svg class="absolute inset-0 w-full h-full opacity-10 pointer-events-none" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="islamicStar" width="80" height="80" patternUnits="userSpaceOnUse">
+            <path d="M40 4 L50 30 L76 40 L50 50 L40 76 L30 50 L4 40 L30 30 Z" fill="none" stroke="#fde68a" stroke-width="1.2"/>
+            <circle cx="40" cy="40" r="10" fill="none" stroke="#a7f3d0" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="800" height="320" fill="url(#islamicStar)"/>
+      </svg>
+
+      <div class="relative z-10">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold bg-white/15 border border-amber-300/60 text-amber-100">
+            مقرر تفسير آيات الأحكام · الفرقة الثانية
+          </span>
+          <span class="px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold bg-white/15 border border-emerald-300/50 text-emerald-100">
+            12 سورة · 105 سؤال محلول
+          </span>
+        </div>
+
+        <h1 class="font-amiri text-3xl sm:text-4xl font-bold leading-snug mb-3 text-white">
+          روضة أحكام القرآن — الشرح التفاعلي وبنك الأسئلة
+        </h1>
+        <p class="text-sm sm:text-base text-emerald-50/95 max-w-3xl leading-relaxed mb-5">
+          ملخص شامل ومنظّم لمنهج تفسير آيات الأحكام للإمام الكيا الهراسي من سورة الأعراف حتى ختام سورة الكهف، يشمل الآيات القرآنية، والخلافات الفقهية والأصولية، والقول الراجح، مع بنك أسئلة تفاعلي مقسّم ومحلول بالكامل.
+        </p>
+
+        <!-- Study Progress Bar -->
+        <div class="bg-black/25 backdrop-blur-sm rounded-2xl p-3.5 border border-white/15 max-w-xl">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-1.5">
+            <span class="text-amber-200">تقدم المذاكرة</span>
+            <span id="progressText" class="text-white">0 / 13 قسم (0%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-white/20 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-gradient-to-l from-amber-400 to-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- STICKY CONTROL BAR -->
+    <div class="glass-bar sticky top-2 z-30 rounded-2xl p-3 mb-5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Main Mode Tabs -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button type="button" id="tabSummaryBtn" class="main-tab active px-4 py-2 rounded-xl text-sm font-extrabold transition">
+          شرح المنهج (13 قسمًا)
+        </button>
+        <button type="button" id="tabQuizBtn" class="main-tab px-4 py-2 rounded-xl text-sm font-extrabold transition">
+          بنك الأسئلة المحلولة (105)
+        </button>
+      </div>
+
+      <!-- Font Zoom & Dark/Light Mode -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-300 dark:border-slate-700">
+          <button type="button" id="fontDecBtn" title="تصغير الخط" class="px-2.5 py-1 rounded-lg text-sm font-extrabold bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 hover:bg-emerald-50 transition">أ-</button>
+          <button type="button" id="fontResetBtn" title="الحجم الافتراضي" class="px-2 py-1 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-200">100%</button>
+          <button type="button" id="fontIncBtn" title="تكبير الخط" class="px-2.5 py-1 rounded-lg text-sm font-extrabold bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 hover:bg-emerald-50 transition">أ+</button>
+        </div>
+
+        <button type="button" id="themeToggleBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-amber-300 border border-slate-700 hover:bg-slate-800 transition">
+          🌙 ليلي
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 1: SUMMARY VIEW ==================== -->
+    <section id="summaryView">
+      <!-- Search & Filter -->
+      <div class="flex flex-col sm:flex-row gap-3 mb-4">
+        <input id="searchInput" type="search" placeholder="ابحث عن سورة، مسألة، حكم فقهي، أو عالم (مثل: الجعالة، حيض الحامل، القراءة خلف الإمام)..." class="search-input flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="expandAllBtn" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white hover:bg-emerald-800 transition">فتح الكل</button>
+          <button type="button" id="collapseAllBtn" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-300 transition">طي الكل</button>
+        </div>
+      </div>
+
+      <!-- Group Filters -->
+      <div class="flex flex-wrap items-center gap-2 mb-5" id="groupFilters">
+        <button type="button" class="filter-pill active px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition" data-group="all">الكل (13)</button>
+        <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition" data-group="g1">المقدمة · الأعراف · الأنفال · التوبة</button>
+        <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition" data-group="g2">يونس · هود · يوسف</button>
+        <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition" data-group="g3">الرعد · إبراهيم · الحجر</button>
+        <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition" data-group="g4">النحل · الإسراء · الكهف</button>
+      </div>
+
+      <!-- Chapters Container -->
+      <div id="chaptersList" class="space-y-4">
+        
+    <article class="chapter-card emerald-card" data-id="intro" data-group="g1">
+      <div class="chapter-header flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer select-none" data-toggle="intro">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <span class="w-10 h-10 rounded-xl bg-emerald-800 text-white font-bold flex items-center justify-center shrink-0 text-base shadow-sm">م</span>
+          <div class="min-w-0">
+            <h2 class="chapter-title text-lg sm:text-xl font-extrabold leading-snug">المقدمة: الإمام الكيا الهراسي وكتابه «أحكام القرآن»</h2>
+            <span class="chapter-meta text-xs sm:text-sm font-semibold opacity-80">الكتاب الأصلي: ص 3 – 16</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="study-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition" data-study="intro">
+            تمت المذاكرة
+          </button>
+          <span class="chevron-icon w-8 h-8 rounded-lg flex items-center justify-center font-bold text-lg transition-transform" data-chevron="intro">▾</span>
+        </div>
+      </div>
+      <div class="chapter-body px-4 sm:px-6 pb-5 pt-1 " data-body="intro">
+        <div class="issue">
+      <h3>التعريف بالمؤلف: نشأته، مكانته، شيوخه وتلاميذه، مؤلفاته، ووفاته</h3>
+      <ul class="clean-ul">
+        <li><strong>اسمه ولقبه:</strong> أبو الحسن علي بن محمد بن علي الطبري، الملقب بـ «عماد الدين»، المعروف بـ <strong>الكيا الهراسي</strong> (و«الكيا» بالعجمية: الكبير القدر المقدم بين الناس).</li>
+        <li><strong>مولده ونشأته:</strong> وُلد في 5 ذي القعدة سنة <strong>450هـ</strong> بطبرستان، وتفقه بها، ثم رحل إلى نيسابور في الثامنة عشرة فلزم <strong>إمام الحرمين الجويني</strong> حتى صار من أبرز تلاميذه (مع الغزالي والخوافي)، وكان الجويني يقول فيهم: «التحقيق للخوافي، والجريان للغزالي، والبيان للكيا». درّس ببيهق ثم تولى التدريس <strong>بالمدرسة النظامية ببغداد</strong> سنة 493هـ حتى وفاته.</li>
+        <li><strong>محنته وبراءته:</strong> أُشيع عنه أنه باطني فحبسه السلطان محمد وعزله، ثم ثبتت براءته وأن الاشتباه جاء من توافق لقبه مع لقب ابن الصباح الإسماعيلي.</li>
+        <li><strong>أهم شيوخه:</strong> إمام الحرمين الجويني (ت 478هـ)، أبو علي الصفار، زيد بن صالح الآملي. <strong>أهم تلاميذه:</strong> الحافظ أبو طاهر السلفي، سعد الخير الأنصاري، ابن برهان، أبو منصور البزار.</li>
+        <li><strong>أشهر مؤلفاته:</strong> أحكام القرآن، شفاء المسترشدين في مباحث المجتهدين، نقض مفردات الإمام أحمد، لوامع الدلائل، التعليق في أصول الفقه، أصول الدين، المصنف في الروايات.</li>
+        <li><strong>وفاته:</strong> تُوفي ببغداد في أول المحرم سنة <strong>504هـ</strong> عن عمر ناهز 54 سنة.</li>
+      </ul>
+    </div>
+
+    <div class="issue">
+      <h3>كتاب «أحكام القرآن»: سبب تأليفه، منهجه، مصادره، وتأثيره</h3>
+      <ul class="clean-ul">
+        <li><strong>أسباب التأليف (3):</strong> (1) قناعته بأن مذهب الإمام الشافعي أسدّ المذاهب وأقومها وتطبيقه على كتاب الله. (2) الرد على من عجز عن إدراك طرق استنباط الشافعي. (3) تهذيب أقوال المفسرين التي تجاوزت حد البيان بين التطويل والتقصير.</li>
+        <li><strong>منهجه:</strong> يرتّب آيات الأحكام على ترتيب المصحف الشريف، يميل إلى الاختصار وتوقّي التطويل، وينتصر لمذهب الشافعي ويردّ بقوة على مخالفيه (كالجصاص والقاضي إسماعيل).</li>
+        <li><strong>مصادره الخمسة:</strong> أحكام القرآن للجصاص (يسميه الرازي)، أحكام القرآن ومعاني القرآن لإسماعيل الأزدي، الرسالة للشافعي، السير الكبير للشيباني.</li>
+        <li><strong>تأثيره:</strong> نقل عنه واستفاد منه القرطبي في «الجامع»، والسيوطي في «الإكليل»، وابن الفرس وغيرهم.</li>
+      </ul>
+    </div>
+      </div>
+    </article>
+
+    <article class="chapter-card emerald-card" data-id="s-araf" data-group="g1">
+      <div class="chapter-header flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer select-none" data-toggle="s-araf">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <span class="w-10 h-10 rounded-xl bg-emerald-800 text-white font-bold flex items-center justify-center shrink-0 text-base shadow-sm">1</span>
+          <div class="min-w-0">
+            <h2 class="chapter-title text-lg sm:text-xl font-extrabold leading-snug">أولاً: سورة الأعراف</h2>
+            <span class="chapter-meta text-xs sm:text-sm font-semibold opacity-80">الكتاب الأصلي: ص 17 – 47</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="study-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition" data-study="s-araf">
+            تمت المذاكرة
+          </button>
+          <span class="chevron-icon w-8 h-8 rounded-lg flex items-center justify-center font-bold text-lg transition-transform" data-chevron="s-araf">▾</span>
+        </div>
+      </div>
+      <div class="chapter-body px-4 sm:px-6 pb-5 pt-1 " data-body="s-araf">
+        <div class="issue">
+      <h3>1. معنى المباح ودخوله تحت الأمر (الأعراف: 3)</h3>
+      <div class="ayah">﴿اتَّبِعُوا مَا أُنزِلَ إِلَيْكُم مِّن رَّبِّكُمْ﴾</div>
+      <ul class="clean-ul">
+        <li><strong>تعريف المباح:</strong> كل فعل مأذون فيه لفاعله، لا ثواب على فعله ولا عقاب في تركه.</li>
+        <li><strong>الإشكال والجواب:</strong> لما كان المباح من جملة ما أُنزل، يُتوهّم دخوله تحت الأمر؛ وأجاب الكيا بأن الواجب هو <strong>اعتقاد إباحته وتمييزه عن المعاصي</strong>، لا إلزام فعله.</li>
+        <li><strong>أقسام ما أُنزل:</strong> ينقسم إلى ما يتعلق بالتلاوة (القرآن) وإلى ما يتعلق بالأحكام دون التلاوة (السنة)، والكل من عند الله؛ وفيه رد على من منع نسخ القرآن بالسنة.</li>
+      </ul>
+    </div>
+
+    <div class="issue">
+      <h3>2. الإنعام بإنزال اللباس وحكم ستر العورة (الأعراف: 26–27)</h3>
+      <div class="ayah">﴿يَا بَنِي آدَمَ قَدْ أَنزَلْنَا عَلَيْكُمْ لِبَاسًا يُوَارِي سَوْآتِكُمْ وَرِيشًا﴾</div>
+      <ul class="clean-ul">
+        <li><strong>القول الأول (علي بن موسى القمي والجصاص والقرطبي):</strong> الآية تدل على <strong>وجوب ستر العورة</strong> بدليلين: قوله «يواري سوآتكم»، والتحذير من نزع اللباس في الآية التالية.</li>
+        <li><strong>القول الثاني (اختيار الكيا):</strong> الآية سيقت <strong>للإنعام فقط</strong>، والآية التالية للتحذير من زوال النعمة، فضلاً عن أن <strong>شرع من قبلنا ليس شرعاً لنا</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="issue">
+      <h3>3. أخذ الزينة عند كل مسجد وهل ستر العورة شرط لصحة الصلاة؟ (الأعراف: 31)</h3>
+      <div class="ayah">﴿يَا بَنِي آدَمَ خُذُوا زِينَتَكُمْ عِندَ كُلِّ مَسْجِدٍ﴾</div>
+      <ul class="clean-ul">
+        <li><strong>دلالة الآية:</strong> ظاهرها تعظيم المسجد والفعل الواقع فيه (وهو الصلاة لأنها تعم كل مسجد بخلاف الطواف). والقدر الساتر للعورة واجب وما زاد عليه غير واجب.</li>
+        <li><strong>حكم ستر العورة في الصلاة:</strong> عند <strong>الجمهور (الشافعي وأبي حنيفة وأحمد)</strong> ستر العورة <strong>شرط لصحة الصلاة</strong> (للرجل ما بين السرة والركبة). وعند <strong>مالك</strong> هو فرض إسلامي عام وليس شرطاً لصحة الصلاة، واحتج بأن الآية نزلت في الطواف وبحديث بهز بن حكيم؛ وردّ الكيا بأن العبرة بعموم اللفظ لا بخصوص السبب، وبحديث عائشة: «لا تُقبل صلاة امرأة (حائض) إلا بخمار»، وبأن الستر في الخلوة يخالف حال الصلاة.</li>
+      </ul>
+    </div>
+
+    <div class="issue">
+      <h3>4. الأكل والشرب من غير إسراف (الأعراف: 31)</h3>
+      <div class="ayah">﴿وَكُلُوا وَاشْرَبُوا وَلَا تُسْرِفُوا إِنَّهُ لَا يُحِبُّ الْمُسْرِفِينَ﴾</div>
+      <p>الأمر يقتضي <strong>الإباحة</strong> لسد الجوع والظمأ، و<strong>الوجوب</strong> إذا خشي الضعف عن أداء الواجبات (كالمنهي عنه في الوصال)، ويشمل كل مأكول ومشروب إلا ما حظره دليل. و<strong>الإسراف</strong> مجاوزة الحد (إلى الحرام أو التبذير أو الأكل فوق الشبع)، ونقيضه <strong>الإقتار</strong> (التضييق)، والمشروع هو التوسط والاعتدال.</p>
+    </div>
+
+    <div class="issue">
+      <h3>5. لفظة «الفواحش» بين العموم والخصوص (الأعراف: 33)</h3>
+      <div class="ayah">﴿قُلْ إِنَّمَا حَرَّمَ رَبِّيَ الْفَوَاحِشَ مَا ظَهَرَ مِنْهَا وَمَا بَطَنَ وَالْإِثْمَ وَالْبَغْيَ بِغَيْرِ الْحَقِّ﴾</div>
+      <p>الفواحش لغةً: كل قبيح بولغ في قبحه. ولما عطف عليها الإثم والبغي لم تُحمل على العموم؛ فقيل: الفواحش <strong>الزنا</strong>، والإثم <strong>الخمر</strong>، والبغي <strong>التطاول على الناس</strong>. وقيل: الفواحش <strong>الكبائر</strong>، والإثم <strong>الصغائر</strong>، والبغي مجاوزة الحد؛ وبذلك جمعت الآية المحرمات وحرمت القول على الله بلا علم.</p>
+    </div>
+
+    <div class="issue">
+      <h3>6. أولوية الدعاء بين الإظهار والإخفاء وحكم التأمين (الأعراف: 55)</h3>
+      <div class="ayah">﴿ادْعُوا رَبَّكُمْ تَضَرُّعًا وَخُفْيَةً﴾</div>
+      <p>تدل على <strong>استحباب إخفاء الدعاء</strong> لأنه أبعد عن الرياء (لحديث أبي موسى: «إنكم لا تدعون أصمّ ولا غائباً»). واستدل الحنفية بها على إخفاء «آمين» لأنها دعاء؛ وأجاب الكيا بأن الدعاء خارج الصلاة الجهرية الأفضل فيه الإسرار، أما في <strong>صلاة الجماعة الجهرية</strong> فإشهار القراءة شعار ظاهر والتأمين تابع لها فالجهر به أفضل.</p>
+    </div>
+
+    <div class="issue">
+      <h3>7. الأمر بالعفو ومداراة الناس وحكم «وأعرض عن الجاهلين» (الأعراف: 199)</h3>
+      <div class="ayah">﴿خُذِ الْعَفْوَ وَأْمُرْ بِالْعُرْفِ وَأَعْرِضْ عَنِ الْجَاهِلِينَ﴾</div>
+      <ul class="clean-ul">
+        <li><strong>المراد بـ «خذ العفو» (3 أقوال):</strong> (1) التسهيل وقبول ما سهل من أخلاق الناس وترك الاستقصاء (اختيار الكيا). (2) الفضل من أموال الناس ونسخته الزكاة (ابن عباس). (3) الاحتمال وترك العقوبة ونسخ بآية القتال.</li>
+        <li><strong>«وأعرض عن الجاهلين»:</strong> قيل محكمة في ترك مخاوضتهم بالباطل، وقيل منسوخة بآية القتال.</li>
+      </ul>
+    </div>
+
+    <div class="issue">
+      <h3>8. اختلاف الفقهاء في القراءة خلف الإمام والإنصات (الأعراف: 204)</h3>
+      <div class="ayah">﴿وَإِذَا قُرِئَ الْقُرْآنُ فَاسْتَمِعُوا لَهُ وَأَنصِتُوا لَعَلَّكُمْ تُرْحَمُونَ﴾</div>
+      <table>
+        <thead><tr><th style="width:28%;">المذهب / القائل</th><th style="width:72%;">الحكم في القراءة خلف الإمام</th></tr></thead>
+        <tbody>
+          <tr><td><strong>أبو حنيفة والثوري</strong></td><td>لا يقرأ المأموم خلف الإمام مطلقاً، لا في الجهرية ولا في السرية.</td></tr>
+          <tr><td><strong>مالك (وقول للشافعي رواه المزني)</strong></td><td>يقرأ في الصلاة السرية ولا يقرأ في الجهرية.</td></tr>
+          <tr><td><strong>الشافعي (رواية البويطي)</strong></td><td>يقرأ الفاتحة وسورة في السرية، ويقرأ الفاتحة فقط في الجهرية.</td></tr>
+          <tr><td><strong>ترجيح الكيا الهراسي</strong></td><td>الآية ليست نصاً في منع القراءة بل نزلت لمنع اللغط والشغب؛ وتلزم المأموم القراءة خلف الإمام (يتحرى سكتة الإمام، فإن تعذر قرأ سراً ولا يتركها بحال).</td></tr>
+        </tbody>
+      </table>
+    </div>
+      </div>
+    </article>
+
+    <article class="chapter-card emerald-card" data-id="s-anfal" data-group="g1">
+      <div class="chapter-header flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer select-none" data-toggle="s-anfal">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <span class="w-10 h-10 rounded-xl bg-emerald-800 text-white font-bold flex items-center justify-center shrink-0 text-base shadow-sm">2</span>
+          <div class="min-w-0">
+            <h2 class="chapter-title text-lg sm:text-xl font-extrabold leading-snug">ثانياً: سورة الأنفال</h2>
+            <span class="chapter-meta text-xs sm:text-sm font-semibold opacity-80">الكتاب الأصلي: ص 48 – 102</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="study-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition" data-study="s-anfal">
+            تمت المذاكرة
+          </button>
+          <span class="chevron-icon w-8 h-8 rounded-lg flex items-center justify-center font-bold text-lg transition-transform" data-chevron="s-anfal">▾</span>
+        </div>
+      </div>
+      <div class="chapter-body px-4 sm:px-6 pb-5 pt-1 hidden" data-body="s-anfal">
+        <div class="issue">
+      <h3>1. المراد بالأنفال، الفرق بينها وبين الغنيمة والفيء، وسبب النزول (الأنفال: 1)</h3>
+      <div class="ayah">﴿يَسْأَلُونَكَ عَنِ الْأَنفَالِ قُلِ الْأَنفَالُ لِلَّهِ وَالرَّسُولِ﴾</div>
+      <ul class="clean-ul">
+        <li><strong>الفروق:</strong> <strong>النفل</strong> الزيادة على القدر المستحق (ما ينفّله الإمام للسرايا تحريضاً على القتال قبل إحراز الغنيمة، وبعد إحرازها لا ينفّل إلا من الخمس). <strong>الغنيمة:</strong> ما أُخذ من الكفار بقتال. <strong>الفيء:</strong> ما أُخذ بغير قتال كالجزية والخراج. وسميت الغنيمة نافلة لأنها زيادة أُحلت لهذه الأمة بعد أن كانت محرمة على من قبلها.</li>
+        <li><strong>أسباب النزول (4 روايات):</strong> قول النبي ﷺ يوم بدر «من قتل قتيلاً فله كذا» (الأرجح)، وطلب سعد بن أبي وقاص السيف، واختلاف الصحابة يوم بدر (رواية عبادة)، وسؤالهم قسمة الغنيمة (ابن عباس).</li>
+        <li><strong>هل السؤال استعطاء أم استعلام؟</strong> ذهب الكيا إلى أنه <strong>سؤال استعطاء</strong> بدليل سياق النزاع ﴿فَاتَّقُوا اللَّهَ وَأَصْلِحُوا ذَاتَ بَيْنِكُمْ﴾، وذهب الأكثرون إلى أنه استعلام لتعدّيه بـ «عن».</li>
+      </ul>
+    </div>
+
+    <div class="issue">
+      <h3>2. حكم الفرار من الزحف وعدده (الأنفال: 16، 65–66)</h3>
+      <div class="ayah">﴿وَمَن يُوَلِّهِمْ يَوْمَئِذٍ دُبُرَهُ إِلَّا مُتَحَرِّفًا لِّقِتَالٍ أَوْ مُتَحَيِّزًا إِلَىٰ فِئَةٍ...﴾</div>
+      <ul class="clean-ul">
+        <li><strong>الحكم:</strong> الفرار من الزحف محرم وكبيرة إلا للمتحرف لقتال أو المتحيز إلى فئة.</li>
+        <li><strong>هل يختص ببدر أم عام؟</strong> قال أبو نضرة وأبو سعيد: خاص بيوم بدر. وأيّد الكيا القول الثاني أنه <strong>عام باقٍ إلى يوم القيامة</strong>.</li>
+        <li><strong>العدد والتخفيف:</strong> فُرض أولاً ثبات الواحد لعشرة، ثم نُسخ تخفيفاً (لضعف النية لا ضعف الأبدان) إلى <strong>مثلي المؤمنين (1:2)</strong> فيجوز فرار الواحد من ثلاثة عند الشافعي. وقال محمد بن الحسن ومالك: إذا بلغ الجيش 12 ألفاً لم يجز لهم الفرار (وحمله الكيا على العرف لا الحكم الشرعي).</li>
+      </ul>
+    </div>
+
+    <div class="issue">
+      <h3>3. المراد بـ «حتى لا تكون فتنة» وقسمة الغنائم وسهم النبي ﷺ وذي القربى (الأنفال: 39، 41، 69)</h3>
+      <ul class="clean-ul">
+        <li><strong>الفتنة (الآية 39):</strong> قيل الشرك، وقيل البلاء بفتنة المؤمن عن دينه، وتدل على قتال الفئة الباغية لدفع الضرر لا جزاءً على الكفر.</li>
+        <li><strong>قسمة الغنائم (الآية 41):</strong> ناسخة لأول السورة؛ <strong>أربعة أخماس</strong> للغانمين (وليس في القرآن تفضيل للفارس على الراجل بل بالسنة)، و<strong>الخمس</strong> مقسم بين الأصناف. وذكر اسم الجلالة ﴿فَأَنَّ لِلَّهِ خُمُسَهُ﴾ استفتاح كلام عند الأكثرين (لا سهم مستقل للكعبة كما روي عن أبي العالية).</li>
+        <li><strong>سهم النبي ﷺ بعد وفاته وسهم ذي القربى:</strong> عند <strong>الشافعي</strong> يُقسم الخمس على <strong>أربعة أسهم</strong> (ذوو القربى من بني هاشم والمطلب، اليتامى، المساكين، ابن السبيل). وعند <strong>أبي حنيفة</strong> على <strong>ثلاثة أسهم</strong> (اليتامى والمساكين وابن السبيل، وسقط سهم ذي القربى بوفاته ﷺ وخالفه أبو يوسف).</li>
+        <li><strong>ما أُخذ تلصصاً دون إذن الإمام:</strong> اتفق العلماء أنه لا يُخمّس لأنه اختلاس لا غنيمة قهر وغلبة، ومال الكيا إلى أن ظاهر الآية يقتضي تخميس كل مغنوم.</li>
+      </ul>
+    </div>
+
+    <div class="issue">
+      <h3>4. الثبات والذكر، نقض العهد، الاستعداد، المسالمة، الأسرى، والهجرة (الأنفال: 45–75)</h3>
+      <ul class="clean-ul">
+        <li><strong>الثبات والذكر (الآية 45):</strong> أدبان عند اللقاء: الثبات وكثرة الذكر (باللسان والقلب بتذكر الثواب وعقاب الفرار ونعم الله، وهو ما اقتصر عليه الكيا).</li>
+        <li><strong>الناقضون للعهد والمشرفون عليه (الآيتان 57–58):</strong> التنكيل بالناقض زجر لغيره؛ ومن يُخشى غدره يُنبذ إليه عهده على سواء. ولم ينبذ النبي ﷺ لأهل مكة لأنهم نقضوا العهد فعلاً بمعاونة هذيل على خزاعة.</li>
+        <li><strong>الاستعداد والمسالمة (الآيتان 60–61):</strong> وجوب إعداد القوة ورباط الخيل. واختار الكيا أن آية المسالمة ﴿وَإِن جَنَحُوا لِلسَّلْمِ﴾ <strong>منسوخة</strong> بآية السيف عند القدرة على قهر العدو، وتجوز عند العجز ولو ببذل مال (كفعل النبي ﷺ يوم الأحزاب).</li>
+        <li><strong>الأسرى والإثخان وسبق الكتاب (الآيات 67–69):</strong> لا يجوز الأسر لنبي حتى يُثخن بالقتل لتحصل الهيبة؛ و<strong>سبق الكتاب</strong> قيل مغفرة الصغائر باجتناب الكبائر، وقيل لا مؤاخذة قبل النهي. والآية 69 تدل على <strong>جواز الأكل من الغنيمة قبل القسمة</strong> لإطلاق الإباحة.</li>
+        <li><strong>الهجرة وأولو الأرحام (الآيتان 72، 75):</strong> كانت الهجرة واجبة وزال وجوبها بفتح مكة («لا هجرة بعد الفتح»). و<strong>الولاية</strong> إما التوارث فنسخت بآية المواريث ﴿وَأُولُو الْأَرْحَامِ﴾، وإما النصرة في الدين فمحكمة.</li>
+      </ul>
+    </div>
+      </div>
+    </article>
+
+    <article class="chapter-card emerald-card" data-id="s-tawbah" data-group="g1">
+      <div class="chapter-header flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer select-none" data-toggle="s-tawbah">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <span class="w-10 h-10 rounded-xl bg-emerald-800 text-white font-bold flex items-center justify-center shrink-0 text-base shadow-sm">3</span>
+          <div class="min-w-0">
+            <h2 class="chapter-title text-lg sm:text-xl font-extrabold leading-snug">ثالثاً: سورة التوبة</h2>
+            <span class="chapter-meta text-xs sm:text-sm font-semibold opacity-80">الكتاب الأصلي: ص 103 – 145</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="study-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition" data-study="s-tawbah">
+            تمت المذاكرة
+          </button>
+          <span class="chevron-icon w-8 h-8 rounded-lg flex items-center justify-center font-bold text-lg transition-transform" data-chevron="s-tawbah">▾</span>
+        </div>
+      </div>
+      <div class="chapter-body px-4 sm:px-6 pb-5 pt-1 hidden" data-body="s-tawbah">
+        <div class="issue">
+      <h3>1. المراد بـ «يوم الحج الأكبر» (التوبة: 3)</h3>
+      <div class="ayah">﴿وَأَذَانٌ مِّنَ اللَّهِ وَرَسُولِهِ إِلَى النَّاسِ يَوْمَ الْحَجِّ الْأَكْبَرِ﴾</div>
+      <p>اختلف العلماء على <strong>ستة أقوال</strong>: (1) <strong>يوم عرفة</strong> (عمر والشافعي والجصاص لحديث «الحج عرفة»). (2) <strong>يوم النحر</strong> (علي في رواية وابن عمر والطبري وابن العربي والقرطبي وابن كثير وأكثر الفقهاء). (3) أيام الحج كلها (الثوري ومجاهد). (4) يوم حجة النبي ﷺ (ابن سيرين، ورده الجصاص). (5) القران والأصغر الإفراد (مجاهد). (6) الحج والأصغر العمرة (ابن عباس).</p>
+      <div class="rajih"><strong>القول الراجح:</strong> أنه <strong>يوم النحر (العاشر من ذي الحجة)</strong>؛ لحديث ابن عمر في البخاري أنه ﷺ وقف يوم النحر بين الجمرات وقال: «هذا يوم الحج الأكبر»، ولكثرة أفعال الحج فيه، وهو قول الجمهور.</div>
+    </div>
+
+    <div class="issue">
+      <h3>2. حكم دخول الكفار المسجد الحرام (التوبة: 17، 23، 28)</h3>
+      <div class="ayah">﴿يَا أَيُّهَا الَّذِينَ آمَنُوا إِنَّمَا الْمُشْرِكُونَ نَجَسٌ فَلَا يَقْرَبُوا الْمَسْجِدَ الْحَرَامَ بَعْدَ عَامِهِمْ هَٰذَا﴾</div>
+      <table>
+        <thead><tr><th style="width:24%;">المذهب</th><th style="width:76%;">الحكم وأهم الأدلة</th></tr></thead>
+        <tbody>
+          <tr><td><strong>الأحناف</strong></td><td><strong>يجوز</strong> دخول الحربي والذمي المسجد الحرام وسائر المساجد (إلا رواية لمحمد بالمنع)؛ لحاجة التقاضي، وحملوا النهي على منع الحج والطواف عرايا والتدبير.</td></tr>
+          <tr><td><strong>المالكية</strong></td><td><strong>يحرم</strong> دخولهم المسجد الحرام وسائر المساجد وجزيرة العرب (إلا عابر سبيل)؛ لعموم الآية وقياساً على الجنب والحائض من باب أولى.</td></tr>
+          <tr><td><strong>الشافعية والحنابلة</strong></td><td><strong>يحرم</strong> دخولهم حرم مكة كله (بما فيه المسجد الحرام)؛ لأن «نجس» نجاسة أديان، والمسجد الحرام يراد به الحرم كله بدليل خوف العيلة (انقطاع التجارة). وأجاز الشافعي غير الحرم لحاجة.</td></tr>
+        </tbody>
+      </table>
+      <div class="rajih"><strong>القول الراجح:</strong> قول الجمهور بـ <strong>منع الكفار من دخول الحرم كله والمسجد الحرام من باب أولى</strong> لصراحة النهي.</div>
+    </div>
+
+    <div class="issue">
+      <h3>3. الحث على الجهاد (التوبة: 38، 41)، سبب نزول «ومنهم من عاهد الله» (التوبة: 75–80)</h3>
+      <ul class="clean-ul">
+        <li><strong>الجهاد والنفير (الآيتان 38، 41):</strong> الأصل في الجهاد أنه <strong>فرض كفاية</strong>، ويتعين إذا استنفر الإمام قوماً. واختلف في «انفروا خفافاً وثقالاً»: قيل عامة محكمة (الطبري وابن العربي وهو الراجح)، وقيل مخصوصة بأدلة الأعذار، وقيل منسوخة بآية (التوبة: 91 أو 122).</li>
+        <li><strong>«ومنهم من عاهد الله» (الآية 75):</strong> روي أنها نزلت في ثعلبة بن حاطب (وضعف قصته أكثر أهل العلم كابن حجر وابن حزم والقرطبي لأن ثعلبة بدري)، والراجح بقاء اللفظ على عمومه في جماعة من المنافقين نقضوا العهد. وتدل على لزوم <strong>نذر التبرر المعلق</strong> دون اليمين.</li>
+      </ul>
+    </div>
+
+    <div class="issue">
+      <h3>4. الصلاة على الكفار، وقتل البهيمة الصائلة، والزكاة (التوبة: 84، 91، 100، 103)</h3>
+      <ul class="clean-ul">
+        <li><strong>الصلاة على المنافقين (الآية 84):</strong> صلى النبي ﷺ على عبد الله بن أبي بناءً على ظاهر إسلامه قبل النهي، ثم امتنع بعد نزول النهي.</li>
+        <li><strong>قتل البهيمة الصائلة (الآية 91):</strong> ذهب <strong>الجمهور (المالكية والشافعية والحنابلة)</strong> إلى <strong>عدم الضمان</strong> على من قتل الصائل دفاعاً عن نفسه أو ماله (إنساناً أو بهيمة) لقوله ﴿مَا عَلَى الْمُحْسِنِينَ مِن سَبِيلٍ﴾ وحديث «قاتله». وذهب <strong>الحنفية</strong> إلى ضمان قيمة البهيمة ودية الصبي والمجنون. <strong>والراجح قول الجمهور</strong> لقوة أدلتهم.</li>
+        <li><strong>فضل السابقين والزكاة (الآيتان 100، 103):</strong> السابق إلى الخير أفضل من التالي («من سنّ في الإسلام سنة حسنة»)، والزكاة واجبة في الأموال تطهيراً وتزكيةً، وصلاة النبي ﷺ عليهم طمأنينة وعلامة مغفرة.</li>
+      </ul>
+    </div>
+      </div>
+    </article>
+
+    <article class="chapter-card gold-card" data-id="s-yunus" data-group="g2">
+      <div class="chapter-header flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer select-none" data-toggle="s-yunus">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <span class="w-10 h-10 rounded-xl bg-amber-700 text-white font-bold flex items-center justify-center shrink-0 text-base shadow-sm">4</span>
+          <div class="min-w-0">
+            <h2 class="chapter-title text-lg sm:text-xl font-extrabold leading-snug">رابعاً: سورة يونس</h2>
+            <span class="chapter-meta text-xs sm:text-sm font-semibold opacity-80">الكتاب الأصلي: ص 146 – 159</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="study-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition" data-study="s-yunus">
+            تمت المذاكرة
+          </button>
+          <span class="chevron-icon w-8 h-8 rounded-lg flex items-center justify-center font-bold text-lg transition-transform" data-chevron="s-yunus">▾</span>
+        </div>
+      </div>
+      <div class="chapter-body px-4 sm:px-6 pb-5 pt-1 hidden" data-body="s-yunus">
+        <div class="issue">
+      <h3>1. حكم نسخ القرآن بالسنة (يونس: 15)</h3>
+      <div class="ayah">﴿قُلْ مَا يَكُونُ لِي أَنْ أُبَدِّلَهُ مِن تِلْقَاءِ نَفْسِي﴾</div>
+      <ul class="clean-ul">
+        <li><strong>القول الأول (الإمام الشافعي):</strong> <strong>لا يجوز</strong> نسخ الكتاب بالسنة؛ للآية ولأن النبي ﷺ مبيّن لا مبدّل، ولأن السنة ليست مثل القرآن في الإعجاز والتعبد بالتلاوة.</li>
+        <li><strong>القول الثاني (الجمهور: الحنفية والمالكية وبعض الحنابلة والظاهرية):</strong> <strong>يجوز</strong> نسخ الكتاب بالسنة (بالمتواترة أو المشهورة عند الحنفية، وبالمتواترة عند المالكية، وبالمتواتر والآحاد عند ابن حزم)؛ لأن السنة وحي من عند الله، واستدلوا بحديث «لا وصية لوارث» وأحاديث الرجم وتحريم ذي الناب (وأجاب المخالفون بأنها تخصيص أو منسوخة بآيات أخرى).</li>
+      </ul>
+      <div class="rajih"><strong>الخلاصة والراجح:</strong> الخلاف لفظي واصطلاحي غالباً؛ ويجوز النسخ بالسنة في زمن النبي ﷺ، أما بعد وفاته فلا يثبت إلا بسنة متواترة أو مشهورة في منزلتها.</div>
+    </div>
+
+    <div class="issue">
+      <h3>2. القياس بين الإثبات والنفي (يونس: 59)</h3>
+      <div class="ayah">﴿قُلْ أَرَأَيْتُم مَّا أَنزَلَ اللَّهُ لَكُم مِّن رِّزْقٍ فَجَعَلْتُم مِّنْهُ حَرَامًا وَحَلَالًا قُلْ آللَّهُ أَذِنَ لَكُمْ﴾</div>
+      <ul class="clean-ul">
+        <li><strong>تعريف القياس:</strong> حمل أحد المعلومين على الآخر في إثبات حكم أو إسقاطه بأمر جامع بينهما (العلة)، وهو دليل شرعي عند جمهور العلماء.</li>
+        <li><strong>شبهات النفاة والرد عليها:</strong> استدلوا بآية يونس وآية الحشر والمائدة وبأقوال نسبت للصحابة في ذم الرأي؛ وأجيب بأن القياس دليل نصبه الله تعالى لا تحريم من تلقاء النفس، وأن ذم الصحابة محمول على الأقيسة الفاسدة المخالفة للنصوص.</li>
+        <li><strong>أدلة المثبتين:</strong> آية الاعتبار ﴿فَاعْتَبِرُوا يَا أُولِي الْأَبْصَارِ﴾، وآية ﴿فَرُدُّوهُ إِلَى اللَّهِ وَالرَّسُولِ﴾، وقياس النبي ﷺ في حديث القبلة للصائم والخثعمية ومن أنكر لون ابنه، وإجماع الصحابة على القياس (كإمامة أبي بكر وقصة عمر في الطاعون بالشام).</li>
+      </ul>
+    </div>
+
+    <div class="issue">
+      <h3>3. فضل الصلاة في المسجد والأعذار المبيحة لترك الجماعة (يونس: 87)</h3>
+      <div class="ayah">﴿وَاجْعَلُوا بُيُوتَكُمْ قِبْلَةً﴾</div>
+      <p>أمر بنو إسرائيل بالصلاة في بيوتهم للخوف، وفيه دليل أن <strong>الصلاة في المسجد جماعة أفضل إلا لعذر</strong> (تفضل صلاة الفذ بـ 25 أو 27 درجة). وتنقسم <strong>الأعذار المبيحة لترك الجماعة</strong> إلى:</p>
+      <ul class="clean-ul">
+        <li><strong>أعذار عامة:</strong> المطر الشديد، الريح الشديدة، البرد الشديد، الوحل والظلمة الشديدة (لحديث «ألا صلوا في رحالكم»).</li>
+        <li><strong>أعذار خاصة (6):</strong> (1) المرض الشاق، (2) الخوف على النفس أو المال أو الأهل، (3) حضور طعام محتاج إليه، (4) مدافعة الأخبثين، (5) أكل ما له رائحة كريهة كالثوم والبصل (لمن لم يتعمد)، (6) التأهب لسفر وخوف فوات الرفقة.</li>
+      </ul>
+    </div>
+      </div>
+    </article>
+
+    <article class="chapter-card gold-card" data-id="s-hud" data-group="g2">
+      <div class="chapter-header flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer select-none" data-toggle="s-hud">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <span class="w-10 h-10 rounded-xl bg-amber-700 text-white font-bold flex items-center justify-center shrink-0 text-base shadow-sm">5</span>
+          <div class="min-w-0">
+            <h2 class="chapter-title text-lg sm:text-xl font-extrabold leading-snug">خامساً: سورة هود</h2>
+            <span class="chapter-meta text-xs sm:text-sm font-semibold opacity-80">الكتاب الأصلي: ص 160 – 175</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="study-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition" data-study="s-hud">
+            تمت المذاكرة
+          </button>
+          <span class="chevron-icon w-8 h-8 rounded-lg flex items-center justify-center font-bold text-lg transition-transform" data-chevron="s-hud">▾</span>
+        </div>
+      </div>
+      <div class="chapter-body px-4 sm:px-6 pb-5 pt-1 hidden" data-body="s-hud">
+        <div class="issue">
+      <h3>1. صيام واجب آخر في رمضان، واشتراط النية في الوضوء للتبرد (هود: 15)</h3>
+      <div class="ayah">﴿مَن كَانَ يُرِيدُ الْحَيَاةَ الدُّنْيَا وَزِينَتَهَا نُوَفِّ إِلَيْهِمْ أَعْمَالَهُمْ فِيهَا﴾</div>
+      <ul class="clean-ul">
+        <li><strong>معناها:</strong> «إنما الأعمال بالنيات». وتدل على مسألتين:</li>
+        <li><strong>أولاً — من نوى في رمضان واجباً آخر (قضاءً أو نذراً):</strong> عند <strong>الجمهور (المالكية والشافعية والحنابلة)</strong> لا يصح ويلغو صومه ولا يجزئ عن واحد منهما (وهو الراجح). وعند <strong>أبي حنيفة (رواية الكرخي)</strong> يجزئه عن ذلك الواجب وعليه قضاء رمضان، وعند أبي يوسف ومحمد يقع عن رمضان.</li>
+        <li><strong>ثانياً — الوضوء للتبرد والتنظف:</strong> عند <strong>الجمهور</strong> لا يصح للصلاة بغير نية لحديث النية، وعند <strong>الأحناف</strong> يصح لأن الطهارة شرط لا مقصودة لذاتها. <strong>والراجح</strong> اشتراط النية، فلو نوى مع التبرد صحّ وضوؤه.</li>
+      </ul>
+    </div>
+
+    <div class="issue">
+      <h3>2. نسبة ابن نوح عليه السلام، عمارة الأرض، تحية الملائكة، وتأخير البيان (هود: 45، 61، 69–74)</h3>
+      <ul class="clean-ul">
+        <li><strong>ابن نوح (الآية 45):</strong> قيل: (1) <strong>ابنه حقيقة</strong> وهو القول الحق لظاهر القرآن ﴿وَنَادَىٰ نُوحٌ ابْنَهُ﴾، وقوله «ليس من أهلك» لأن <strong>رابطة الدين أقوى من النسب</strong>. (2) ابن امرأته (الحسن البصري والباقر). (3) ولد لفراشه لغير رشدة (قول خبيث باطل لصون منصب الأنبياء).</li>
+        <li><strong>عمارة الأرض (الآية 61):</strong> ﴿وَاسْتَعْمَرَكُمْ فِيهَا﴾ تدل على <strong>وجوب عمارة الأرض</strong> كفائياً وتعلم أصول الحراثة والزراعة، لأن الطلب المطلق من الله للوجوب.</li>
+        <li><strong>تحية الملائكة (الآية 69):</strong> ﴿قَالُوا سَلَامًا﴾ تدل على أن السلام تحية الملائكة والإسلام (والمقصود هنا معنى كلامهم لا لفظه عند ابن العربي).</li>
+        <li><strong>تأخير البيان إلى وقت الحاجة (الآيات 70–74):</strong> <strong>جائز عند أهل الحق</strong> (خلافاً للمعتزلة وكثير من الحنفية والظاهرية)؛ لوقوعه في القرآن (كقصة لوط، وآية البقرة، وقصة نوح) والسنة (تأخير بيان تفصيل الصلاة والزكاة والحج)، ولجواز تأخير النسخ بالاتفاق.</li>
+      </ul>
+    </div>
+
+    <div class="issue">
+      <h3>3. إطلاق الصلاة على الدين، مجالس الظالمين، وطرفي النهار وزلفاً من الليل (هود: 87، 113–114)</h3>
+      <ul class="clean-ul">
+        <li><strong>﴿أَصَلَاتُكَ تَأْمُرُكَ﴾ (الآية 87):</strong> إسناد الأمر للصلاة مجاز لأنها سبب للانتهاء عن المنكر؛ ولفظ «الصلاة» قيل أريد به <strong>الدين والإيمان</strong>، وقيل الأعمال المخصوصة على سبيل السخرية.</li>
+        <li><strong>مجالس الظالمين (الآية 113):</strong> ﴿وَلَا تَرْكَنُوا إِلَى الَّذِينَ ظَلَمُوا﴾ نهي عام عن مجالسة الظالمين ومؤانستهم والإنصات إليهم مع ترك النكير لأن فيه دلالة على الرضا بفعلهم.</li>
+        <li><strong>طرفي النهار وزلفاً من الليل (الآية 114):</strong> فيها 6 أقوال؛ <strong>والراجح قول مجاهد (القول الأول)</strong> أن طرفي النهار: <strong>الغداة (الفجر) والعشية (الظهر والعصر)</strong>، وزلفاً من الليل: <strong>المغرب والعشاء</strong>؛ فتشمل الآية <strong>عموم الصلوات الخمس</strong>.</li>
+      </ul>
+    </div>
+      </div>
+    </article>
+
+    <article class="chapter-card gold-card" data-id="s-yusuf" data-group="g2">
+      <div class="chapter-header flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer select-none" data-toggle="s-yusuf">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <span class="w-10 h-10 rounded-xl bg-amber-700 text-white font-bold flex items-center justify-center shrink-0 text-base shadow-sm">6</span>
+          <div class="min-w-0">
+            <h2 class="chapter-title text-lg sm:text-xl font-extrabold leading-snug">سادساً: سورة يوسف</h2>
+            <span class="chapter-meta text-xs sm:text-sm font-semibold opacity-80">الكتاب الأصلي: ص 176 – 197</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="study-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition" data-study="s-yusuf">
+            تمت المذاكرة
+          </button>
+          <span class="chevron-icon w-8 h-8 rounded-lg flex items-center justify-center font-bold text-lg transition-transform" data-chevron="s-yusuf">▾</span>
+        </div>
+      </div>
+      <div class="chapter-body px-4 sm:px-6 pb-5 pt-1 hidden" data-body="s-yusuf">
+        <div class="issue">
+      <h3>1. كتمان النعمة، الحكم بالعلامة، اللقيط، وتعبير الرؤيا (يوسف: 5، 18–26، 44، 50)</h3>
+      <ul class="clean-ul">
+        <li><strong>ترك إظهار النعمة (الآية 5):</strong> ﴿لَا تَقْصُصْ رُؤْيَاكَ عَلَىٰ إِخْوَتِكَ﴾ أصل في جواز <strong>كتمان النعمة</strong> عند من يُخشى حسده وكيده دفعاً للضرر، وإن كان الأصل التحدث بها شكراً للثقات.</li>
+        <li><strong>الحكم بالعلامة (الآيتان 18، 26):</strong> استدل يعقوب بسلامة القميص، وشهد شاهد من أهلها بقدّ القميص من دُبر. وفي <strong>اللقطة</strong>: قال أبو حنيفة والشافعي لا يستحقها بالعلامة حتى يقيم البينة، وقال مالك يستحقها بالعلامة. وحكم أبو حنيفة ومحمد بالعلامة في <strong>متاع البيت</strong> بين الزوجين (للرجل ما يصلح له وللمرأة ما يصلح لها والمشترك للرجل)، و<strong>تنازع السقاء والعطار على قربة</strong> (بينهما نصفين). وعمل شريح وإياس بالعلامات للاستدلال حتى يُقر الخصم.</li>
+        <li><strong>الصبر الجميل واللقيط (الآيات 18–20):</strong> «فصبر جميل» هو الصبر الذي لا شكوى فيه؛ و«أسروه بضاعة» استدل بها الحسن بن علي على أن <strong>اللقيط حرّ</strong>، وقول عمر لأبي جميلة «عسى الغوير أبؤساً» مثل يقال عند التهمة ثم أقرّه على ولايته لما شهدوا له بالستر.</li>
+        <li><strong>الرؤيا وطلب البراءة (الآيتان 44، 50):</strong> صحة رؤيا الملك رغم قول القوم «أضغاث أحلام» تبطل أن الرؤيا تقع على أول تعبير فاسد. وطلب يوسف البراءة قبل الخروج يدل على ثبات النفس وصيانة العرض؛ و<strong>الأمّارة</strong> هي الكثيرة الأمر بالسوء.</li>
+      </ul>
+    </div>
+
+    <div class="issue">
+      <h3>2. وصف النفس بالفضل، الحذر من العين، الجعالة، الحيلة المباحة، وأجرة الكيال (يوسف: 55–88)</h3>
+      <ul class="clean-ul">
+        <li><strong>وصف النفس بالفضل (الآية 55):</strong> ﴿إِنِّي حَفِيظٌ عَلِيمٌ﴾ تدل على جواز ذكر محاسن النفس عند من لا يعرفه <strong>لمصلحة دينية أو عامة</strong> (وهو المحبوب)، أما للافتخار والترفع فمذموم.</li>
+        <li><strong>الدخول من أبواب متفرقة (الآية 67):</strong> نهاهم يعقوب إشفاقاً عليهم من <strong>إصابة العين</strong> أو لفت أنظار الحرس والريبة بهم، مع الإيمان بأن القدر نافذ.</li>
+        <li><strong>الجعالة (الآية 72):</strong> ﴿وَلِمَن جَاءَ بِهِ حِمْلُ بَعِيرٍ﴾ أصل في <strong>الجعالة</strong> (جعل جائز التصرف شيئاً متمولاً معلوماً لمن يعمل له عملاً معلوماً أو مجهولاً)، وليست كفالة عن غيره بل التزام بالأجرة عن نفسه.</li>
+        <li><strong>الحيلة للتوصل إلى المباح والمعاريض (الآية 76):</strong> ﴿كَذَٰلِكَ كِدْنَا لِيُوسُفَ﴾ تدل على جواز الحيلة المباحة لاستخراج الحقوق (كأمر النبي ﷺ ببيع الجمع بالدراهم ثم شراء الجنيب، وإذنه لهند، والتورية في السفر، وحيلة نعيم بن مسعود، وقول عمران بن حصين: «إن في معاريض الكلام لمندوحة عن الكذب»).</li>
+        <li><strong>أجرة الكيال والوزان والنقد (الآية 88):</strong> ﴿فَأَوْفِ لَنَا الْكَيْلَ﴾ تدل على أن <strong>أجرة الكيل والوزن والنقد على البائع</strong>؛ لأن التوفية لازمة عليه ليتميز حق المشتري، بخلاف بيع الصبرة المعينة.</li>
+      </ul>
+    </div>
+      </div>
+    </article>
+
+    <article class="chapter-card emerald-card" data-id="s-rad" data-group="g3">
+      <div class="chapter-header flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer select-none" data-toggle="s-rad">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <span class="w-10 h-10 rounded-xl bg-emerald-800 text-white font-bold flex items-center justify-center shrink-0 text-base shadow-sm">7</span>
+          <div class="min-w-0">
+            <h2 class="chapter-title text-lg sm:text-xl font-extrabold leading-snug">سابعاً: سورة الرعد — حيض الحامل</h2>
+            <span class="chapter-meta text-xs sm:text-sm font-semibold opacity-80">الكتاب الأصلي: ص 198 – 203</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="study-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition" data-study="s-rad">
+            تمت المذاكرة
+          </button>
+          <span class="chevron-icon w-8 h-8 rounded-lg flex items-center justify-center font-bold text-lg transition-transform" data-chevron="s-rad">▾</span>
+        </div>
+      </div>
+      <div class="chapter-body px-4 sm:px-6 pb-5 pt-1 hidden" data-body="s-rad">
+        <div class="issue">
+      <h3>آراء الفقهاء في حيض الحامل (الرعد: 8)</h3>
+      <div class="ayah">﴿اللَّهُ يَعْلَمُ مَا تَحْمِلُ كُلُّ أُنثَىٰ وَمَا تَغِيضُ الْأَرْحَامُ وَمَا تَزْدَادُ﴾</div>
+      <ul class="clean-ul">
+        <li><strong>القول الأول (الأحناف والحنابلة):</strong> <strong>الحامل لا تحيض</strong>، وما تراه دم علة وفساد فتصلي؛ لأن عدة الحامل بالوضع لا بالأقراء، ولحديث سبايا أوطاس (فرّق بين الحامل والحائل) وحديث طلاق ابن عمر («طاهراً أو حاملاً»).</li>
+        <li><strong>القول الثاني (الشافعية والمالكية):</strong> <strong>الحامل تحيض</strong> إن رأت دماً بصفات الحيض؛ لعموم «دم الحيض أسود يُعرف»، وفتوى عائشة رضي الله عنها وإجماع الصحابة السكوتي، ولأن الأصل في دم الرحم الحيض.</li>
+      </ul>
+      <div class="rajih"><strong>القول الراجح:</strong> قول الشافعية والمالكية أن الحامل إن رأت دماً بصفات الحيض في زمن إمكانه فهو حيض تترتب عليه أحكامه؛ لأن الحكم يدور مع علته وجوداً وعدماً.</div>
+    </div>
+      </div>
+    </article>
+
+    <article class="chapter-card emerald-card" data-id="s-ibrahim" data-group="g3">
+      <div class="chapter-header flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer select-none" data-toggle="s-ibrahim">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <span class="w-10 h-10 rounded-xl bg-emerald-800 text-white font-bold flex items-center justify-center shrink-0 text-base shadow-sm">8</span>
+          <div class="min-w-0">
+            <h2 class="chapter-title text-lg sm:text-xl font-extrabold leading-snug">ثامناً: سورة إبراهيم — معنى «الحين» ومدته</h2>
+            <span class="chapter-meta text-xs sm:text-sm font-semibold opacity-80">الكتاب الأصلي: ص 205 – 210</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="study-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition" data-study="s-ibrahim">
+            تمت المذاكرة
+          </button>
+          <span class="chevron-icon w-8 h-8 rounded-lg flex items-center justify-center font-bold text-lg transition-transform" data-chevron="s-ibrahim">▾</span>
+        </div>
+      </div>
+      <div class="chapter-body px-4 sm:px-6 pb-5 pt-1 hidden" data-body="s-ibrahim">
+        <div class="issue">
+      <h3>آراء السلف والفقهاء في معنى «الحين» (إبراهيم: 25)</h3>
+      <div class="ayah">﴿تُؤْتِي أُكُلَهَا كُلَّ حِينٍ بِإِذْنِ رَبِّهَا﴾</div>
+      <ul class="clean-ul">
+        <li><strong>روايات السلف:</strong> غدوة وعشية (ابن عباس)، كل 6 أشهر (ابن عباس في رواية)، سنة (علي)، شهران (سعيد بن المسيب)، وورد في آيات أخرى بمعنى 13 سنة أو يوم القيامة أو 40 سنة.</li>
+        <li><strong>مذاهب الفقهاء في اليمين والنذر بلفظ «حيناً»:</strong> <strong>أبو حنيفة:</strong> 6 أشهر (تبعاً لعكرمة وزمن إطعام النخلة). <strong>مالك:</strong> سنة (أكثر المعلوم). <strong>الشافعي (والكيا):</strong> ليس له مدة معينة لغةً فيُحمل على <strong>الأقل المتعين</strong> (ركعة في الصلاة، يوم في الصوم)، وتقييده بـ 6 أشهر تحكّم لا دليل عليه.</li>
+      </ul>
+    </div>
+      </div>
+    </article>
+
+    <article class="chapter-card emerald-card" data-id="s-hijr" data-group="g3">
+      <div class="chapter-header flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer select-none" data-toggle="s-hijr">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <span class="w-10 h-10 rounded-xl bg-emerald-800 text-white font-bold flex items-center justify-center shrink-0 text-base shadow-sm">9</span>
+          <div class="min-w-0">
+            <h2 class="chapter-title text-lg sm:text-xl font-extrabold leading-snug">تاسعاً: سورة الحجر — حكم الحلف بغير الله</h2>
+            <span class="chapter-meta text-xs sm:text-sm font-semibold opacity-80">الكتاب الأصلي: ص 211 – 216</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="study-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition" data-study="s-hijr">
+            تمت المذاكرة
+          </button>
+          <span class="chevron-icon w-8 h-8 rounded-lg flex items-center justify-center font-bold text-lg transition-transform" data-chevron="s-hijr">▾</span>
+        </div>
+      </div>
+      <div class="chapter-body px-4 sm:px-6 pb-5 pt-1 hidden" data-body="s-hijr">
+        <div class="issue">
+      <h3>أحكام الحلف بغير الله وصيغه المختلفة (الحجر: 72)</h3>
+      <div class="ayah">﴿لَعَمْرُكَ إِنَّهُمْ لَفِي سَكْرَتِهِمْ يَعْمَهُونَ﴾</div>
+      <ul class="clean-ul">
+        <li><strong>حكم الحلف بغير الله:</strong> المشهور عند <strong>الحنابلة والظاهرية التحريم</strong>، والمشهور عند <strong>المالكية والشافعية الكراهة التنزيهية</strong> (إلا إن اعتقد تعظيم المحلوف به كتعظيم الله فيكفر). <strong>والراجح التحريم</strong> لحديث «من حلف بغير الله فقد أشرك»، وكفارته التوبة وقول «لا إله إلا الله».</li>
+        <li><strong>تفريعات مهمة:</strong> (1) <strong>الحلف بالحياة:</strong> لا يجوز. (2) <strong>الحلف بالنبي ﷺ:</strong> كفر إن سوّاه بالربوبية أو استخفّ به، وحرام إن اعتقد جوازه ولا تنعقد به يمين. (3) <strong>«لعمري»:</strong> يجوز إن لم يقصد به اليمين ويحرم إن قصد اليمين. (4) <strong>«أقسمت بالله»:</strong> يمين، وبدون لفظ الجلالة تنعقد بالنية. (5) <strong>«بذمتي»:</strong> يحرم إن قصد القسم ويجوز إن قصد العهد والمسؤولية. (6) <strong>«بحق الله»:</strong> يجوز إن أراد صفة الله ويحرم إن أراد طاعة المخلوق. (7) <strong>بآيات الله:</strong> الكونية (الشمس والقمر) محرم، والشرعية (القرآن) جائز.</li>
+      </ul>
+    </div>
+      </div>
+    </article>
+
+    <article class="chapter-card gold-card" data-id="s-nahl" data-group="g4">
+      <div class="chapter-header flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer select-none" data-toggle="s-nahl">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <span class="w-10 h-10 rounded-xl bg-amber-700 text-white font-bold flex items-center justify-center shrink-0 text-base shadow-sm">10</span>
+          <div class="min-w-0">
+            <h2 class="chapter-title text-lg sm:text-xl font-extrabold leading-snug">عاشراً: سورة النحل</h2>
+            <span class="chapter-meta text-xs sm:text-sm font-semibold opacity-80">الكتاب الأصلي: ص 217 – 243</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="study-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition" data-study="s-nahl">
+            تمت المذاكرة
+          </button>
+          <span class="chevron-icon w-8 h-8 rounded-lg flex items-center justify-center font-bold text-lg transition-transform" data-chevron="s-nahl">▾</span>
+        </div>
+      </div>
+      <div class="chapter-body px-4 sm:px-6 pb-5 pt-1 hidden" data-body="s-nahl">
+        <div class="issue">
+      <h3>1. جلود الميتة، لحوم الخيل والبغال والحمير، والحلف على الحلي (النحل: 5، 8، 14)</h3>
+      <ul class="clean-ul">
+        <li><strong>جلود الميتة (الآية 5):</strong> أجمع العلماء على طهارة جلد المذكّى ذكاة شرعية دُبغ أم لم يُدبغ، أما جلد الميتة فنجس لا يطهر إلا بـ <strong>الدباغة</strong> (معالجة الجلد بمادة تزيل رطوبته ونتنه). وردّ الكيا على من استدل بالآية لإباحة أوبار الميتة لأن الآية اشترطت الذكاة.</li>
+        <li><strong>أكل لحوم الخيل والبغال والحمر الأهلية (الآية 8):</strong>
+          <strong>الخيل:</strong> مباحة عند <strong>الجمهور (الشافعية والحنابلة والظاهرية وبعض المالكية)</strong> لحديث جابر وأسماء؛ ومكروهة تنزيهاً عند الحنفية وقول للمالكية.
+          <strong>البغال:</strong> محرمة بالإجماع.
+          <strong>الحمر الأهلية:</strong> محرمة عند الجمهور (لحديث النهي يوم خيبر)، وقال بعض المالكية بالكراهة. <strong>والراجح حلّ الخيل وحرمة البغال والحمر الأهلية</strong>.</li>
+        <li><strong>حلف ألا يلبس حُليّاً فلبس لؤلؤاً (الآية 14):</strong> ﴿وَتَسْتَخْرِجُوا مِنْهُ حِلْيَةً تَلْبَسُونَهَا﴾ — عند <strong>أبي يوسف ومحمد والشافعي والمالكية يحنث</strong> لتسمية الله اللؤلؤ حلية؛ وعند <strong>أبي حنيفة لا يحنث</strong> لأن العرف لا يفهم منه اللؤلؤ، وعدّه الكيا مكابرة.</li>
+      </ul>
+    </div>
+
+    <div class="issue">
+      <h3>2. السَّكَر، تملّك العبد، الاستعاذة، الإكراه وطلاق المكره، والمماثلة في القصاص (النحل: 67–126)</h3>
+      <ul class="clean-ul">
+        <li><strong>النخيل والأعناب والسَّكَر (الآية 67):</strong> خُصّا بالذكر لكثرة وجوه الانتفاع بهما. و<strong>السَّكَر</strong> هو المسكر من الشراب (الحسن) والرزق الحسن الخل والزبيب. وقيل الآية منسوخة بتحريم الخمر، وردّ جماعة بأنه خبر لا يدخله النسخ.</li>
+        <li><strong>تملّك العبد بالتمليك (الآية 75):</strong> عند <strong>مالك</strong> يملك العبد إذا مُلّك لآدميته وحياته (لحديث «من ابتاع عبداً فماله للذي باعه»)، وعند <strong>أبي حنيفة</strong> لا يملك وإن مُلّك لأن المملوكية تنافي المالكية، وللشافعي قولان.</li>
+        <li><strong>أحكام الاستعاذة (الآية 98):</strong> صيغتها «أعوذ بالله من الشيطان الرجيم»، محلها <strong>قبل القراءة عند الجمهور</strong> (أي إذا أردت القراءة، بخلاف بعض الظاهرية بعد القراءة)، وحكمها <strong>الندب عند الجمهور</strong> (الوجوب عند الثوري)، واختلف هل تكرر في كل ركعة أم تكفي في أول الصلاة.</li>
+        <li><strong>الكفر بالإكراه وطلاق المكره وعتاقه (الآية 106):</strong> لا تصح ردة المكره إذا اطمأن قلبه بالإيمان (نزلت في عمار بن ياسر) وتجب التورية إن أمكنت. وفي <strong>طلاق المكره وعتاقه</strong>: عند <strong>الجمهور (مالك والشافعي وأحمد) لا يقع</strong> لرفع حكم الكفر وحديث «لا طلاق ولا عتاق في إغلاق» (وهو <strong>الراجح</strong>)؛ وعند <strong>أبي حنيفة والثوري يقع</strong> لأنه اختار أهون الشرين؛ وفرّق الشعبي بين إكراه اللصوص (لا يقع) والسلطان (يقع).</li>
+        <li><strong>المماثلة في القصاص (الآية 126):</strong> تدل على وجوب المماثلة في القصاص والمثليات والقيم في المقومات، وتحريم التمثيل بالقتلى، وأن <strong>الصبر والعفو أولى</strong> (نزلت يوم أحد في شأن حمزة رضي الله عنه).</li>
+      </ul>
+    </div>
+      </div>
+    </article>
+
+    <article class="chapter-card gold-card" data-id="s-isra" data-group="g4">
+      <div class="chapter-header flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer select-none" data-toggle="s-isra">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <span class="w-10 h-10 rounded-xl bg-amber-700 text-white font-bold flex items-center justify-center shrink-0 text-base shadow-sm">11</span>
+          <div class="min-w-0">
+            <h2 class="chapter-title text-lg sm:text-xl font-extrabold leading-snug">حادي عشر: سورة الإسراء</h2>
+            <span class="chapter-meta text-xs sm:text-sm font-semibold opacity-80">الكتاب الأصلي: ص 244 – 285</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="study-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition" data-study="s-isra">
+            تمت المذاكرة
+          </button>
+          <span class="chevron-icon w-8 h-8 rounded-lg flex items-center justify-center font-bold text-lg transition-transform" data-chevron="s-isra">▾</span>
+        </div>
+      </div>
+      <div class="chapter-body px-4 sm:px-6 pb-5 pt-1 hidden" data-body="s-isra">
+        <div class="issue">
+      <h3>1. مناط التكليف، أطفال المشركين، وأهل الفترة (الإسراء: 15)</h3>
+      <div class="ayah">﴿وَمَا كُنَّا مُعَذِّبِينَ حَتَّىٰ نَبْعَثَ رَسُولًا﴾</div>
+      <ul class="clean-ul">
+        <li><strong>مناط التكليف:</strong> عند <strong>أهل الحق (الأشاعرة)</strong> لا تكليف ولا وجوب ولا تحسين ولا تقبيح قبل ورود السمع وبعثة الرسل؛ خلافاً <strong>للمعتزلة</strong> الذين جعلوا العقل موجباً للتكاليف العقلية وحملوا الآية على عذاب الاستئصال أو السمعيات (وردّ عليهم الكيا).</li>
+        <li><strong>أطفال المشركين:</strong> لا يعذبون على ترك تكليف؛ واختلف في مصيرهم بين التوقف، والجزم بالجنة (لحديث سمرة في البخاري)، والجزم بالنار، و<strong>الامتحان في العرصات يوم القيامة</strong> (رجحه ابن كثير جمعاً بين الأدلة).</li>
+        <li><strong>أهل الفترة (من لم تبلغه الدعوة):</strong> 3 أقوال: (1) <strong>ناجون في الجنة</strong> (السلف وبعض الشافعية). (2) <strong>في النار</strong> لقيام الحجة بالعقل (المعتزلة وجماعة من الحنفية). (3) <strong>يُمتحنون يوم القيامة بنار</strong> فمن دخلها كانت برداً وسلاماً ومن أبى عصى (خلف الأمة وابن كثير والشنقيطي).</li>
+      </ul>
+    </div>
+
+    <div class="issue">
+      <h3>2. بر الوالدين، ذوو القربى، التبذير، الاقتصاد في الإنفاق، وقتل الأولاد (الإسراء: 23–31)</h3>
+      <ul class="clean-ul">
+        <li><strong>بر الوالدين (الآيتان 23–24):</strong> قرن الله حقهما بعبادته، وخصّ حال الكبر لمزيد الحاجة، وحرّم أدنى التبرم («أف») والنهر، وأمر بالقول الكريم وخفض جناح الذل (مجاز في غاية التواضع) والدعاء لهما.</li>
+        <li><strong>ذوو القربى والتبذير (الآيات 26–28):</strong> مراعاة مراتب الحقوق؛ و<strong>التبذير</strong> عند الشافعي إنفاق المال في غير حقه (فلا تبذير في الخير)، ويُحجر على المبذر؛ ومن عجز عن المواساة خاطب السائل بقول ميسور.</li>
+        <li><strong>الاقتصاد في الإنفاق (الآية 29):</strong> النهي عن البخل (غل اليد) وعن الإفراط الذي يورث الحسرة لمن لا يقوى يقينه، بخلاف الصادقين الواثقين كأبي بكر الصديق. والآية 31 تحرّم <strong>وأد البنات وقتل الأولاد خشية الفقر</strong> وهو من أعظم الذنوب.</li>
+      </ul>
+    </div>
+
+    <div class="issue">
+      <h3>3. الزنا واللواط، قتل النفس، أموال اليتامى، وأوقات الصلاة (الإسراء: 32–34، 78–79)</h3>
+      <ul class="clean-ul">
+        <li><strong>الزنا وحكم اللواط (الآية 32):</strong> حرّم الزنا (ما تعرى عن نكاح وشبهته). وفي <strong>حد اللواط</strong> 3 أقوال: (1) <strong>الشافعية:</strong> كحد الزنا (جلد البكر ورجم المحصن). (2) <strong>الأحناف:</strong> ليس زنا وفيه التعزير. (3) <strong>المالكية والحنابلة وقول للشافعي:</strong> حده <strong>القتل مطلقاً</strong> (بكراً أو ثيباً) لحديث «فاقتلوا الفاعل والمفعول به»، وهو <strong>الراجح</strong>.</li>
+        <li><strong>قتل النفس والولي (الآية 33):</strong> «سلطاناً» مجمل يحتمل القود والدية والحجة (خيّر الشافعي بين القود والدية، وحصره الجصاص في القود). و«فلا يسرف في القتل» أي لا يقتل غير القاتل ولا يُمثّل به. و<strong>الولي</strong> هو الوارث ويستوي فيه المذكر والمؤنث (خلافاً لإسماعيل القاضي الذي أخرج المرأة).</li>
+        <li><strong>دفع أموال اليتامى وحد الأشد (الآية 34):</strong> قيل الأشد البلوغ مع انتفاء السفه، وقيل 18 أو 30 سنة؛ <strong>والراجح</strong> الذي عليه الأكثرون أنه <strong>البلوغ (الاحتلام) بشرط إيناس الرشد</strong>.</li>
+        <li><strong>أوقات الصلاة والتهجد (الآيتان 78–79):</strong> <strong>دلوك الشمس</strong> قيل زوالها (عمر وأبو هريرة وابن عباس فتجمع الظهر والعصر والمغرب والعشاء)، وقيل غروبها. و<strong>غسق الليل</strong> إقبال ظلمته أو اجتماعها أو مغيب الشفق. و<strong>قرآن الفجر</strong> صلاة الفجر (تدل على وجوب القراءة فيها). و<strong>التهجد</strong> السهر بالصلاة وهو سبب المقام المحمود.</li>
+      </ul>
+    </div>
+      </div>
+    </article>
+
+    <article class="chapter-card gold-card" data-id="s-kahf" data-group="g4">
+      <div class="chapter-header flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer select-none" data-toggle="s-kahf">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <span class="w-10 h-10 rounded-xl bg-amber-700 text-white font-bold flex items-center justify-center shrink-0 text-base shadow-sm">12</span>
+          <div class="min-w-0">
+            <h2 class="chapter-title text-lg sm:text-xl font-extrabold leading-snug">ثاني عشر: سورة الكهف</h2>
+            <span class="chapter-meta text-xs sm:text-sm font-semibold opacity-80">الكتاب الأصلي: ص 286 – 296</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="study-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition" data-study="s-kahf">
+            تمت المذاكرة
+          </button>
+          <span class="chevron-icon w-8 h-8 rounded-lg flex items-center justify-center font-bold text-lg transition-transform" data-chevron="s-kahf">▾</span>
+        </div>
+      </div>
+      <div class="chapter-body px-4 sm:px-6 pb-5 pt-1 hidden" data-body="s-kahf">
+        <div class="issue">
+      <h3>1. خلط دراهم الجماعة (المناهدة) والوكالة بالشراء (الكهف: 19)</h3>
+      <div class="ayah">﴿فَابْعَثُوا أَحَدَكُم بِوَرِقِكُمْ هَٰذِهِ إِلَى الْمَدِينَةِ﴾</div>
+      <ul class="clean-ul">
+        <li><strong>خلط الدراهم والطعام (المناهدة):</strong> تدل الآية على جواز خلط دراهم الجماعة والشراء بها والأكل مشتركاً وإن تفاوت أكلهم، ومثلها ﴿وَإِن تُخَالِطُوهُمْ فَإِخْوَانُكُمْ﴾ وآية النور ﴿جَمِيعًا أَوْ أَشْتَاتًا﴾.</li>
+        <li><strong>الوكالة:</strong> لغةً التفويض والحفظ؛ وشرعاً إقامة الشخص غيره مقام نفسه مطلقاً أو مقيداً. وهي <strong>جائزة ومشروعة بالإجماع</strong> لأنها تعاون على البر والتقوى، وثبتت في قصة أهل الكهف وفي السنة (توكيل النبي ﷺ حكيم بن حزام بشراء الأضحية وعمرو بن أمية في النكاح).</li>
+      </ul>
+    </div>
+
+    <div class="issue">
+      <h3>2. الاستثناء في اليمين وحكم من نسيه ثم ذكره بعد سنة (الكهف: 23–24)</h3>
+      <div class="ayah">﴿وَلَا تَقُولَنَّ لِشَيْءٍ إِنِّي فَاعِلٌ ذَٰلِكَ غَدًا إِلَّا أَن يَشَاءَ اللَّهُ وَاذْكُر رَّبَّكَ إِذَا نَسِيتَ﴾</div>
+      <ul class="clean-ul">
+        <li><strong>الاستثناء المتصل («إن شاء الله»):</strong> حكمته ترديد القول وإخراجه عن القطع لئلا يُعدّ كاذباً عرفاً عند العائق؛ وعند <strong>الشافعية والجمهور</strong> من حلف واستثنى <strong>موصوًلا لم يحنث</strong>، وإن انفصل لم يؤثر الاستثناء (وحديث معاذ في عدم تأثيره ضعيف مخالف للإجماع).</li>
+        <li><strong>من نسي الاستثناء ثم ذكر بعد سنة:</strong> روي عن <strong>ابن عباس وأبي العالية</strong> أنه يستثني إذا ذكر ولو بعد سنة فلا يحنث.</li>
+      </ul>
+      <div class="rajih"><strong>الأصح والراجح (الكيا والجصاص والجمهور):</strong> لا يصح الاستثناء متراخياً عن اليمين؛ لأن قوله تعالى ﴿وَاذْكُر رَّبَّكَ إِذَا نَسِيتَ﴾ <strong>ابتداء كلام مستقل</strong> (أي اذكر الله بالتوبة والذكر إذا نسيت)، ولا يجوز تضمينه بما قبله.</div>
+    </div>
+      </div>
+    </article>
+      </div>
+
+      <div id="emptySearchMsg" class="hidden text-center py-12 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 mt-4">
+        <p class="text-base font-bold opacity-80">لا توجد نتائج مطابقة لبحثك. جرّب كلمة أخرى مثل «الغنيمة» أو «الدباغة».</p>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: QUIZ VIEW ==================== -->
+    <section id="quizView" class="hidden">
+      <!-- Score & Controls Panel -->
+      <div class="quiz-card mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-emerald-900 dark:text-emerald-300">بنك الأسئلة الشامل المحلول (105 سؤالاً)</h2>
+            <p class="text-xs sm:text-sm opacity-80">70 سؤال اختيار من متعدد بتصحيح فوري وتعليل + 35 سؤال مقالي بإجابات نموذجية</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" id="toggleAllEssaysBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-600 text-white hover:bg-amber-700 transition">إظهار كل الإجابات المقالية</button>
+            <button type="button" id="resetQuizBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-300 transition">إعادة تعيين الاختبار</button>
+          </div>
+        </div>
+
+        <!-- Score Counters -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+          <div class="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800">
+            <div class="text-xs font-bold opacity-75">إجابات صحيحة</div>
+            <div id="scoreCorrect" class="text-xl font-extrabold text-emerald-700 dark:text-emerald-400">0</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800">
+            <div class="text-xs font-bold opacity-75">إجابات خاطئة</div>
+            <div id="scoreWrong" class="text-xl font-extrabold text-red-700 dark:text-red-400">0</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800">
+            <div class="text-xs font-bold opacity-75">تم حلّه</div>
+            <div id="scoreAnswered" class="text-xl font-extrabold text-amber-700 dark:text-amber-300">0 / 70</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-700">
+            <div class="text-xs font-bold opacity-75">نسبة الدقة</div>
+            <div id="scorePct" class="text-xl font-extrabold">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Type Filters -->
+      <div class="flex flex-wrap items-center gap-2 mb-3" id="qTypeFilters">
+        <button type="button" class="filter-pill active px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition" data-qtype="all">كل الأنواع (105)</button>
+        <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition" data-qtype="mcq">اختيار من متعدد (70)</button>
+        <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition" data-qtype="essay">أسئلة مقالية محلولة (35)</button>
+      </div>
+
+      <!-- Quiz Category Filters -->
+      <div class="flex flex-wrap items-center gap-2 mb-5" id="qCatFilters">
+        <button type="button" class="filter-pill active-gold px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition" data-qcat="all">جميع الأقسام</button>
+        <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition" data-qcat="intro">المقدمة والكيا الهراسي</button>
+        <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition" data-qcat="araf_anfal">الأعراف والأنفال</button>
+        <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition" data-qcat="tawbah_hud">التوبة ويونس وهود</button>
+        <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition" data-qcat="yusuf_hijr">يوسف والرعد وإبراهيم والحجر</button>
+        <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition" data-qcat="nahl_kahf">النحل والإسراء والكهف</button>
+      </div>
+
+      <!-- Questions Render Container -->
+      <div id="quizContainer" class="space-y-4"></div>
+    </section>
+
+  </div>
+
+<script>
+(function() {
+  const QUESTIONS = [{"id": "q1", "type": "mcq", "cat": "intro", "q": "وُلد الإمام الكيا الهراسي سنة 450 هـ في:", "opts": ["نيسابور", "طبرستان", "بغداد", "مرو"], "ans": 1, "exp": "وُلد الإمام أبو الحسن علي بن محمد الطبري المعروف بالكيا الهراسي في 5 ذي القعدة سنة 450 هـ بطبرستان، ثم رحل إلى نيسابور في الثامنة عشرة."}, {"id": "q2", "type": "mcq", "cat": "intro", "q": "معنى كلمة «الكيا» في اللغة العجمية:", "opts": ["الفقيه المحدّث", "الكبير القدر المقدّم بين الناس", "المفسّر المحقّق", "القاضي العادل"], "ans": 1, "exp": "«الكيا» بالعجمية تعني: الكبير القدر المقدّم بين الناس، وكان يُلقّب بعماد الدين."}, {"id": "q3", "type": "mcq", "cat": "intro", "q": "الشيخ الذي لازمه الكيا الهراسي في نيسابور وقال فيه «والبيان للكيا» هو:", "opts": ["الإمام الجصاص", "أبو إسحاق الشيرازي", "إمام الحرمين الجويني", "أبو بكر بن العربي"], "ans": 2, "exp": "لازم إمام الحرمين الجويني (ت 478 هـ) مع الغزالي والخوافي، وقال الجويني فيهم: «التحقيق للخوافي، والجريان للغزالي، والبيان للكيا»."}, {"id": "q4", "type": "mcq", "cat": "intro", "q": "تولى الإمام الكيا الهراسي التدريس بالمدرسة النظامية ببغداد سنة:", "opts": ["478 هـ", "485 هـ", "493 هـ", "504 هـ"], "ans": 2, "exp": "درّس ببيهق ثم تولى التدريس بالمدرسة النظامية ببغداد سنة 493 هـ حتى وفاته سنة 504 هـ."}, {"id": "q5", "type": "mcq", "cat": "intro", "q": "تُوفي الإمام الكيا الهراسي ببغداد سنة:", "opts": ["493 هـ", "500 هـ", "504 هـ", "510 هـ"], "ans": 2, "exp": "تُوفي ببغداد في أول المحرم سنة 504 هـ عن عمر ناهز 54 سنة."}, {"id": "q6", "type": "mcq", "cat": "intro", "q": "سبب المحنة التي تعرّض لها الكيا الهراسي وحُبس بسببها ثم ثبتت براءته هو:", "opts": ["خلافه مع الجصاص", "توافق لقبه مع لقب ابن الصباح الإسماعيلي الباطني", "فتوى في المواريث", "تركه التدريس بالنظامية"], "ans": 1, "exp": "أُشيع عنه أنه باطني فحبسه السلطان محمد وعزله، ثم ثبتت براءته وتبيّن أن الاشتباه جاء من توافق لقبه مع لقب ابن الصباح الإسماعيلي."}, {"id": "q7", "type": "mcq", "cat": "intro", "q": "المذهب الفقهي الذي ينتصر له الإمام الكيا الهراسي في كتابه «أحكام القرآن» هو:", "opts": ["المذهب الحنفي", "المذهب المالكي", "المذهب الشافعي", "المذهب الحنبلي"], "ans": 2, "exp": "من أهم أسباب تأليفه للكتاب قناعته بأن مذهب الإمام الشافعي أسدّ المذاهب وأقومها، وتطبيقه على كتاب الله والرد على مخالفيه كالجصاص."}, {"id": "q8", "type": "mcq", "cat": "intro", "q": "يسمي الكيا الهراسي الإمام الجصاص في كتابه «أحكام القرآن» بـ:", "opts": ["القرطبي", "الرازي", "الأزدي", "الطبري"], "ans": 1, "exp": "من مصادره الخمسة كتاب «أحكام القرآن» للجصاص، ويُسمّيه في كتابه «الرازي»."}, {"id": "e1", "type": "essay", "cat": "intro", "q": "اذكر أسباب تأليف الإمام الكيا الهراسي لكتابه «أحكام القرآن».", "model": "1- قناعته بأن مذهب الإمام الشافعي أسدّ المذاهب وأقومها وتطبيقه على كتاب الله تعالى.\n2- الرد على من عجز عن إدراك طرق استنباط الإمام الشافعي للأحكام من القرآن.\n3- تهذيب أقوال المفسرين التي تجاوزت حد البيان بين التطويل الممل والتقصير المخل."}, {"id": "e2", "type": "essay", "cat": "intro", "q": "ما أبرز معالم منهج الإمام الكيا الهراسي في «أحكام القرآن»؟", "model": "1- يرتّب آيات الأحكام على ترتيب المصحف الشريف.\n2- يميل إلى الاختصار وتوقّي التطويل.\n3- ينتصر لمذهب الإمام الشافعي ويردّ بقوة على مخالفيه كالجصاص (الرازي) والقاضي إسماعيل الأزدي."}, {"id": "e3", "type": "essay", "cat": "intro", "q": "عدّد المصادر الخمسة التي اعتمد عليها الكيا الهراسي في كتابه «أحكام القرآن».", "model": "1- أحكام القرآن للجصاص (يسميه الرازي).\n2- أحكام القرآن ومعاني القرآن للقاضي إسماعيل الأزدي.\n3- الرسالة للإمام الشافعي.\n4- السير الكبير لمحمد بن الحسن الشيباني.\n5- كتب المفسرين وأقوال السلف السابقة التي هذّبها."}, {"id": "e4", "type": "essay", "cat": "intro", "q": "اذكر أبرز شيوخ الكيا الهراسي، وتلاميذه، وثلاثة من مؤلفاته، وأثر كتابه فيمن بعده.", "model": "• شيوخه: إمام الحرمين الجويني، أبو علي الصفار، زيد بن صالح الآملي.\n• تلاميذه: الحافظ أبو طاهر السلفي، سعد الخير الأنصاري، ابن برهان، أبو منصور البزار.\n• مؤلفاته: أحكام القرآن، شفاء المسترشدين في مباحث المجتهدين، نقض مفردات الإمام أحمد، لوامع الدلائل.\n• أثره: نقل عنه واستفاد منه القرطبي في «الجامع»، والسيوطي في «الإكليل»، وابن الفرس وغيرهم."}, {"id": "q9", "type": "mcq", "cat": "araf_anfal", "q": "في قوله تعالى ﴿اتَّبِعُوا مَا أُنزِلَ إِلَيْكُم مِّن رَّبِّكُمْ﴾ (الأعراف: 3)، هل يدخل المباح تحت الأمر؟", "opts": ["يدخل اتفاقاً", "لا يدخل عند الجمهور، ويدخل عند الكعبي المعتزلي", "يدخل عند الشافعي فقط", "يدخل في العبادات دون المعاملات"], "ans": 1, "exp": "الجمهور على أن المباح لا يدخل تحت الأمر؛ لأن الأمر يقتضي الجزم والترجيح، بخلاف الكعبي المعتزلي الذي زعم أن المباح مأمور به."}, {"id": "q10", "type": "mcq", "cat": "araf_anfal", "q": "ذهب الجمهور في قوله تعالى ﴿خُذُوا زِينَتَكُمْ عِندَ كُلِّ مَسْجِدٍ﴾ (الأعراف: 31) إلى أن ستر العورة:", "opts": ["سنة مستحبة في الصلاة", "شرط لصحة الصلاة لا تصح بدونه مع القدرة", "واجب في الطواف فقط", "مخصوص بالرجال دون النساء"], "ans": 1, "exp": "ذهب الجمهور (أبو حنيفة والشافعي وأحمد ومالك في المشهور) إلى أن ستر العورة شرط لصحة الصلاة، وخالف مالك في رواية."}, {"id": "q11", "type": "mcq", "cat": "araf_anfal", "q": "ما حكم التأمين (قول آمين) بعد الفاتحة عند الجمهور استدلالاً بأدلة الدعاء وقوله تعالى ﴿ادْعُوا رَبَّكُمْ تَضَرُّعًا وَخُفْيَةً﴾؟", "opts": ["واجب تبطل الصلاة بتركه", "سنة مؤكدة، ويُجهر به في الجهرية عند الشافعي وأحمد، ويُسر عند أبي حنيفة ومالك", "مكروه في الصلاة", "مباح في السرية فقط"], "ans": 1, "exp": "التأمين سنة؛ يجهر به في الجهرية عند الشافعي وأحمد، ويسرّ به عند أبي حنيفة ومالك، والراجح الجهر لثبوته في الصحيحين."}, {"id": "q12", "type": "mcq", "cat": "araf_anfal", "q": "المراد بـ «العفو» في قوله تعالى ﴿خُذِ الْعَفْوَ وَأْمُرْ بِالْعُرْفِ وَأَعْرِضْ عَنِ الْجَاهِلِينَ﴾ (الأعراف: 199) على أصح الأقوال:", "opts": ["صدقة الفطر فقط", "ما عفا وسهل من أخلاق الناس ومعاملاتهم بلا تكلف", "القصاص في الجنايات", "إسقاط الديون كلها"], "ans": 1, "exp": "أصح الأقوال أن «العفو» هو الميسور والسهل من أخلاق الناس ومعاملاتهم (مداراة الناس وقبول ما تيسر منهم)."}, {"id": "q13", "type": "mcq", "cat": "araf_anfal", "q": "في مسألة القراءة خلف الإمام ﴿وَإِذَا قُرِئَ الْقُرْآنُ فَاسْتَمِعُوا لَهُ وَأَنصِتُوا﴾، ذهب الشافعي في الجديد إلى:", "opts": ["تحريم القراءة مطلقاً في السرية والجهرية", "وجوب قراءة الفاتحة على المأموم في السرية والجهرية جميعاً", "وجوبها في السرية وحرمتها في الجهرية", "استحبابها فقط دون وجوب"], "ans": 1, "exp": "مذهب الشافعي في الجديد وجوب قراءة الفاتحة على المأموم في السرية والجهرية لحديث «لا صلاة لمن لم يقرأ بفاتحة الكتاب»."}, {"id": "q14", "type": "mcq", "cat": "araf_anfal", "q": "المذهب الذي يرى وجوب قراءة الفاتحة على المأموم في السرية والإنصات في الجهرية (جمعاً بين الأدلة) هو مذهب:", "opts": ["الحنفية", "المالكية والحنابلة (والشافعي في القديم)", "الظاهرية", "الزيدية"], "ans": 1, "exp": "يرى مالك وأحمد والشافعي في القديم وجوب قراءتها في السرية، ووجوب الإنصات في الجهرية؛ جمعاً بين الآية وحديث الفاتحة."}, {"id": "q15", "type": "mcq", "cat": "araf_anfal", "q": "الفرق بين «الغنيمة» و«الفيء» أن الفيء هو:", "opts": ["ما أُخذ من الكفار بالقتال والقهر", "ما أُخذ من الكفار بغير قتال (كصلح أو جلاء)", "ما يُعطاه الجندي زيادة على سهمه", "ما يُصرف في مصالح المساجد"], "ans": 1, "exp": "الغنيمة: ما أُخذ بالقتال وإيجاف الخيل والركاب، أما الفيء فما أُخذ من الكفار بغير قتال، والنفل ما يُعطاه المقاتل زيادة تحريضاً."}, {"id": "q16", "type": "mcq", "cat": "araf_anfal", "q": "نُسخ حكم ثبات المسلم لعشرة من الكفار في سورة الأنفال إلى ثباته لـ:", "opts": ["خمسة", "ثلاثة", "اثنين (الضعف)", "واحد فقط"], "ans": 2, "exp": "في الآيتين 65–66 من الأنفال خفّف الله عن المؤمنين فصار الواجب ثبات المائة لمائتين (الواحد لاثنين)؛ فلا يجوز الفرار من مثليه."}, {"id": "q17", "type": "mcq", "cat": "araf_anfal", "q": "يجوز الفرار من الزحف شرعاً في حالتين استثنتهما الآية 16 من الأنفال، هما:", "opts": ["المتحرّف لقتال والمتحيّز إلى فئة", "التعب الشديد وقلة الزاد", "نزول المطر والليل", "خوف القتل وإذن القائد"], "ans": 0, "exp": "قال تعالى: ﴿إِلَّا مُتَحَرِّفًا لِّقِتَالٍ أَوْ مُتَحَيِّزًا إِلَىٰ فِئَةٍ﴾، وفيما عدا ذلك فالفرار من مثليه كبيرة من الكبائر."}, {"id": "q18", "type": "mcq", "cat": "araf_anfal", "q": "أول مَن يُبدأ به في قسمة الغنائم قبل تخميسها عند الشافعية:", "opts": ["سهم ذي القربى", "السلب للقاتل", "سهم المساكين", "سهم ابن السبيل"], "ans": 1, "exp": "تُقسم الغنيمة بعد إخراج السلب (عند من يرى استحقاق القاتل له) إلى خمسة أخماس: أربعة أخماس للغانمين، وخمس لله وللرسول ولذي القربى واليتامى والمساكين وابن السبيل."}, {"id": "q19", "type": "mcq", "cat": "araf_anfal", "q": "سهم ذي القربى في خُمس الغنيمة يختص عند الشافعي وأحمد بـ:", "opts": ["بني هاشم وبني المطلب", "بني هاشم فقط", "قريش كلها", "جميع فقراء المسلمين"], "ans": 0, "exp": "يرى الشافعي وأحمد أنه لبني هاشم وبني المطلب لعدم تفرّقهما في جاهلية ولا إسلام، ويسويان فيه بين الغني والفقير؛ ويرى أبو حنيفة سقوطه بوفاة النبي ﷺ."}, {"id": "q20", "type": "mcq", "cat": "araf_anfal", "q": "إذا دخل مسلم دار الحرب بغير إذن الإمام وأخذ مالاً تلصّصاً (التلصص)، فحكمه عند الشافعي:", "opts": ["يُخمّس كالغنائم", "يملكه الآخذ كله ولا يُخمّس عند الشافعي (وقيل يُخمّس)", "يُرد إلى بيت المال كاملاً", "يحرم عليه الانتفاع به"], "ans": 1, "exp": "مذهب الشافعي في المختلس والمتلصص أن ما أخذه يملكه الآخذ نفسه، بينما ذهب آخرون إلى تخميسه."}, {"id": "q21", "type": "mcq", "cat": "araf_anfal", "q": "في قوله تعالى ﴿وَإِمَّا تَخَافَنَّ مِن قَوْمٍ خِيَانَةً فَانبِذْ إِلَيْهِمْ عَلَىٰ سَوَاءٍ﴾ (الأنفال: 58)، لم ينبذ النبي ﷺ لأهل مكة العهد قبل الفتح لأنهم:", "opts": ["لم يكن بينهم عهد أصلاً", "نقضوا العهد فعلاً بمعاونة بني بكر على خزاعة", "أسلموا جميعاً قبل الفتح", "طلبوا تجديد الصلح"], "ans": 1, "exp": "النبذ على سواء لمن يُخشى غدره بأمارات، أما أهل مكة فنقضوا العهد فعلاً بمعاونتهم على خزاعة، فلم يحتاجوا إلى نبذ."}, {"id": "q22", "type": "mcq", "cat": "araf_anfal", "q": "حكم الأكل من الغنيمة قبل القسمة استدلالاً بقوله تعالى ﴿فَكُلُوا مِمَّا غَنِمْتُمْ حَلَالًا طَيِّبًا﴾ (الأنفال: 69):", "opts": ["محرم مطلقاً", "جائز لإطلاق الإباحة في الآية", "مكروه تحريماً", "خاص بالقائد فقط"], "ans": 1, "exp": "تدل الآية 69 من الأنفال على جواز الأكل من طعام الغنيمة وعلف الدواب قبل القسمة لإطلاق الإباحة."}, {"id": "q23", "type": "mcq", "cat": "araf_anfal", "q": "قوله تعالى ﴿وَأُولُو الْأَرْحَامِ بَعْضُهُمْ أَوْلَىٰ بِبَعْضٍ فِي كِتَابِ اللَّهِ﴾ (الأنفال: 75) نسخ التوارث بـ:", "opts": ["الزوجية", "الهجرة والمؤاخاة", "الرضاع", "الوصية"], "ans": 1, "exp": "كان التوارث في أول الإسلام بالهجرة والمؤاخاة بين المهاجرين والأنصار، ثم نُسخ بآية أولي الأرحام وآيات المواريث."}, {"id": "q24", "type": "mcq", "cat": "araf_anfal", "q": "الموقف الذي اختاره الإمام الكيا الهراسي في آية المسالمة ﴿وَإِن جَنَحُوا لِلسَّلْمِ فَاجْنَحْ لَهَا﴾ (الأنفال: 61):", "opts": ["أنها محكمة مطلقاً", "أنها منسوخة بآية السيف عند القدرة على قهر العدو، وتجوز عند العجز ولو ببذل مال", "أنها خاصة بأهل الكتاب فقط", "أنها تفيد وجوب الصلح دائماً"], "ans": 1, "exp": "اختار الكيا أنها منسوخة بآية السيف عند القدرة على قهر العدو، وتجوز المسالمة والموادعة عند العجز ولو ببذل مال (كفعل النبي ﷺ يوم الأحزاب)."}, {"id": "e5", "type": "essay", "cat": "araf_anfal", "q": "قارن بين مذاهب الفقهاء الأربعة في حكم قراءة المأموم خلف الإمام مع بيان دليل كل مذهب.", "model": "• الحنفية: تُكره قراءة المأموم خلف الإمام مطلقاً في السرية والجهرية؛ عملاً بظاهر آية ﴿فَاسْتَمِعُوا لَهُ وَأَنصِتُوا﴾ وحديث «من كان له إمام فقراءة الإمام له قراءة».\n• الشافعية (في الجديد): تجب قراءة الفاتحة على المأموم في السرية والجهرية جميعاً؛ لعموم حديث «لا صلاة لمن لم يقرأ بفاتحة الكتاب».\n• المالكية والحنابلة (والشافعي في القديم): تجب قراءة الفاتحة على المأموم في الصلاة السرية، ويجب عليه الإنصات في الجهرية؛ جمعاً بين الآية والحديث."}, {"id": "e6", "type": "essay", "cat": "araf_anfal", "q": "اذكر أقوال الفقهاء في حكم ستر العورة في الصلاة استناداً إلى قوله تعالى ﴿خُذُوا زِينَتَكُمْ عِندَ كُلِّ مَسْجِدٍ﴾.", "model": "• الجمهور (أبو حنيفة والشافعي وأحمد ومالك في المشهور): ستر العورة شرط لصحة الصلاة، فلا تصح صلاة من صلى مكشوف العورة مع القدرة على الستر.\n• رواية عن مالك: واجب غير شرط، فيأثم تاركه ولا تبطل صلاته.\n• والمراد بالزينة في الآية: اللباس الساتر للعورة، ويدخل فيه التجمّل المستحب للصلاة."}, {"id": "e7", "type": "essay", "cat": "araf_anfal", "q": "بيّن الفرق بين الأنفال والغنيمة والفيء، واذكر سبب نزول آية الأنفال.", "model": "• الغنيمة: ما أُخذ من الكفار بالقتال والقهر.\n• الفيء: ما أُخذ منهم بغير قتال (كصلح أو جلاء).\n• النفل (الأنفال): الزيادة على السهم التي يعطيها الإمام للمقاتل تحريضاً على القتال، وتُطلق أيضاً على الغنائم عموماً.\n• سبب النزول: اختلف المسلمون يوم بدر في الغنائم بين الشبان الذين باشروا القتال والشيوخ الذين حرسوا الراية، فنزلت ﴿يَسْأَلُونَكَ عَنِ الْأَنفَالِ قُلِ الْأَنفَالُ لِلَّهِ وَالرَّسُولِ﴾ فقسمها النبي ﷺ بينهم بالسواء."}, {"id": "e8", "type": "essay", "cat": "araf_anfal", "q": "فصّل القول في كيفية قسمة خُمس الغنيمة ومصرف سهم النبي ﷺ وسهم ذي القربى بعد وفاته ﷺ.", "model": "• عند الشافعية: يُقسم الخمس خمسة أسهم متساوية: سهم لله والرسول (يُصرف بعد وفاته في المصالح العامة للمسلمين كالسلاح والثغور)، وسهم لذي القربى (بنو هاشم وبنو المطلب للغني والفقير)، وسهم لليتامى، وسهم للمساكين، وسهم لابن السبيل.\n• عند الحنفية: سقط سهم النبي ﷺ وسهم ذي القربى بوفاته ﷺ، فيُقسم الخمس على الثلاثة الباقين (اليتامى والمساكين وابن السبيل)."}, {"id": "e9", "type": "essay", "cat": "araf_anfal", "q": "ما حكم الأسرى والإثخان في الأرض في ضوء قوله تعالى ﴿مَا كَانَ لِنَبِيٍّ أَن يَكُونَ لَهُ أَسْرَىٰ حَتَّىٰ يُثْخِنَ فِي الْأَرْضِ﴾؟", "model": "تدل الآية على أنه لا يجوز الأسر لنبي حتى يُثخن في العدو بالقتل لتحصل الهيبة وتنكسر شوكتهم. وقد عوتب المسلمون في أسرى بدر لأخذهم الفداء قبل الإثخان، ثم أُحلّت الغنائم والفداء بقوله تعالى ﴿لَّوْلَا كِتَابٌ مِّنَ اللَّهِ سَبَقَ لَمَسَّكُمْ فِيمَا أَخَذْتُمْ عَذَابٌ عَظِيمٌ * فَكُلُوا مِمَّا غَنِمْتُمْ حَلَالًا طَيِّبًا﴾."}, {"id": "e10", "type": "essay", "cat": "araf_anfal", "q": "اشرح معنى «الفتنة» في قوله تعالى ﴿وَقَاتِلُوهُمْ حَتَّىٰ لَا تَكُونَ فِتْنَةٌ﴾، وبيّن علاقة ذلك بقتال البغاة.", "model": "الفتنة في الآية هي الشرك وصدّ المؤمنين عن دينهم. أما قتال البغاة من المسلمين فمشروع لإزالة البغي وردّهم إلى الطاعة لا لتكفيرهم، ولا يُغنم مالهم ولا يُسبى نساؤهم ولا يُجهز على جريحهم، بخلاف قتال المشركين."}, {"id": "e11", "type": "essay", "cat": "araf_anfal", "q": "اذكر حكم الأكل والشرب بلا إسراف في قوله تعالى ﴿وَكُلُوا وَاشْرَبُوا وَلَا تُسْرِفُوا﴾، وما ضابط الإسراف؟", "model": "تدل الآية على إباحة الطيبات من المأكل والمشرب وتحريم الإسراف، وهو مجاوزة الحد المأذون فيه شرعاً سواء بتناول الحرام أو بالإفراط الضار بالبدن أو المال فيما لا مصلحة فيه."}, {"id": "e12", "type": "essay", "cat": "araf_anfal", "q": "تكلّم عن حكم الهجرة بعد فتح مكة في ضوء قوله تعالى ﴿إِنَّ الَّذِينَ آمَنُوا وَهَاجَرُوا﴾ وقوله ﷺ «لا هجرة بعد الفتح».", "model": "كانت الهجرة من مكة إلى المدينة واجبة قبل الفتح، ثم زال وجوب الهجرة من مكة بفتحها وصيرورتها دار إسلام لقوله ﷺ: «لا هجرة بعد الفتح ولكن جهاد ونية». أما الهجرة من دار الكفر لمن عجز عن إظهار دينه فباقية إلى يوم القيامة."}, {"id": "q25", "type": "mcq", "cat": "tawbah_hud", "q": "القول الراجح في المراد بـ «يوم الحج الأكبر» في قوله تعالى ﴿وَأَذَانٌ مِّنَ اللَّهِ وَرَسُولِهِ إِلَى النَّاسِ يَوْمَ الْحَجِّ الْأَكْبَرِ﴾ (التوبة: 3) هو:", "opts": ["يوم التروية", "يوم عرفة", "يوم النحر (العاشر من ذي الحجة)", "أيام التشريق"], "ans": 2, "exp": "الراجح أنه يوم النحر (العاشر من ذي الحجة) لحديث ابن عمر في البخاري أنه ﷺ وقف يوم النحر بين الجمرات وقال: «هذا يوم الحج الأكبر»، وهو قول الجمهور."}, {"id": "q26", "type": "mcq", "cat": "tawbah_hud", "q": "حكم دخول الكفار المسجد الحرام عند الشافعي استدلالاً بآية التوبة 28 ﴿إِنَّمَا الْمُشْرِكُونَ نَجَسٌ فَلَا يَقْرَبُوا الْمَسْجِدَ الْحَرَامَ﴾:", "opts": ["يجوز بإذن الإمام", "يُمنعون من المسجد الحرام وسائر الحرم، ويجوز دخولهم غيره من المساجد بإذن", "يُمنعون من جميع مساجد الدنيا مطلقاً", "يجوز في الحج فقط"], "ans": 1, "exp": "عند الشافعية: يُمنعون من المسجد الحرام وسائر الحرم مطلقاً، ويجوز دخولهم غيره من المساجد بإذن مسلم، بينما يمنعهم مالك من كل المساجد، ويجيز أبو حنيفة دخولهم كل المساجد حتى المسجد الحرام."}, {"id": "q27", "type": "mcq", "cat": "tawbah_hud", "q": "قصة ثعلبة بن حاطب في سبب نزول ﴿وَمِنْهُم مَّنْ عَاهَدَ اللَّهَ﴾ (التوبة: 75) حكمها عند المحققين من المفسرين والمحدثين:", "opts": ["صحيحة متفق عليها", "ضعيفة جداً لا تصح سنداً ولا متناً لأن ثعلبة بدري", "حسنة لغيرها", "متواترة"], "ans": 1, "exp": "ضعّفها كبار الحفاظ كابن حجر والقرطبي وغيرهم؛ لأن ثعلبة بن حاطب صحابي بدري شهد بدراً، وإنما نزلت الآية في بعض المنافقين."}, {"id": "q28", "type": "mcq", "cat": "tawbah_hud", "q": "حكم الصلاة على الكفار والمنافقين والقيام على قبورهم في قوله تعالى ﴿وَلَا تُصَلِّ عَلَىٰ أَحَدٍ مِّنْهُم مَّاتَ أَبَدًا﴾ (التوبة: 84):", "opts": ["مكروه تنزيهاً", "محرم قطعاً بنص القرآن", "جائز للأقارب فقط", "مباح للضرورة"], "ans": 1, "exp": "نهت الآية نهياً جازماً عن الصلاة على الكافر والمنافق المعلوم نفاقه والوقوف على قبره للدعاء له."}, {"id": "q29", "type": "mcq", "cat": "tawbah_hud", "q": "في قوله تعالى ﴿قُلْ مَا يَكُونُ لِي أَنْ أُبَدِّلَهُ مِن تِلْقَاءِ نَفْسِي﴾ (يونس: 15)، مذهب الإمام الشافعي في نسخ القرآن بالسنة:", "opts": ["يجيزه مطلقاً بالسنة الآحاد والمتواترة", "لا يجيز نسخ القرآن بالسنة (لا الآحاد ولا المتواترة)", "يجيزه بالسنة الآحاد فقط", "يرى أن السنة تنسخ القرآن في العبادات فقط"], "ans": 1, "exp": "ذهب الشافعي إلى أن القرآن لا يُنسخ إلا بالقرآن، ولا يُنسخ بالسنة؛ بينما أجاز الجمهور (أبو حنيفة ومالك وأحمد في رواية) نسخه بالسنة المتواترة."}, {"id": "q30", "type": "mcq", "cat": "tawbah_hud", "q": "استدل نفاة القياس (كالظاهرية) بآية يونس 59 ﴿قُلْ آللَّهُ أَذِنَ لَكُمْ أَمْ عَلَى اللَّهِ تَفْتَرُونَ﴾، وردّ عليهم الجمهور بأن القياس:", "opts": ["عمل بالهوى", "مأذون فيه شرعاً بالكتاب والسنة والإجماع، وليس افتراءً على الله", "خاص بالصحابة", "محرم في الحدود فقط"], "ans": 1, "exp": "ردّ الجمهور بأن القياس الصحيح المنضبط بشروطه مأذون فيه شرعاً بدلالة الكتاب والسنة وإجماع الصحابة، فلا يدخل في الافتراء المذموم."}, {"id": "q31", "type": "mcq", "cat": "tawbah_hud", "q": "حكم صلاة الجماعة عند الشافعية في الأصح (في ضوء آية يونس 87 والأحاديث):", "opts": ["شرط لصحة الصلاة", "فرض كفاية (وقيل سنة مؤكدة)", "مباحة فقط", "واجبة على النساء والرجال"], "ans": 1, "exp": "عند الشافعية في الأصح فرض كفاية، وعند الحنابلة فرض عين، وعند الحنفية والمالكية سنة مؤكدة، وتسقط بالأعذار العامة كالمطر والريح والخاصة كالمرض وحضرة الطعام."}, {"id": "q32", "type": "mcq", "cat": "tawbah_hud", "q": "هل يصح صيام واجب آخر (كالنذر أو القضاء) في شهر رمضان عند الجمهور (استدلالاً بهود: 15 وقاعدة الإخلاص وتعيين الوقت)؟", "opts": ["يصح ويُجزئ عن الاثنين", "لا يقع إلا عن رمضان ولا يصح غيره فيه عند الجمهور (خلافاً لأبي حنيفة في المسافر والمريض)", "يصح للنذر دون القضاء", "تبطل النية ولا يقع عن شيء"], "ans": 1, "exp": "رمضان ظرف متعين لصومه فلا يسع غيره عند الجمهور (الشافعي ومالك وأحمد)، وأجاز أبو حنيفة للمسافر والمريض صيام واجب آخر فيه."}, {"id": "q33", "type": "mcq", "cat": "tawbah_hud", "q": "حكم النية في الوضوء عند الشافعية والمالكية والحنابلة:", "opts": ["سنة مستحبة", "ركن وشرط لا يصح الوضوء إلا بها", "واجبة في الغسل دون الوضوء", "شرط في التيمم فقط"], "ans": 1, "exp": "النية ركن في الوضوء عند الجمهور (الشافعي ومالك وأحمد) لحديث «إنما الأعمال بالنيات»، وقال أبو حنيفة: الوضوء طهارة مائية غير معقولة المعنى فتكفي بلا نية."}, {"id": "q34", "type": "mcq", "cat": "tawbah_hud", "q": "قوله تعالى لنوح عليه السلام ﴿إِنَّهُ لَيْسَ مِنْ أَهْلِكَ إِنَّهُ عَمَلٌ غَيْرُ صَالِحٍ﴾ (هود: 46) يدل على أن:", "opts": ["ابنه ليس من صلبه", "الولاية والميراث في الدين تنقطع بالكفر، وهو ابنه حقيقةً", "المسلم يرث الكافر", "الكافر يرث المسلم"], "ans": 1, "exp": "هو ابنه من صلبه حقيقةً، وإنما نُفيت عنه الأهلية الدينية التي وعد الله بنجاتها بسبب كفره؛ وفيه دليل على انقطاع التوارث والولاية باختلاف الدين."}, {"id": "q35", "type": "mcq", "cat": "tawbah_hud", "q": "في قوله تعالى ﴿هُوَ أَنشَأَكُم مِّنَ الْأَرْضِ وَاسْتَعْمَرَكُمْ فِيهَا﴾ (هود: 61)، يدل «استعمركم» عند الجمهور على:", "opts": ["وجوب عمارة الأرض بالزراعة والبناء على الكفاية", "تحريم السكن في المدن", "إباحة التخريب", "فرض عين على كل فرد"], "ans": 0, "exp": "طلب منكم عمارتها بما تحتاجون إليه من بناء وزراعة وغرس، وعمارة الأرض من فروض الكفايات."}, {"id": "q36", "type": "mcq", "cat": "tawbah_hud", "q": "قاعدة أصولية مستفادة من قصة ضيف إبراهيم عليه السلام (هود: 69–74):", "opts": ["جواز تأخير البيان عن وقت الحاجة", "عدم جواز تأخير البيان عن وقت الحاجة، وجوازه عن وقت الخطاب", "نسخ الشرائع قبل التمكن", "تخصيص العام بالمفهوم"], "ans": 1, "exp": "يجوز تأخير البيان عن وقت الخطاب، ولا يجوز تأخيره عن وقت الحاجة؛ فلما أوجس إبراهيم منهم خيفة بادروا بالبيان: ﴿قَالُوا لَا تَخَفْ﴾."}, {"id": "q37", "type": "mcq", "cat": "tawbah_hud", "q": "إطلاق لفظ «الصلاة» في قوله تعالى ﴿قَالُوا يَا شُعَيْبُ أَصَلَاتُكَ تَأْمُرُكَ﴾ (هود: 87) يُراد به:", "opts": ["صلاة الفجر فقط", "الدين والعبادة عموماً، أو الصلاة المعروفة لكونها تنهى عن الفحشاء والمنكر", "الدعاء فقط", "الزكاة"], "ans": 1, "exp": "أُطلقت الصلاة هنا على الدين والعبادة كلها، وقيل على الصلاة الشرعية لأنها أعظم العبادات وأكثرها نهياً عن الفساد."}, {"id": "q38", "type": "mcq", "cat": "tawbah_hud", "q": "القول الراجح في المراد بـ ﴿طَرَفَيِ النَّهَارِ وَزُلَفًا مِّنَ اللَّيْلِ﴾ (هود: 114) هو:", "opts": ["صلاة الضحى والوتر", "عموم الصلوات الخمس المفروضة (الفجر والظهر والعصر طرفا النهار، والمغرب والعشاء زلفاً من الليل)", "الفجر والمغرب فقط", "قيام الليل"], "ans": 1, "exp": "الراجح شمول الآية للصلوات الخمس: طرفا النهار (الفجر والظهر والعصر)، وزلفاً من الليل (المغرب والعشاء)."}, {"id": "e13", "type": "essay", "cat": "tawbah_hud", "q": "قارن بين مذاهب الفقهاء في حكم دخول الكفار المسجد الحرام وسائر المساجد (التوبة: 28).", "model": "• الحنفية: يجوز لأهل الذمة دخول المسجد الحرام وسائر المساجد، والمراد بالنهي في الآية منعهم من الحج والعمرة والتسلط.\n• المالكية: يُمنع الكفار من دخول المسجد الحرام وجميع مساجد الدنيا مطلقاً.\n• الشافعية: يُمنعون من المسجد الحرام وسائر الحرم مطلقاً، ويجوز دخولهم غيره من المساجد بإذن مسلم.\n• الحنابلة: يُمنعون من الحرم كله، ويجوز دخولهم غيره من المساجد بإذن ومصلحة."}, {"id": "e14", "type": "essay", "cat": "tawbah_hud", "q": "اذكر أبرز الأقوال الستة في المراد بـ «يوم الحج الأكبر» (التوبة: 3)، وبيّن القول الراجح مع دليله.", "model": "• الأقوال: (1) يوم عرفة (عمر والشافعي والجصاص)، (2) يوم النحر (علي في رواية وابن عمر والطبري والجمهور)، (3) أيام الحج كلها (الثوري ومجاهد)، (4) يوم حجة النبي ﷺ (ابن سيرين)، (5) القِران والأصغر الإفراد، (6) الحج والأصغر العمرة.\n• القول الراجح: يوم النحر (العاشر من ذي الحجة)؛ لحديث ابن عمر في البخاري أنه ﷺ وقف يوم النحر بين الجمرات وقال: «هذا يوم الحج الأكبر»، ولكثرة أفعال الحج فيه."}, {"id": "e15", "type": "essay", "cat": "tawbah_hud", "q": "ما حكم قتل البهيمة الصائلة؟ وما دليله من سورة التوبة (الآية 91)؟", "model": "يجوز دفع البهيمة الصائلة ولو أدى ذلك إلى قتلها ولا ضمان على الدافع إذا لم يندفع شرّها إلا بالقتل؛ لأن المعتدى عليه مأذون له في دفع الضرر عن نفسه وماله، ولا سبيل على المحسنين ﴿مَا عَلَى الْمُحْسِنِينَ مِن سَبِيلٍ﴾."}, {"id": "e16", "type": "essay", "cat": "tawbah_hud", "q": "وضّح الخلاف الأصولي في مسألة «نسخ القرآن بالسنة» في ضوء آية يونس 15.", "model": "• الإمام الشافعي: لا يجوز نسخ القرآن بالسنة (لا الآحاد ولا المتواترة)؛ لقوله تعالى ﴿مَا نَنسَخْ مِنْ آيَةٍ أَوْ نُنسِهَا نَأْتِ بِخَيْرٍ مِّنْهَا أَوْ مِثْلِهَا﴾ وقوله ﴿قُلْ مَا يَكُونُ لِي أَنْ أُبَدِّلَهُ مِن تِلْقَاءِ نَفْسِي﴾.\n• الجمهور (أبو حنيفة ومالك وأحمد في رواية): يجوز نسخ القرآن بالسنة المتواترة لأن الكل وحي من الله تعالى ﴿وَمَا يَنطِقُ عَنِ الْهَوَىٰ﴾."}, {"id": "e17", "type": "essay", "cat": "tawbah_hud", "q": "اذكر حكم صلاة الجماعة عند المذاهب الأربعة، وبيّن الأعذار العامة والخاصة المبيحة للتخلف عنها.", "model": "• حكمها: فرض كفاية عند الشافعية في الأصح، فرض عين عند الحنابلة، سنة مؤكدة عند الحنفية والمالكية.\n• الأعذار العامة: المطر الشديد، الوحل، الريح العاصفة في الليلة المظلمة، شدة البرد أو الحر.\n• الأعذار الخاصة: المرض، الخوف على النفس أو المال، حضرة الطعام مع التوقان إليه، ومدافعة الأخبثين."}, {"id": "e18", "type": "essay", "cat": "tawbah_hud", "q": "ما حكم الركون إلى الظالمين ومجالستهم في ضوء قوله تعالى ﴿وَلَا تَرْكَنُوا إِلَى الَّذِينَ ظَلَمُوا﴾ (هود: 113)؟", "model": "الركون هو الميل اليسير والموافقة والرضا بأفعال الظالمين أو مداهنتهم، وهو محرم شرعاً؛ ويدخل فيه مجالسة الظالمين والفسقة على وجه الإيناس والرضا بظلمهم، أما مخالطتهم للإنكار أو النصيحة أو دفع ضرر فجائزة بقدر الحاجة."}, {"id": "e19", "type": "essay", "cat": "tawbah_hud", "q": "ما المراد بـ «طرفي النهار وزلفاً من الليل» (هود: 114)؟ وما القول الراجح؟", "model": "قيل: طرفا النهار الفجر والعصر، وقيل الفجر والمغرب، وقيل الفجر والظهر والعصر. والقول الراجح أنها شاملة للصلوات الخمس المفروضة؛ فطرفا النهار يشملان الفجر والظهر والعصر، وزلفاً من الليل يشمل المغرب والعشاء."}, {"id": "q39", "type": "mcq", "cat": "yusuf_hijr", "q": "استفاد العلماء من قول يعقوب ﴿لَا تَقْصُصْ رُؤْيَاكَ عَلَىٰ إِخْوَتِكَ فَيَكِيدُوا لَكَ كَيْدًا﴾ (يوسف: 5) مشروعية:", "opts": ["كتمان النعمة خشية الحسد", "وجوب إظهار كل الرؤى", "تحريم تفسير الأحلام", "قطيعة الإخوة"], "ans": 0, "exp": "تدل الآية على مشروعية كتمان النعمة والرؤيا الحسنة عمن يُخشى حسده أو كيده؛ استعانةً على قضاء الحوائج بالكتمان."}, {"id": "q40", "type": "mcq", "cat": "yusuf_hijr", "q": "في قصة قميص يوسف ﴿إِن كَانَ قَمِيصُهُ قُدَّ مِن قُبُلٍ... وَإِن كَانَ قَمِيصُهُ قُدَّ مِن دُبُرٍ﴾ (يوسف: 26–27) دليل على:", "opts": ["إهدار القرائن مطلقاً", "العمل بالعلامة والقرينة القوية (كاللقطة ومتاع البيت)", "قبول شهادة الصبي مطلقاً", "بطلان القضاء بالبينة"], "ans": 1, "exp": "فيها أصل في الحكم بالعلامة والأمارة الظاهرة (كما في تعريف اللقطة، وتنازع الزوجين في متاع البيت، وأقضية شريح وإياس)."}, {"id": "q41", "type": "mcq", "cat": "yusuf_hijr", "q": "يستفاد من قوله تعالى ﴿وَشَرَوْهُ بِثَمَنٍ بَخْسٍ دَرَاهِمَ مَعْدُودَةٍ﴾ (يوسف: 20) في أحكام اللقيط أن:", "opts": ["اللقيط رقيق لملتقطه", "الحر لا يصح بيعه ولا يُسترقّ، واللقيط حرّ الأصل", "يجوز بيع اللقيط بدراهم معدودة", "اللقيط لا يُلتقط"], "ans": 1, "exp": "الحر لا يُسترق ولا يصح بيعه، واللقيط محكوم بحريته وإسلامه في دار الإسلام، والتقاطه فرض كفاية."}, {"id": "q42", "type": "mcq", "cat": "yusuf_hijr", "q": "يستفاد من قول يوسف ﴿اجْعَلْنِي عَلَىٰ خَزَائِنِ الْأَرْضِ إِنِّي حَفِيظٌ عَلِيمٌ﴾ (يوسف: 55) جواز:", "opts": ["تزكية النفس للتفاخر دائماً", "وصف الإنسان نفسه بالفضل والكفاءة وطلب الولاية إذا كان أهلاً لها لمصلحة عامة", "التولي لغير المؤهل", "تولي القضاء للجاهل"], "ans": 1, "exp": "يجوز وصف النفس بالكفاءة وطلب الولاية لمن علم من نفسه الأمانة والقدرة عند الحاجة وتعيّن المصلحة العامة، ولا يُعدّ ذلك من التزكية المذمومة."}, {"id": "q43", "type": "mcq", "cat": "yusuf_hijr", "q": "قوله تعالى ﴿وَلِمَن جَاءَ بِهِ حِمْلُ بَعِيرٍ وَأَنَا بِهِ زَعِيمٌ﴾ (يوسف: 72) أصل شرعي في مشروعية:", "opts": ["الشفعة", "الجعالة والكفالة (الضمان)", "السَّلَم", "المضاربة"], "ans": 1, "exp": "﴿حِمْلُ بَعِيرٍ﴾ أصل في مشروعية الجعالة (وهي جائزة عند الجمهور الشافعي ومالك وأحمد، ومنعها أبو حنيفة إلا في ردّ الآبق)، و﴿وَأَنَا بِهِ زَعِيمٌ﴾ أصل في الكفالة والضمان."}, {"id": "q44", "type": "mcq", "cat": "yusuf_hijr", "q": "في قوله تعالى ﴿كَذَٰلِكَ كِدْنَا لِيُوسُفَ﴾ (يوسف: 76) دليل على:", "opts": ["جواز كل حيلة ولو لإسقاط حق", "جواز الحيلة المباحة والمعاريض للتوصل إلى حق شرعي دون ظلم", "تحريم المعاريض مطلقاً", "إباحة الكذب الصريح في المعاملات"], "ans": 1, "exp": "تجوز الحيلة المباحة والمعاريض للتوصل إلى حق مشروع بلا إضرار بأحد، وتحرم الحيل المحرمة التي تُسقط واجباً أو تستحل محرماً."}, {"id": "q45", "type": "mcq", "cat": "yusuf_hijr", "q": "أجرة الكيّال والوزّان في البيع (استدلالاً بيوسف: 88 ﴿فَأَوْفِ لَنَا الْكَيْلَ﴾) تكون على:", "opts": ["المشتري دائماً", "البائع لأن إيفاء الكيل والتسليم واجب عليه", "بيت المال", "مناصفة وجوباً"], "ans": 1, "exp": "أجرة الكيّال والوزّان على البائع؛ لأن عليه تسليم المبيع موفّى، بينما أجرة نقاد الثمن على المشتري عند بعضهم وقيل على البائع."}, {"id": "q46", "type": "mcq", "cat": "yusuf_hijr", "q": "القول الراجح في مسألة «حيض الحامل» (الرعد: 8 ﴿وَمَا تَغِيضُ الْأَرْحَامُ وَمَا تَزْدَادُ﴾) هو:", "opts": ["أن الحامل لا تحيض أبداً مطلقاً", "أن الحامل قد تحيض (مذهب الشافعي في الأظهر ومالك) إذا رأت الدم بصفات الحيض", "أن دمها نفاس دائماً", "أن دمها يفسد حملها"], "ans": 1, "exp": "مذهب الشافعي (في الأظهر) ومالك أن الحامل قد تحيض، بينما يرى أبو حنيفة وأحمد أن الحامل لا تحيض وما تراه دم فساد واستحاضة."}, {"id": "q47", "type": "mcq", "cat": "yusuf_hijr", "q": "المراد بلفظ «الحين» في قوله تعالى ﴿تُؤْتِي أُكُلَهَا كُلَّ حِينٍ بِإِذْنِ رَبِّهَا﴾ (إبراهيم: 25) عند ابن عباس وأكثر السلف في مدة اليمين:", "opts": ["ساعة واحدة", "ستة أشهر (وقيل سنة، وقيل أربعون سنة، وقيل يرجع إلى نية الحالف)", "ثلاثة أيام", "أسبوع واحد"], "ans": 1, "exp": "نُقل عن ابن عباس أن «الحين» في الآية ستة أشهر؛ وعند الشافعية والحنفية في الأيمان يُرجع لنية الحالف أو أقل ما ينطلق عليه الاسم، وعند أبي حنيفة ستة أشهر."}, {"id": "q48", "type": "mcq", "cat": "yusuf_hijr", "q": "أقسم الله تعالى بحياة نبيه ﷺ في سورة الحجر (الآية 72) بقوله ﴿لَعَمْرُكَ إِنَّهُمْ لَفِي سَكْرَتِهِمْ يَعْمَهُونَ﴾، وحكم حلف المخلوق بغير الله:", "opts": ["جائز قياساً على قسم الله بخلقه", "منهي عنه ولا تنعقد به يمين ولا كفارة فيه عند الجمهور", "واجب في القضاء", "تجب فيه الكفارة كاليمين بالله"], "ans": 1, "exp": "لله تعالى أن يقسم بما شاء من خلقه تعظيماً، أما المخلوق فممنوع من الحلف بغير الله لحديث «من كان حالفاً فليحلف بالله أو ليصمت»، ولا كفارة فيه عند الجمهور."}, {"id": "q49", "type": "mcq", "cat": "yusuf_hijr", "q": "من حلف بـ «القرآن» أو بصفة من صفات الله الذاتية (كعلم الله وعزته)، فحكم يمينه عند الجمهور:", "opts": ["لا تنعقد يميناً", "تنعقد يميناً وتجب الكفارة بالحنث لأن القرآن كلام الله وصفة من صفاته", "شرك أكبر", "مكروه بلا كفارة"], "ans": 1, "exp": "الحلف بأسماء الله وصفاته الذاتية (ومنها القرآن كلام الله) يمين منعقدة تجب فيها الكفارة عند الحنث."}, {"id": "q50", "type": "mcq", "cat": "yusuf_hijr", "q": "المذهب الذي شذّ فأوجب الكفارة في الحلف بـ «النبي ﷺ» (استثناءً من الحلف بغير الله) هو رواية عن:", "opts": ["أبي حنيفة", "الشافعي", "الإمام أحمد بن حنبل", "الظاهرية"], "ans": 2, "exp": "الجمهور (أبو حنيفة ومالك والشافعي ورواية عن أحمد) على عدم انعقاد اليمين ولا كفارة بالحلف بالنبي ﷺ، وفي رواية عن أحمد تنعقد وتجب الكفارة تعظيماً."}, {"id": "q51", "type": "mcq", "cat": "yusuf_hijr", "q": "أمر يعقوب بنيه في قوله ﴿لَا تَدْخُلُوا مِن بَابٍ وَاحِدٍ وَادْخُلُوا مِنْ أَبْوَابٍ مُّتَفَرِّقَةٍ﴾ (يوسف: 67) يدل على:", "opts": ["إنكار القدر", "مشروعية الأخذ بالأسباب والتوقي من العين مع التوكل على الله", "وجوب التفرق في السفر دائماً", "عدم نفع الحذر"], "ans": 1, "exp": "أمرهم بذلك خوفاً عليهم من العين لجمالهم وكثرتهم، مع إقراره بأن الحذر لا يغني من القدر ﴿وَمَا أُغْنِي عَنكُم مِّنَ اللَّهِ مِن شَيْءٍ﴾؛ ففيه الجمع بين الأخذ بالأسباب والتوكل."}, {"id": "q52", "type": "mcq", "cat": "yusuf_hijr", "q": "المراد بـ «الصبر الجميل» في قول يعقوب عليه السلام ﴿فَصَبْرٌ جَمِيلٌ﴾ (يوسف: 18) هو:", "opts": ["الصبر مع الشكوى للناس", "الصبر الذي لا جزع فيه ولا شكوى للمخلوقين", "البكاء الشديد", "ترك الدعاء"], "ans": 1, "exp": "الصبر الجميل هو الصبر بلا جزع ولا تسخّط ولا شكوى للخلق، ولا ينافيه بثّ الحزن إلى الله تعالى."}, {"id": "q53", "type": "mcq", "cat": "yusuf_hijr", "q": "امتناع يوسف عليه السلام عن الخروج من السجن حتى تظهر براءته ﴿ارْجِعْ إِلَىٰ رَبِّكَ فَاسْأَلْهُ مَا بَالُ النِّسْوَةِ﴾ (يوسف: 50) يدل على:", "opts": ["جواز اتهام الأبرياء", "مشروعية دفع التهمة عن النفس وصيانة العرض قبل تولي المناصب", "تحريم الخروج من السجن", "وجوب السكوت عن التهمة"], "ans": 1, "exp": "فيه دليل على مشروعية طلب إظهار البراءة ودفع الريبة عن العرض، خاصة لمن سيتولى أمراً عاماً."}, {"id": "e20", "type": "essay", "cat": "yusuf_hijr", "q": "اذكر تطبيقات الحكم بالعلامة والقرينة المستفادة من قصة قميص يوسف (يوسف: 18، 26).", "model": "1- دفع اللقطة لمن يصف عفاصها ووكاءها وعلاماتها.\n2- الفصل بين الزوجين عند التنازع في متاع البيت (فما يصلح للرجال للرجل، وما يصلح للنساء للمرأة).\n3- أقضية شريح القاضي وإياس بن معاوية القائمة على الفراسة والقرائن القوية المقترنة بالبينات."}, {"id": "e21", "type": "essay", "cat": "yusuf_hijr", "q": "وضّح حكم الجعالة عند المذاهب الفقهية ودليلها من سورة يوسف (الآية 72).", "model": "• الدليل: قوله تعالى ﴿وَلِمَن جَاءَ بِهِ حِمْلُ بَعِيرٍ وَأَنَا بِهِ زَعِيمٌ﴾.\n• الجمهور (الشافعية والمالكية والحنابلة): الجعالة جائزة شرعاً؛ لحاجة الناس إليها كمن يضيع منه مال أو دابة فيجعل جعلاً لمن يردّه، وهي عقد جائز (غير لازم) قبل تمام العمل.\n• الحنفية: منعوا الجعالة لما فيها من الجهالة، واستثنوا ردّ الآبق استحساناً."}, {"id": "e22", "type": "essay", "cat": "yusuf_hijr", "q": "قارن بين آراء الفقهاء في مسألة «حيض الحامل» (الرعد: 8) وبيّن القول الراجح.", "model": "• الشافعي (في الأظهر) ومالك: الحامل قد تحيض، فما تراه من دم بصفات الحيض وفي زمنه يُعدّ حيضاً تترك به الصلاة والصوم.\n• أبو حنيفة وأحمد: الحامل لا تحيض لأن فم الرحم ينسدّ بالحمل، فما تراه دم فساد واستحاضة لا يمنع الصلاة ولا الصوم.\n• الراجح (عند الكيا والشافعية): إمكان حيض الحامل؛ لعموم أدلة الحيض وثبوته بالوجود والواقع."}, {"id": "e23", "type": "essay", "cat": "yusuf_hijr", "q": "اذكر تفريعات مسألة «الحلف بغير الله» السبعة في ضوء آية الحجر 72 ﴿لَعَمْرُكَ﴾.", "model": "1- حلف الله بخلقه جائز له سبحانه تعظيماً، وممنوع على المخلوق.\n2- الحلف بأسماء الله وصفاته الذاتية (كالقرآن وعزة الله) يمين منعقدة فيها كفارة.\n3- الحلف بالمخلوقات (كالكعبة والآباء والأمانة) منهي عنه ولا تنعقد به يمين ولا كفارة.\n4- الحلف بالنبي ﷺ: لا كفارة فيه عند الجمهور، وفي رواية عن أحمد تجب الكفارة.\n5- إذا قُصد بالحلف بغير الله تعظيمه كتعظيم الله فهو شرك أكبر، وإلا فشرك أصغر أو مكروه.\n6- من جرى على لسانه بلا قصد كـ «لعمري» فهو من لغو اليمين.\n7- اليمين بالطلاق والعتاق لها أحكامها الخاصة في الفقه ولا تُقاس على الحلف بالمخلوقات."}, {"id": "e24", "type": "essay", "cat": "yusuf_hijr", "q": "ما المراد بلفظ «الحين» في سورة إبراهيم (الآية 25)؟ وما أثره الفقهي في الأيمان والنذور؟", "model": "ورد في تفسير «الحين» أقوال: ستة أشهر (عن ابن عباس)، وسنة، وأربعون سنة، والوقت المطلق. وأثره الفقهي: من حلف لا يكلم فلاناً «حيناً» يُحمل على نيته، فإن لم ينوِ شيئاً فعند أبي حنيفة ستة أشهر، وعند الشافعي يُحمل على أقل ما يقع عليه الاسم (أو العرف)."}, {"id": "e25", "type": "essay", "cat": "yusuf_hijr", "q": "متى يجوز للمسلم وصف نفسه بالفضل وطلب الولاية؟ استدل من سورة يوسف (الآية 55).", "model": "يجوز عند تحقق المصلحة العامة وعلم الشخص من نفسه الأمانة والكفاءة وعدم وجود من يقوم مقامه على الوجه الأكمل، كما قال يوسف عليه السلام ﴿اجْعَلْنِي عَلَىٰ خَزَائِنِ الْأَرْضِ إِنِّي حَفِيظٌ عَلِيمٌ﴾؛ أما إذا كان لمجرد الفخر أو مع عدم الأهلية فمذموم."}, {"id": "e26", "type": "essay", "cat": "yusuf_hijr", "q": "فرّق بين الحيلة المباحة والحيلة المحرمة مع الاستدلال من سورة يوسف (الآية 76).", "model": "• الحيلة المباحة: ما يُتوصل بها إلى حق مشروع أو دفع ظلم من غير إضرار ولا إبطال حكم شرعي، كصنيع يوسف ﴿كَذَٰلِكَ كِدْنَا لِيُوسُفَ﴾ ليُبقي أخاه عنده، وكالمعاريض في الكلام.\n• الحيلة المحرمة: ما يُقصد بها إسقاط واجب أو استحلال محرم (كحيل الربا والتحليل وإسقاط الزكاة)."}, {"id": "e27", "type": "essay", "cat": "yusuf_hijr", "q": "على مَن تجب أجرة الكيّال والوزّان ونقّاد الثمن في البيع (يوسف: 88)؟", "model": "تجب أجرة الكيّال والوزّان على البائع؛ لأن تسليم المبيع موفّى من واجباته ﴿فَأَوْفِ لَنَا الْكَيْلَ﴾. أما أجرة نقّاد الثمن (فحص العملة) فعلى المشتري لأن عليه تسليم الثمن سليماً، وقيل على البائع."}, {"id": "q54", "type": "mcq", "cat": "nahl_kahf", "q": "حكم جلود الميتة بعد الدباغة عند الإمام الشافعي (في ضوء النحل: 5 وحديث «أيما إهاب دبغ فقد طهر»):", "opts": ["لا يطهر جلد ميتة مطلقاً", "يطهر جلد كل ميتة بالدباغ إلا الكلب والخنزير وما تولّد منهما", "يطهر جلد مأكول اللحم فقط", "يطهر الكلب دون الخنزير"], "ans": 1, "exp": "مذهب الشافعي طهارة كل جلد ميتة بالدباغ إلا الكلب والخنزير، ومذهب أبي حنيفة يطهر الجميع إلا الخنزير، ومذهب أحمد في المشهور لا يطهر إلا جلد مأكول اللحم."}, {"id": "q55", "type": "mcq", "cat": "nahl_kahf", "q": "حكم أكل لحوم الخيل عند الشافعي وأحمد وأبي يوسف ومحمد (النحل: 8 ﴿وَالْخَيْلَ وَالْبِغَالَ وَالْحَمِيرَ لِتَرْكَبُوهَا وَزِينَةً﴾):", "opts": ["محرم قطعاً", "حلال مباح، بينما تحرم البغال والحمر الأهلية", "مكروه تحريماً", "حلال للخيل والحمير معاً"], "ans": 1, "exp": "الجمهور (الشافعي وأحمد وصاحبا أبي حنيفة) على حلّ لحوم الخيل لثبوت الإذن فيها يوم خيبر، وتحريم لحوم الحمر الأهلية والبغال؛ بينما كره أبو حنيفة لحوم الخيل."}, {"id": "q56", "type": "mcq", "cat": "nahl_kahf", "q": "من حلف ألا يلبس «حلياً» فلبس لؤلؤاً أو مرجاناً (استدلالاً بقوله تعالى في النحل: 14 ﴿وَتَسْتَخْرِجُوا مِنْهُ حِلْيَةً تَلْبَسُونَهَا﴾):", "opts": ["لا يحنث لأن الحلي خاص بالذهب والفضة", "يحنث لأن القرآن سمّى اللؤلؤ والمرجان «حلية»", "يحنث في اللؤلؤ دون المرجان", "تُرد يمينه"], "ans": 1, "exp": "يحنث؛ لأن الله تعالى سمّى ما يُستخرج من البحر (اللؤلؤ والمرجان) حلية تُلبس."}, {"id": "q57", "type": "mcq", "cat": "nahl_kahf", "q": "حكم «السَّكَر» المذكور في قوله تعالى ﴿وَمِن ثَمَرَاتِ النَّخِيلِ وَالْأَعْنَابِ تَتَّخِذُونَ مِنْهُ سَكَرًا وَرِزْقًا حَسَنًا﴾ (النحل: 67):", "opts": ["باقٍ على الإباحة", "كان قبل تحريم الخمر ثم نُسخ بآيات تحريم الخمر في المائدة", "المراد به العسل", "حلال من النخيل وحرام من العنب"], "ans": 1, "exp": "سورة النحل مكية ونزلت قبل تحريم الخمر، فكانت إشارة للتمهيد للتحريم بالتفريق بين «السكر» و«الرزق الحسن»، ثم نُسخ حلّه بآيات التحريم القاطع."}, {"id": "q58", "type": "mcq", "cat": "nahl_kahf", "q": "هل يملك العبد بالتمليك (استدلالاً بآية النحل: 75 ﴿عَبْدًا مَّمْلُوكًا لَّا يَقْدِرُ عَلَىٰ شَيْءٍ﴾)؟", "opts": ["لا يملك شيئاً أصلاً عند الشافعي في الجديد وأبي حنيفة وأحمد، ويملك عند مالك والشافعي في القديم", "يملك مطلقاً باتفاق", "يملك العقار فقط", "يملك دون إذن سيده"], "ans": 0, "exp": "الجمهور (الشافعي في الجديد وأبو حنيفة وأحمد) على أن العبد لا يملك بالتمليك وما بيده لسيده، بينما قال مالك والشافعي في القديم: يملك إذا ملّكه سيده."}, {"id": "q59", "type": "mcq", "cat": "nahl_kahf", "q": "حكم الاستعاذة عند قراءة القرآن ﴿فَإِذَا قَرَأْتَ الْقُرْآنَ فَاسْتَعِذْ بِاللَّهِ﴾ (النحل: 98) عند الجمهور:", "opts": ["واجبة تبطل القراءة بتركها", "سنة مستحبة قبل القراءة (وحملها عطاء على الوجوب)", "مكروهة في الصلاة", "بعد الفراغ من القراءة"], "ans": 1, "exp": "الجمهور على أنها سنة مستحبة قبل الشروع في القراءة (معنى «إذا قرأت» أي: إذا أردت القراءة)، بينما قال عطاء بوجوبها."}, {"id": "q60", "type": "mcq", "cat": "nahl_kahf", "q": "حكم طلاق المُكرَه وعتاقه قياساً على قوله تعالى ﴿إِلَّا مَنْ أُكْرِهَ وَقَلْبُهُ مُطْمَئِنٌّ بِالْإِيمَانِ﴾ (النحل: 106):", "opts": ["يقع باتفاق المذاهب", "لا يقع طلاق المكره عند الجمهور (الشافعي ومالك وأحمد)، ويقع عند أبي حنيفة", "يقع في العتاق دون الطلاق", "يقع إن كان بالكتابة"], "ans": 1, "exp": "يرى الجمهور عدم وقوع طلاق المكره وعتاقه قياساً على كلمة الكفر بالإكراه ولحديث «رفع عن أمتي الخطأ والنسيان وما استكرهوا عليه»، وخالف أبو حنيفة فأوقع طلاقه."}, {"id": "q61", "type": "mcq", "cat": "nahl_kahf", "q": "قوله تعالى ﴿وَمَا كُنَّا مُعَذِّبِينَ حَتَّىٰ نَبْعَثَ رَسُولًا﴾ (الإسراء: 15) دليل عند الأشاعرة والجمهور على أن مناط التكليف هو:", "opts": ["العقل وحده دون السمع", "السمع والشرع (ورود الرسالة)، بخلاف المعتزلة القائلين بالتكليف بالعقل وحده", "العرف الاجتماعي", "الاجتهاد الشخصي"], "ans": 1, "exp": "مناط التكليف والعذاب عند أهل السنة والأشاعرة هو السمع وبلوغ الدعوة، فلا عذاب على أهل الفترة قبل البعثة؛ خلافاً للمعتزلة."}, {"id": "q62", "type": "mcq", "cat": "nahl_kahf", "q": "المراد بـ «التبذير» المنهي عنه في قوله تعالى ﴿وَلَا تُبَذِّرْ تَبْذِيرًا﴾ (الإسراء: 26):", "opts": ["الإنفاق الكثير في الخير", "إنفاق المال في غير حقه وفي المعاصي ولو كان قليلاً", "الصدقة على الأقارب", "الادخار للحاجة"], "ans": 1, "exp": "التبذير هو صرف المال في غير حقه وفيما لا يرضي الله ولو كان درهماً، أما الإنفاق في وجوه الخير فليس تبذيراً."}, {"id": "q63", "type": "mcq", "cat": "nahl_kahf", "q": "في مسألة حدّ اللواط (الإسراء: 32)، ذهب الشافعي في الأظهر إلى أن حده:", "opts": ["التعزير فقط كأبي حنيفة", "مثل حد الزنا (الرجم للمحصن والجلد والتغريب لغير المحصن)", "القتل مطلقاً محصناً كان أو غير محصن", "السجن المؤبد"], "ans": 1, "exp": "مذهب الشافعي في الأظهر أنه كحد الزنا، ومذهب مالك وأحمد في رواية القتل مطلقاً، ومذهب أبي حنيفة التعزير الشديد."}, {"id": "q64", "type": "mcq", "cat": "nahl_kahf", "q": "المراد بـ «الولي» في قوله تعالى ﴿وَمَن قُتِلَ مَظْلُومًا فَقَدْ جَعَلْنَا لِوَلِيِّهِ سُلْطَانًا﴾ (الإسراء: 33):", "opts": ["الحاكم فقط", "ورثة المقتول (عصبته أو جميع ورثته في استيفاء القصاص أو العفو على الدية)", "القبيلة كلها", "الجيران"], "ans": 1, "exp": "الولي هو الوارث المستحق للقصاص أو العفو، وله السلطان الشرعي بإشراف الإمام؛ ولا يجوز له الإسراف في القتل بقتل غير القاتل أو التمثيل به."}, {"id": "q65", "type": "mcq", "cat": "nahl_kahf", "q": "المراد ببلوغ «الأشد» في قوله تعالى ﴿وَلَا تَقْرَبُوا مَالَ الْيَتِيمِ إِلَّا بِالَّتِي هِيَ أَحْسَنُ حَتَّىٰ يَبْلُغَ أَشُدَّهُ﴾ (الإسراء: 34):", "opts": ["بلوغ السابعة", "البلوغ مع الرشد وحسن التصرف في المال", "بلوغ الأربعين سنة", "الزواج فقط"], "ans": 1, "exp": "الأشد هنا هو البلوغ مع إيناس الرشد (صلاح الدين والمال)، فإذا جمعهما دُفع إليه ماله."}, {"id": "q66", "type": "mcq", "cat": "nahl_kahf", "q": "المراد بـ «دلوك الشمس» في قوله تعالى ﴿أَقِمِ الصَّلَاةَ لِدُلُوكِ الشَّمْسِ إِلَىٰ غَسَقِ اللَّيْلِ﴾ (الإسراء: 78) على الراجح:", "opts": ["شروقها", "زوالها عن كبد السماء (وقت الظهر)", "غروبها فقط", "منتصف الليل"], "ans": 1, "exp": "الراجح أن دلوك الشمس هو زوالها عن وسط السماء فيدخل به الظهر ثم العصر، وغسق الليل اشتداد ظلمته (المغرب والعشاء)، وقرآن الفجر صلاة الصبح."}, {"id": "q67", "type": "mcq", "cat": "nahl_kahf", "q": "حكم «التهجد» المذكور في قوله تعالى ﴿وَمِنَ اللَّيْلِ فَتَهَجَّدْ بِهِ نَافِلَةً لَّكَ﴾ (الإسراء: 79) بالنسبة للنبي ﷺ وللأمة:", "opts": ["واجب على الأمة والنبي معاً", "سنة مؤكدة للأمة، وقيل كان واجباً على النبي ﷺ خاصة وقيل نافلة زائدة على الفرائض", "مباح فقط", "منسوخ في حق الأمة بالكلية"], "ans": 1, "exp": "التهجد سنة مؤكدة في حق الأمة باتفاق، وفي حق النبي ﷺ قيل كان واجباً عليه خاصة ثم خُفف، وقيل نافلة زائدة لرفع الدرجات."}, {"id": "q68", "type": "mcq", "cat": "nahl_kahf", "q": "يستفاد من قصة أصحاب الكهف ﴿فَابْعَثُوا أَحَدَكُم بِوَرِقِكُمْ هَٰذِهِ إِلَى الْمَدِينَةِ﴾ (الكهف: 19) مشروعية:", "opts": ["الشركة في النكاح", "خلط دراهم الجماعة (المناهدة) والوكالة في الشراء", "بيع الغرر", "تحريم أكل الطيبات"], "ans": 1, "exp": "فيها دليل على جواز خلط الرفقة دراهمهم وطعامهم (المناهدة) وجواز التوكيل في الشراء وتخير أطيب الطعام."}, {"id": "q69", "type": "mcq", "cat": "nahl_kahf", "q": "حكم الاستثناء في اليمين (قول إن شاء الله) إذا نسيه الحالف ثم ذكره بعد مدة أو سنة (الكهف: 23–24) عند الجمهور:", "opts": ["ينفعه مطلقاً ولو بعد سنة", "لا ينفع إلا متصلاً باليمين دون فصل؛ وخالف ابن عباس فأجازه ولو بعد سنة", "ينفع إلى شهر فقط", "لا ينفع حتى لو كان متصلاً"], "ans": 1, "exp": "القول الراجح ومذهب الجمهور (الأئمة الأربعة) أن الاستثناء لا يصح ولا يمنع الحنث إلا إذا كان متصلاً باليمين؛ أما قوله ﴿وَاذْكُر رَّبَّكَ إِذَا نَسِيتَ﴾ فمعناه ذكر الله للاستدراك والتأدب لا لرفع حكم اليمين المنعقدة."}, {"id": "q70", "type": "mcq", "cat": "nahl_kahf", "q": "المماثلة في القصاص في قوله تعالى ﴿وَإِنْ عَاقَبْتُمْ فَعَاقِبُوا بِمِثْلِ مَا عُوقِبْتُم بِهِ﴾ (النحل: 126) تدل عند الشافعي على:", "opts": ["القتل بالسيف دائماً ولو قُتل بغيره", "جواز القصاص بمثل الآلة والطريقة التي قُتل بها (إلا ما كان محرماً لذاته)، والعفو أفضل", "إباحة التمثيل بالجثة", "إسقاط القصاص مطلقاً"], "ans": 1, "exp": "يرى الشافعي ومالك وأحمد في رواية جواز المماثلة في القصاص (غير المحرم لذاته كالخمر واللواط)، بينما يرى أبو حنيفة أن القصاص لا يكون إلا بالسيف؛ والجميع على أن الصبر والعفو أفضل."}, {"id": "e28", "type": "essay", "cat": "nahl_kahf", "q": "اذكر مذاهب الفقهاء في طهارة جلود الميتة بالدباغ (النحل: 5).", "model": "• الشافعية: يطهر جلد كل ميتة بالدباغ ظاهراً وباطناً إلا الكلب والخنزير وما تولّد منهما.\n• الحنفية: يطهر جلد كل ميتة بالدباغ إلا الخنزير (والآدمي لكرامته).\n• الحنابلة (في المشهور): لا يطهر بالدباغ إلا جلد الحيوان مأكول اللحم؛ وقيل لا يطهر شيء منه بالكلية.\n• المالكية: يطهر للانتفاع به في اليابسات والماء دون المائعات، ولا يُصلى عليه."}, {"id": "e29", "type": "essay", "cat": "nahl_kahf", "q": "بيّن الخلاف الفقهي في حكم طلاق المُكرَه وعتاقه استدلالاً بآية النحل 106.", "model": "• الجمهور (الشافعية والمالكية والحنابلة): لا يقع طلاق المكره ولا عتاقه ولا سائر تصرفاته القولية؛ قياساً على عدم مؤاخذته بكلمة الكفر عند الإكراه ﴿إِلَّا مَنْ أُكْرِهَ وَقَلْبُهُ مُطْمَئِنٌّ بِالْإِيمَانِ﴾ ولحديث «رفع عن أمتي الخطأ والنسيان وما استكرهوا عليه».\n• الحنفية: يقع طلاق المكره وعتاقه لوجود القصد والاختيار لدفع الضرر، بخلاف البيع والشراء."}, {"id": "e30", "type": "essay", "cat": "nahl_kahf", "q": "تكلّم عن مسألة «مناط التكليف: هل هو العقل أم السمع؟» وحكم أهل الفترة وأطفال المشركين (الإسراء: 15).", "model": "• أهل السنة والأشاعرة: مناط التكليف والعذاب هو السمع (بلوغ دعوة الرسل)؛ لقوله تعالى ﴿وَمَا كُنَّا مُعَذِّبِينَ حَتَّىٰ نَبْعَثَ رَسُولًا﴾، وعليه فأهل الفترة الذين لم تبلغهم الدعوة وأطفال المشركين الذين ماتوا قبل البلوغ لا يُعذّبون.\n• المعتزلة: العقل يوجب معرفة الله وحسن الأفعال وقبحها قبل ورود الشرع."}, {"id": "e31", "type": "essay", "cat": "nahl_kahf", "q": "اذكر الآداب والأحكام التشريعية في بر الوالدين المستفادة من سورة الإسراء (الآيتان 23–24).", "model": "1- قرن الله الإحسان إليهما بتوحيده وعبادته تعظيماً لحقهما.\n2- النهي عن أدنى أذى ولو بكلمة «أف» أو النهر ورفع الصوت.\n3- وجوب القول الكريم اللين، وخفض جناح الذل والتواضع لهما رحمةً، لا سيما عند الكبر.\n4- الدعاء لهما بالرحمة في حياتهما وبعد مماتهما ﴿وَقُل رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا﴾."}, {"id": "e32", "type": "essay", "cat": "nahl_kahf", "q": "وضّح الضوابط الفقهية المستفادة من قوله تعالى ﴿وَلَا تَقْرَبُوا مَالَ الْيَتِيمِ إِلَّا بِالَّتِي هِيَ أَحْسَنُ﴾ (الإسراء: 34).", "model": "1- وجوب حفظ مال اليتيم وتنميته والتصرف فيه بما يعود عليه بالنفع والمصلحة المحضة.\n2- تحريم أكل ماله أو إتلافه أو التصرف فيه بما يضرّه، وللوصي الفقير أن يأكل بالمعروف بقدر أجرة عمله.\n3- دفع المال إليه عند بلوغه الأشد (البلوغ مع إيناس الرشد وحسن التصرف)."}, {"id": "e33", "type": "essay", "cat": "nahl_kahf", "q": "اشرح مواقيت الصلوات الخمس كما دلّت عليها الآية 78 من سورة الإسراء.", "model": "• «دلوك الشمس»: زوالها عن كبد السماء، ويشمل صلاتي الظهر والعصر.\n• «إلى غسق الليل»: اشتداد ظلمة الليل، ويشمل صلاتي المغرب والعشاء.\n• «وقرآن الفجر»: صلاة الصبح، وسُمّيت قرآناً لاستحباب تطويل القراءة فيها، و«إن قرآن الفجر كان مشهوداً» أي تشهده ملائكة الليل والنهار."}, {"id": "e34", "type": "essay", "cat": "nahl_kahf", "q": "بيّن الأحكام الفقهية المستفادة من قصة أصحاب الكهف في الآية 19 ﴿فَابْعَثُوا أَحَدَكُم بِوَرِقِكُمْ هَٰذِهِ﴾.", "model": "1- جواز خلط الدراهم والطعام بين الرفقاء (المناهدة) وإن تفاوت الأكل.\n2- مشروعية الوكالة في الشراء والمعاملات المالية.\n3- استحباب تخير الطعام الحلال الطيب («فَلْيَنظُرْ أَيُّهَا أَزْكَىٰ طَعَامًا»).\n4- مشروعية التلطف والتكتم عند الخوف على النفس والدين."}, {"id": "e35", "type": "essay", "cat": "nahl_kahf", "q": "اذكر الخلاف الفقهي في حكم «الاستثناء في اليمين ومن نسيه ثم ذكره بعد سنة» (الكهف: 23–24)، وما القول الراجح؟", "model": "• الجمهور (الأئمة الأربعة): لا يصح الاستثناء ولا يرفع حكم اليمين إلا إذا كان متصلاً باليمين من غير فصل طويل، وحملوا قوله تعالى ﴿وَاذْكُر رَّبَّكَ إِذَا نَسِيتَ﴾ على تذكّر الله والاستدراك الأدبي أو ذكره بعد النسيان للثواب لا لحلّ اليمين.\n• ابن عباس رضي الله عنهما: يجوز الاستثناء ولو بعد سنة إذا نسيه ثم ذكره.\n• القول الراجح: مذهب الجمهور؛ لأن تجويز الاستثناء المنفصل يبطل فائدة الأيمان والعقود."}];
+  const CAT_LABELS = {
+    intro: 'المقدمة والكيا الهراسي',
+    araf_anfal: 'الأعراف والأنفال',
+    tawbah_hud: 'التوبة ويونس وهود',
+    yusuf_hijr: 'يوسف والرعد وإبراهيم والحجر',
+    nahl_kahf: 'النحل والإسراء والكهف'
+  };
+
+  // === MAIN TABS ===
+  const tabSummaryBtn = document.getElementById('tabSummaryBtn');
+  const tabQuizBtn = document.getElementById('tabQuizBtn');
+  const summaryView = document.getElementById('summaryView');
+  const quizView = document.getElementById('quizView');
+
+  function setMainTab(tab) {
+    const isSummary = tab === 'summary';
+    summaryView.classList.toggle('hidden', !isSummary);
+    quizView.classList.toggle('hidden', isSummary);
+    tabSummaryBtn.classList.toggle('active', isSummary);
+    tabQuizBtn.classList.toggle('active', !isSummary);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  tabSummaryBtn.addEventListener('click', () => setMainTab('summary'));
+  tabQuizBtn.addEventListener('click', () => setMainTab('quiz'));
+
+  // === CHAPTER ACCORDION & STUDY PROGRESS ===
+  const STUDY_KEY = 'tafsir_ahkam_studied_v1';
+  let studied = {};
+  try {
+    const raw = localStorage.getItem(STUDY_KEY);
+    if (raw) studied = JSON.parse(raw) || {};
+  } catch (e) {}
+
+  const cards = Array.from(document.querySelectorAll('.chapter-card'));
+  const progressBar = document.getElementById('progressBar');
+  const progressText = document.getElementById('progressText');
+
+  function updateProgressUI() {
+    const total = cards.length;
+    let doneCount = 0;
+    cards.forEach(card => {
+      const id = card.getAttribute('data-id');
+      const isDone = Boolean(studied[id]);
+      if (isDone) doneCount++;
+      card.classList.toggle('studied', isDone);
+      const btn = card.querySelector('[data-study="' + id + '"]');
+      if (btn) {
+        btn.classList.toggle('done', isDone);
+        btn.textContent = isDone ? 'تمت المذاكرة ✓' : 'تمت المذاكرة';
+      }
+    });
+    const pct = total ? Math.round((doneCount / total) * 100) : 0;
+    progressBar.style.width = pct + '%';
+    progressText.textContent = doneCount + ' / ' + total + ' قسم (' + pct + '%)';
+  }
+
+  function setCardOpen(id, open) {
+    const body = document.querySelector('[data-body="' + id + '"]');
+    const chev = document.querySelector('[data-chevron="' + id + '"]');
+    if (body) body.classList.toggle('hidden', !open);
+    if (chev) chev.classList.toggle('rotated', open);
+  }
+
+  // Initialize chevron states
+  cards.forEach(card => {
+    const id = card.getAttribute('data-id');
+    const body = card.querySelector('[data-body="' + id + '"]');
+    const chev = card.querySelector('[data-chevron="' + id + '"]');
+    if (body && chev && !body.classList.contains('hidden')) {
+      chev.classList.add('rotated');
+    }
+  });
+
+  document.getElementById('chaptersList').addEventListener('click', (e) => {
+    const studyBtn = e.target.closest('[data-study]');
+    if (studyBtn) {
+      e.stopPropagation();
+      const id = studyBtn.getAttribute('data-study');
+      studied[id] = !studied[id];
+      try { localStorage.setItem(STUDY_KEY, JSON.stringify(studied)); } catch (err) {}
+      updateProgressUI();
+      return;
+    }
+    const header = e.target.closest('[data-toggle]');
+    if (header) {
+      const id = header.getAttribute('data-toggle');
+      const body = document.querySelector('[data-body="' + id + '"]');
+      if (body) setCardOpen(id, body.classList.contains('hidden'));
+    }
+  });
+
+  document.getElementById('expandAllBtn').addEventListener('click', () => {
+    cards.forEach(c => setCardOpen(c.getAttribute('data-id'), true));
+  });
+
+  document.getElementById('collapseAllBtn').addEventListener('click', () => {
+    cards.forEach(c => setCardOpen(c.getAttribute('data-id'), false));
+  });
+
+  // === SEARCH & GROUP FILTER ===
+  let activeGroup = 'all';
+  const searchInput = document.getElementById('searchInput');
+  const emptySearchMsg = document.getElementById('emptySearchMsg');
+  const groupBtns = Array.from(document.querySelectorAll('#groupFilters [data-group]'));
+
+  function filterChapters() {
+    const q = (searchInput.value || '').trim().toLowerCase();
+    let visible = 0;
+    cards.forEach(card => {
+      const grp = card.getAttribute('data-group');
+      const matchesGroup = activeGroup === 'all' || grp === activeGroup;
+      const matchesQuery = !q || card.textContent.toLowerCase().includes(q);
+      const show = matchesGroup && matchesQuery;
+      card.classList.toggle('hidden', !show);
+      if (show) {
+        visible++;
+        if (q) setCardOpen(card.getAttribute('data-id'), true);
+      }
+    });
+    emptySearchMsg.classList.toggle('hidden', visible > 0);
+  }
+
+  searchInput.addEventListener('input', filterChapters);
+
+  groupBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeGroup = btn.getAttribute('data-group');
+      groupBtns.forEach(b => b.classList.toggle('active', b === btn));
+      filterChapters();
+    });
+  });
+
+  // === QUIZ ENGINE ===
+  let activeQType = 'all';
+  let activeQCat = 'all';
+  let answered = {};
+  let openEssays = {};
+  let allEssaysOpen = false;
+
+  const quizContainer = document.getElementById('quizContainer');
+  const scoreCorrectEl = document.getElementById('scoreCorrect');
+  const scoreWrongEl = document.getElementById('scoreWrong');
+  const scoreAnsweredEl = document.getElementById('scoreAnswered');
+  const scorePctEl = document.getElementById('scorePct');
+  const toggleAllEssaysBtn = document.getElementById('toggleAllEssaysBtn');
+
+  function updateScoreUI() {
+    const totalMcqs = QUESTIONS.filter(q => q.type === 'mcq').length;
+    let correct = 0;
+    let wrong = 0;
+    Object.keys(answered).forEach(qid => {
+      const qObj = QUESTIONS.find(x => x.id === qid);
+      if (!qObj) return;
+      if (answered[qid] === qObj.ans) correct++;
+      else wrong++;
+    });
+    const done = correct + wrong;
+    const pct = done ? Math.round((correct / done) * 100) : 0;
+    scoreCorrectEl.textContent = String(correct);
+    scoreWrongEl.textContent = String(wrong);
+    scoreAnsweredEl.textContent = done + ' / ' + totalMcqs;
+    scorePctEl.textContent = pct + '%';
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function renderQuiz() {
+    const filtered = QUESTIONS.filter(q => {
+      const okType = activeQType === 'all' || q.type === activeQType;
+      const okCat = activeQCat === 'all' || q.cat === activeQCat;
+      return okType && okCat;
+    });
+
+    const letters = ['أ', 'ب', 'ج', 'د'];
+    let html = '';
+
+    filtered.forEach((q, idx) => {
+      const num = idx + 1;
+      const catLabel = CAT_LABELS[q.cat] || '';
+      const badgeCls = q.type === 'mcq'
+        ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-900/60 dark:text-emerald-200'
+        : 'bg-amber-100 text-amber-900 dark:bg-amber-900/60 dark:text-amber-200';
+      const typeLabel = q.type === 'mcq' ? 'اختيار من متعدد' : 'سؤال مقالي';
+
+      if (q.type === 'mcq') {
+        const chosen = answered[q.id];
+        const isAnswered = chosen !== undefined;
+        let optsHtml = '';
+        q.opts.forEach((opt, oi) => {
+          let cls = 'opt-btn';
+          if (isAnswered) {
+            if (oi === q.ans) cls += ' correct';
+            else if (oi === chosen) cls += ' wrong';
+          }
+          optsHtml += '<button type="button" class="' + cls + '" data-qid="' + q.id + '" data-opt="' + oi + '"' + (isAnswered ? ' disabled' : '') + '>' +
+            '<span class="w-7 h-7 rounded-lg bg-black/10 dark:bg-white/10 flex items-center justify-center font-extrabold text-xs shrink-0">' + letters[oi] + '</span>' +
+            '<span>' + escapeHtml(opt) + '</span>' +
+          '</button>';
+        });
+
+        html += '<div class="quiz-card">' +
+          '<div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">' +
+            '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold ' + badgeCls + '">' + typeLabel + ' · ' + num + '</span>' +
+            '<span class="text-xs font-bold opacity-75">' + catLabel + '</span>' +
+          '</div>' +
+          '<p class="text-base sm:text-lg font-extrabold mb-3 leading-relaxed">' + escapeHtml(q.q) + '</p>' +
+          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' + optsHtml + '</div>' +
+          (isAnswered ? '<div class="exp-box"><strong>التوضيح:</strong> ' + escapeHtml(q.exp) + '</div>' : '') +
+        '</div>';
+      } else {
+        const isOpen = allEssaysOpen || Boolean(openEssays[q.id]);
+        html += '<div class="quiz-card">' +
+          '<div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">' +
+            '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold ' + badgeCls + '">' + typeLabel + ' · ' + num + '</span>' +
+            '<span class="text-xs font-bold opacity-75">' + catLabel + '</span>' +
+          '</div>' +
+          '<p class="text-base sm:text-lg font-extrabold mb-3 leading-relaxed">' + escapeHtml(q.q) + '</p>' +
+          '<button type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-600 text-white hover:bg-amber-700 transition" data-essay="' + q.id + '">' +
+            (isOpen ? 'إخفاء الإجابة النموذجية' : 'عرض الإجابة النموذجية') +
+          '</button>' +
+          (isOpen ? '<div class="essay-ans">' + escapeHtml(q.model) + '</div>' : '') +
+        '</div>';
+      }
+    });
+
+    quizContainer.innerHTML = html || '<div class="quiz-card text-center font-bold opacity-80">لا توجد أسئلة في هذا التصنيف.</div>';
+    updateScoreUI();
+  }
+
+  quizContainer.addEventListener('click', (e) => {
+    const optBtn = e.target.closest('[data-qid]');
+    if (optBtn) {
+      const qid = optBtn.getAttribute('data-qid');
+      const oi = parseInt(optBtn.getAttribute('data-opt'), 10);
+      if (answered[qid] === undefined) {
+        answered[qid] = oi;
+        renderQuiz();
+      }
+      return;
+    }
+    const essayBtn = e.target.closest('[data-essay]');
+    if (essayBtn) {
+      const eid = essayBtn.getAttribute('data-essay');
+      if (allEssaysOpen) {
+        allEssaysOpen = false;
+        QUESTIONS.forEach(q => { if (q.type === 'essay') openEssays[q.id] = true; });
+        openEssays[eid] = false;
+        toggleAllEssaysBtn.textContent = 'إظهار كل الإجابات المقالية';
+      } else {
+        openEssays[eid] = !openEssays[eid];
+      }
+      renderQuiz();
+    }
+  });
+
+  const qTypeBtns = Array.from(document.querySelectorAll('#qTypeFilters [data-qtype]'));
+  qTypeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeQType = btn.getAttribute('data-qtype');
+      qTypeBtns.forEach(b => b.classList.toggle('active', b === btn));
+      renderQuiz();
+    });
+  });
+
+  const qCatBtns = Array.from(document.querySelectorAll('#qCatFilters [data-qcat]'));
+  qCatBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeQCat = btn.getAttribute('data-qcat');
+      qCatBtns.forEach(b => b.classList.toggle('active-gold', b === btn));
+      renderQuiz();
+    });
+  });
+
+  toggleAllEssaysBtn.addEventListener('click', () => {
+    allEssaysOpen = !allEssaysOpen;
+    openEssays = {};
+    toggleAllEssaysBtn.textContent = allEssaysOpen ? 'إخفاء كل الإجابات المقالية' : 'إظهار كل الإجابات المقالية';
+    renderQuiz();
+  });
+
+  document.getElementById('resetQuizBtn').addEventListener('click', () => {
+    answered = {};
+    openEssays = {};
+    allEssaysOpen = false;
+    toggleAllEssaysBtn.textContent = 'إظهار كل الإجابات المقالية';
+    renderQuiz();
+  });
+
+  // === WORKING TOP-LEVEL FONT SIZE ZOOM ===
+  const FONT_KEY = 'tafsir_ahkam_font_scale_v1';
+  const fontSteps = [0.85, 0.92, 1, 1.12, 1.25, 1.38];
+  let fontScale = 1;
+  try {
+    const savedScale = parseFloat(localStorage.getItem(FONT_KEY));
+    if (savedScale && savedScale >= 0.8 && savedScale <= 1.45) fontScale = savedScale;
+  } catch (e) {}
+
+  const fontIncBtn = document.getElementById('fontIncBtn');
+  const fontDecBtn = document.getElementById('fontDecBtn');
+  const fontResetBtn = document.getElementById('fontResetBtn');
+
+  function applyFontScale() {
+    document.documentElement.style.setProperty('--font-scale', String(fontScale));
+    document.documentElement.style.fontSize = (16.5 * fontScale).toFixed(2) + 'px';
+    if (fontResetBtn) fontResetBtn.textContent = Math.round(fontScale * 100) + '%';
+    try { localStorage.setItem(FONT_KEY, String(fontScale)); } catch (e) {}
+  }
+
+  fontIncBtn.addEventListener('click', () => {
+    const next = fontSteps.find(s => s > fontScale + 0.01);
+    if (next) { fontScale = next; applyFontScale(); }
+  });
+  fontDecBtn.addEventListener('click', () => {
+    const prev = [...fontSteps].reverse().find(s => s < fontScale - 0.01);
+    if (prev) { fontScale = prev; applyFontScale(); }
+  });
+  fontResetBtn.addEventListener('click', () => {
+    fontScale = 1;
+    applyFontScale();
+  });
+  applyFontScale();
+
+  // === DARK / LIGHT MODE TOGGLE ===
+  const THEME_KEY = 'tafsir_ahkam_theme_v1';
+  const themeToggleBtn = document.getElementById('themeToggleBtn');
+  let isDark = false;
+  try {
+    isDark = localStorage.getItem(THEME_KEY) === 'dark';
+  } catch (e) {}
+
+  function applyTheme() {
+    document.documentElement.classList.toggle('dark', isDark);
+    themeToggleBtn.textContent = isDark ? '☀️ نهاري' : '🌙 ليلي';
+    themeToggleBtn.className = isDark
+      ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-slate-950 border border-amber-300 hover:bg-amber-300 transition'
+      : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-amber-300 border border-slate-700 hover:bg-slate-800 transition';
+    try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+  }
+
+  themeToggleBtn.addEventListener('click', () => {
+    isDark = !isDark;
+    applyTheme();
+  });
+  applyTheme();
+
+  updateProgressUI();
+  renderQuiz();
+})();
+</script>
+</body>
+</html>
