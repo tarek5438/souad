@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قضايا المعاملات المالية المعاصرة — الشرح التفاعلي وبنك الأسئلة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+  :root {
+    --font-scale: 1;
+    --em-deep: #0b1936;
+    --em-main: #1e3a8a;
+    --em-mid: #2563eb;
+    --em-soft: #eff6ff;
+    --em-border: #bfdbfe;
+    --gold-deep: #78350f;
+    --gold-main: #b45309;
+    --gold-soft: #fffbeb;
+    --gold-border: #fcd34d;
+    --bg-page: #f4f7fc;
+    --bg-card: #ffffff;
+    --ink: #0f172a;
+    --muted: #334155;
+    --border-soft: #dbeafe;
+  }
+
+  html.dark {
+    --em-deep: #bfdbfe;
+    --em-main: #60a5fa;
+    --em-mid: #10b981;
+    --em-soft: #132347;
+    --em-border: #1e3a8a;
+    --gold-deep: #fde68a;
+    --gold-main: #f59e0b;
+    --gold-soft: #2a1d06;
+    --gold-border: #92400e;
+    --bg-page: #080f1e;
+    --bg-card: #0f1a30;
+    --ink: #f1f5f9;
+    --muted: #cbd5e1;
+    --border-soft: #1e355e;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    font-size: 16.5px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Cairo', 'Noto Sans Arabic', sans-serif;
+    background: var(--bg-page);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.8;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .font-amiri { font-family: 'Amiri', 'Noto Naskh Arabic', serif; }
+
+  .hero-banner {
+    position: relative;
+    border-radius: 26px;
+    overflow: hidden;
+    background: linear-gradient(125deg, #0a1633 0%, #1e3a8a 55%, #7c2d12 100%);
+    border: 2px solid rgba(251, 191, 36, 0.55);
+    box-shadow: 0 20px 45px -18px rgba(15, 23, 66, 0.45);
+  }
+
+  .glass-bar {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 10px 28px -12px rgba(15, 23, 66, 0.14);
+  }
+  html.dark .glass-bar {
+    background: rgba(17, 28, 33, 0.94);
+    border-color: #253e6b;
+    box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.5);
+  }
+
+  .chapter-card {
+    background: var(--bg-card);
+    border-radius: 20px;
+    border: 1.5px solid var(--border-soft);
+    box-shadow: 0 8px 24px -14px rgba(15, 23, 66, 0.12);
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .chapter-card.gold-card { border-color: #fde68a; }
+  html.dark .chapter-card.gold-card { border-color: #78350f; }
+  .chapter-card.studied { border-color: #10b981 !important; }
+  .chapter-title { color: var(--em-deep); }
+  .chapter-card.gold-card .chapter-title { color: var(--gold-deep); }
+  .chapter-meta { color: var(--muted); }
+
+  .study-btn {
+    background: var(--em-soft);
+    color: var(--em-deep);
+    border-color: var(--em-border);
+  }
+  .study-btn.done {
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+  }
+  .chevron-icon {
+    background: var(--em-soft);
+    color: var(--em-deep);
+  }
+  .chevron-icon.rotated { transform: rotate(180deg); }
+
+  .issue {
+    border: 1px solid #dbeafe;
+    border-radius: 16px;
+    padding: 1rem 1.15rem;
+    margin-bottom: 1rem;
+    background: #f8fbff;
+  }
+  html.dark .issue {
+    background: #0c1528;
+    border-color: #1e355e;
+  }
+
+  .issue h3 {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--em-deep);
+    margin: 0 0 0.65rem 0;
+    padding-bottom: 0.45rem;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+  html.dark .issue h3 { border-bottom-color: #233b66; }
+
+  .rajih {
+    background: #fffbeb;
+    border-inline-start: 4px solid #d97706;
+    border-radius: 10px;
+    padding: 0.65rem 1rem;
+    margin: 0.75rem 0 0.25rem 0;
+    font-size: 1rem;
+    color: #1c1917;
+  }
+  .rajih strong { color: #92400e; }
+  html.dark .rajih {
+    background: #2b1d07;
+    border-inline-start-color: #f59e0b;
+    color: #fef3c7;
+  }
+  html.dark .rajih strong { color: #fcd34d; }
+
+  .issue p {
+    margin: 0 0 0.6rem 0;
+    font-size: 1.04rem;
+    line-height: 1.85;
+    color: var(--ink);
+  }
+
+  ul.clean-ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.4rem 0 0.65rem 0;
+  }
+  ul.clean-ul li {
+    position: relative;
+    padding-inline-start: 1.2rem;
+    margin-bottom: 0.5rem;
+    font-size: 1.03rem;
+    line-height: 1.82;
+    color: var(--ink);
+  }
+  ul.clean-ul li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.72rem;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--em-mid);
+  }
+
+  .issue strong { font-weight: 800; color: #020617; }
+  html.dark .issue strong { color: #ffffff; }
+
+  .issue table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.75rem 0;
+    font-size: 0.96rem;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .issue th {
+    background: #172e63;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: start;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid #172e63;
+  }
+  .issue td {
+    padding: 0.65rem 0.8rem;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+    color: var(--ink);
+  }
+  .issue tbody tr:nth-child(even) td { background: #f8fafc; }
+  html.dark .issue th { background: #1e3a8a; border-color: #1d4ed8; }
+  html.dark .issue td { border-color: #233b66; }
+  html.dark .issue tbody tr:nth-child(even) td { background: #14223d; }
+
+  .main-tab {
+    background: var(--bg-card);
+    color: var(--ink);
+    border: 1.5px solid #cbd5e1;
+  }
+  html.dark .main-tab { border-color: #2a4678; }
+  .main-tab.active {
+    background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+    color: #ffffff;
+    border-color: #1d4ed8;
+    box-shadow: 0 8px 20px -8px rgba(4, 120, 87, 0.55);
+  }
+
+  .filter-pill {
+    background: var(--bg-card);
+    color: var(--muted);
+    border: 1px solid #cbd5e1;
+  }
+  html.dark .filter-pill { border-color: #2a4678; }
+  .filter-pill.active {
+    background: #1e3a8a;
+    color: #ffffff;
+    border-color: #1e3a8a;
+  }
+  .filter-pill.active-gold {
+    background: #b45309;
+    color: #ffffff;
+    border-color: #b45309;
+  }
+
+  .quiz-card {
+    background: var(--bg-card);
+    border: 1.5px solid #cbd5e1;
+    border-radius: 18px;
+    padding: 1.15rem 1.25rem;
+    box-shadow: 0 6px 20px -12px rgba(15, 23, 66, 0.14);
+  }
+  html.dark .quiz-card { border-color: #253e6b; }
+
+  .opt-btn {
+    width: 100%;
+    text-align: start;
+    padding: 0.72rem 1rem;
+    border-radius: 12px;
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    font-weight: 600;
+    font-size: 0.98rem;
+    transition: all 0.16s ease;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: #2563eb;
+    background: #eff6ff;
+  }
+  html.dark .opt-btn {
+    background: #172745;
+    border-color: #2d4a7d;
+    color: #f1f5f9;
+  }
+  html.dark .opt-btn:hover:not(:disabled) {
+    border-color: #60a5fa;
+    background: #172a52;
+  }
+
+  .opt-btn.correct {
+    background: #dcfce7 !important;
+    border-color: #16a34a !important;
+    color: #14532d !important;
+    font-weight: 800;
+  }
+  html.dark .opt-btn.correct {
+    background: #172e63 !important;
+    border-color: #60a5fa !important;
+    color: #eff6ff !important;
+  }
+
+  .opt-btn.wrong {
+    background: #fee2e2 !important;
+    border-color: #dc2626 !important;
+    color: #7f1d1d !important;
+    font-weight: 800;
+  }
+  html.dark .opt-btn.wrong {
+    background: #450a0a !important;
+    border-color: #f87171 !important;
+    color: #fee2e2 !important;
+  }
+
+  .exp-box {
+    margin-top: 0.8rem;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    background: #eff6ff;
+    border-inline-start: 4px solid #2563eb;
+    color: #172e63;
+    font-size: 0.96rem;
+    font-weight: 600;
+  }
+  html.dark .exp-box {
+    background: #132347;
+    border-inline-start-color: #60a5fa;
+    color: #dbeafe;
+  }
+
+  .essay-ans {
+    margin-top: 0.8rem;
+    padding: 0.85rem 1.05rem;
+    border-radius: 12px;
+    background: #fffbeb;
+    border-inline-start: 4px solid #d97706;
+    color: #1c1917;
+    font-size: 0.98rem;
+    line-height: 1.85;
+    white-space: pre-line;
+  }
+  html.dark .essay-ans {
+    background: #2b1d07;
+    border-inline-start-color: #f59e0b;
+    color: #fef3c7;
+  }
+
+  .search-input {
+    background: var(--bg-card);
+    color: var(--ink);
+    border: 1.5px solid #cbd5e1;
+  }
+  html.dark .search-input {
+    background: #0c1528;
+    border-color: #2a4678;
+    color: #f1f5f9;
+  }
+
+  /* Semantic Highlighting (Light & Dark Modes) */
+  mark, .hl-key, .hl-allow, .hl-forbid, .hl-decision {
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .hl-key {
+    background: #fef08a;
+    color: #111827;
+    padding: 0.04em 0.35em;
+    border-radius: 5px;
+    font-weight: 800;
+  }
+  .hl-allow {
+    background: #d1fae5;
+    color: #065f46;
+    padding: 0.04em 0.38em;
+    border-radius: 5px;
+    font-weight: 800;
+    border-bottom: 2px solid #10b981;
+  }
+  .hl-forbid {
+    background: #ffe4e6;
+    color: #9f1239;
+    padding: 0.04em 0.38em;
+    border-radius: 5px;
+    font-weight: 800;
+    border-bottom: 2px solid #f43f5e;
+  }
+  .hl-decision {
+    background: #fef3c7;
+    color: #92400e;
+    padding: 0.05em 0.42em;
+    border-radius: 6px;
+    font-weight: 800;
+    border: 1px solid #f59e0b;
+  }
+  .rajih {
+    border: 1.5px solid #f59e0b;
+    border-inline-start: 5px solid #d97706;
+  }
+  .rajih .rajih-lead {
+    background: #fde68a;
+    color: #78350f;
+    padding: 0.05em 0.45em;
+    border-radius: 6px;
+    font-weight: 800;
+  }
+
+  /* Dark mode highlights */
+  html.dark .hl-key {
+    background: rgba(250, 204, 21, 0.22);
+    color: #fef08a;
+    border-bottom: 1.5px solid rgba(250, 204, 21, 0.55);
+  }
+  html.dark .hl-allow {
+    background: rgba(16, 185, 129, 0.22);
+    color: #6ee7b7;
+    border-bottom: 2px solid #10b981;
+  }
+  html.dark .hl-forbid {
+    background: rgba(244, 63, 94, 0.24);
+    color: #fda4af;
+    border-bottom: 2px solid #f43f5e;
+  }
+  html.dark .hl-decision {
+    background: rgba(245, 158, 11, 0.24);
+    color: #fde68a;
+    border: 1px solid #d97706;
+  }
+  html.dark .rajih {
+    border-color: #b45309;
+    border-inline-start-color: #f59e0b;
+  }
+  html.dark .rajih .rajih-lead {
+    background: rgba(245, 158, 11, 0.3);
+    color: #fde68a;
+  }
+
+  /* Toggle highlights OFF state */
+  html.no-hl mark,
+  html.no-hl .hl-key,
+  html.no-hl .hl-allow,
+  html.no-hl .hl-forbid,
+  html.no-hl .hl-decision,
+  html.no-hl .rajih .rajih-lead {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    color: inherit !important;
+  }
+
+  .hl-legend-bar {
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 0.65rem 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 1.1rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .hl-btn-active {
+    background: #fef08a !important;
+    color: #78350f !important;
+    border-color: #f59e0b !important;
+  }
+  html.dark .hl-btn-active {
+    background: rgba(250, 204, 21, 0.22) !important;
+    color: #fef08a !important;
+    border-color: #d97706 !important;
+  }
+</style>
+</head>
+<body class="pb-16">
+
+  <div class="max-w-5xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
+
+    <!-- HERO BANNER -->
+    <header class="hero-banner p-6 sm:p-8 mb-5 text-white">
+      <svg class="absolute inset-0 w-full h-full opacity-10 pointer-events-none" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="geoStar" width="80" height="80" patternUnits="userSpaceOnUse">
+            <path d="M40 4 L50 30 L76 40 L50 50 L40 76 L30 50 L4 40 L30 30 Z" fill="none" stroke="#fde68a" stroke-width="1.2"/>
+            <circle cx="40" cy="40" r="10" fill="none" stroke="#bfdbfe" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="800" height="320" fill="url(#geoStar)"/>
+      </svg>
+
+      <div class="relative z-10">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold bg-white/15 border border-amber-300/60 text-amber-100">
+            قضايا المعاملات المالية المعاصرة · الفرقة الثانية
+          </span>
+          <span class="px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold bg-white/15 border border-indigo-300/50 text-indigo-100">
+            5 موضوعات (15 وحدة) · 115 سؤالاً محلولاً
+          </span>
+        </div>
+
+        <h1 class="font-amiri text-3xl sm:text-4xl font-bold leading-snug mb-3 text-white">
+          المرشد الشامل في قضايا المعاملات المالية المعاصرة
+        </h1>
+        <p class="text-sm sm:text-base text-indigo-50/95 max-w-3xl leading-relaxed mb-5">
+          ملخص تفاعلي كامل للمنهج (420 صفحة): البطاقات الائتمانية، الشرط الجزائي، الإجارة المنتهية بالتمليك، أحكام المناقصات، وعقد التوريد؛ يشمل الجداول المقارنة وقرارات المجامع الفقهية وبنك أسئلة شامل محلول.
+        </p>
+
+        <div class="bg-black/25 backdrop-blur-sm rounded-2xl p-3.5 border border-white/15 max-w-xl">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-1.5">
+            <span class="text-amber-200">تقدم المذاكرة</span>
+            <span id="progressText" class="text-white">0 / 15 وحدة (0%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-white/20 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-gradient-to-l from-amber-400 to-indigo-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- STICKY CONTROL BAR -->
+    <div class="glass-bar sticky top-2 z-30 rounded-2xl p-3 mb-5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2 flex-wrap">
+        <button type="button" id="tabSummaryBtn" class="main-tab active px-4 py-2 rounded-xl text-sm font-extrabold transition">
+          شرح المنهج (15 وحدة)
+        </button>
+        <button type="button" id="tabQuizBtn" class="main-tab px-4 py-2 rounded-xl text-sm font-extrabold transition">
+          بنك الأسئلة المحلولة (115)
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-300 dark:border-slate-700">
+          <button type="button" id="fontDecBtn" title="تصغير الخط" class="px-2.5 py-1 rounded-lg text-sm font-extrabold bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 hover:bg-indigo-50 transition">أ-</button>
+          <button type="button" id="fontResetBtn" title="الحجم الافتراضي" class="px-2 py-1 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-200">100%</button>
+          <button type="button" id="fontIncBtn" title="تكبير الخط" class="px-2.5 py-1 rounded-lg text-sm font-extrabold bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 hover:bg-indigo-50 transition">أ+</button>
+        </div>
+
+        <button type="button" id="themeToggleBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-amber-300 border border-slate-700 hover:bg-slate-800 transition">
+          🌙 ليلي
+        </button>
+        <button id="hlToggleBtn" title="تفعيل أو إيقاف التظليل الملون" class="hl-btn-active px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition">
+          🖍️ التظليل
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== SUMMARY VIEW ==================== -->
+    <section id="summaryView">
+      <div class="flex flex-col sm:flex-row gap-3 mb-4">
+        <input id="searchInput" type="search" placeholder="ابحث عن موضوع، حكم، أو قرار مجمع (مثل: خطاب الضمان، التوريد من الباطن، العربون، الذهب)..." class="search-input flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="expandAllBtn" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-700 text-white hover:bg-indigo-800 transition">فتح الكل</button>
+          <button type="button" id="collapseAllBtn" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-300 transition">طي الكل</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 mb-5" id="groupFilters">
+        <button type="button" class="filter-pill active px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition" data-group="all">الكل (15)</button>
+        <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition" data-group="t1">1. البطاقات الائتمانية</button>
+        <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition" data-group="t2">2. الشرط الجزائي</button>
+        <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition" data-group="t3">3. الإجارة المنتهية بالتمليك</button>
+        <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition" data-group="t4">4. أحكام المناقصات</button>
+        <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition" data-group="t5">5. عقد التوريد</button>
+      </div>
+
+      <div class="hl-legend-bar">
+        <span class="font-bold" style="color: var(--em-deep);">دليل التظليل:</span>
+        <span><mark class="hl-key">مصطلح / شرط مهم</mark></span>
+        <span><mark class="hl-allow">جواز / ترجيح</mark></span>
+        <span><mark class="hl-forbid">تحريم / منع</mark></span>
+        <span><mark class="hl-decision">قرار مجمع فقهي</mark></span>
+      </div>
+      <div id="chaptersList" class="space-y-4">
+        
+    <article class="chapter-card indigo-card" data-id="t1-u1" data-group="t1">
+      <div class="chapter-header flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer select-none" data-toggle="t1-u1">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <span class="w-11 h-10 rounded-xl bg-indigo-800 text-white font-bold flex items-center justify-center shrink-0 text-sm shadow-sm">1-1</span>
+          <div class="min-w-0">
+            <h2 class="chapter-title text-lg sm:text-xl font-extrabold leading-snug">البطاقات الائتمانية — الوحدة 1: الماهية والأنواع والمنافع والآثار</h2>
+            <span class="chapter-meta text-xs sm:text-sm font-semibold opacity-80">الكتاب الأصلي: ص 7 – 21</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="study-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition" data-study="t1-u1">
+            تمت المذاكرة
+          </button>
+          <span class="chevron-icon w-8 h-8 rounded-lg flex items-center justify-center font-bold text-lg transition-transform" data-chevron="t1-u1">▾</span>
+        </div>
+      </div>
+      <div class="chapter-body px-4 sm:px-6 pb-5 pt-1 " data-body="t1-u1">
+        
+<div class="issue">
+  <h3>1. تعريف بطاقة الائتمان والنشأة والجهات المصدرة</h3>
+  <ul class="clean-ul">
+    <li><strong class="hl-key">البطاقة لغة:</strong> الورقة أو الرُّقعة الصغيرة يُثبت فيها مقدار ما تُجعل فيه من وزن أو عدد أو قيمة. <strong class="hl-key">والائتمان لغة:</strong> مأخوذ من الأمان وهو ضد الخوف؛ <strong class="hl-key">واقتصادياً:</strong> منح دائن لمدين مهلة من الوقت يلتزم بانتهائها دفع قيمة الدين.</li>
+    <li><strong class="hl-key">التعريف الفقهي المختار (مجمع الفقه الإسلامي، قرار 65):</strong> مستند يعطيه مُصدره لشخص طبيعي أو اعتباري بناءً على عقد بينهما، يمكّنه من شراء السلع أو الخدمات ممن يعتمد المستند دون دفع الثمن حالاً، لتضمنه التزام المُصدر بالدفع، ومن أنواعه ما يمكّن من سحب نقود من المصارف على حساب المُصدر.</li>
+    <li><strong class="hl-key">التعريف الاقتصادي:</strong> بطاقة خاصة يصدرها المصرف لعميله تمكّنه من الحصول على السلع والخدمات من محلات معينة، فيقدم التاجر الفاتورة الموقّعة للبنك فيسددها، ثم يقدم البنك للعميل كشفاً شهرياً للتسديد أو الخصم من حسابه. (وهي وسيلة دفع متطورة وليست نقوداً في ذاتها).</li>
+    <li><strong class="hl-key">النبذة التاريخية والجهات المصدرة:</strong> بدأت مطلع القرن العشرين في أمريكا (شركات البترول)، ثم أصدرها بنك ناشيونال فرانكلين (1952م)، ثم البنك الأمريكي وأمريكان إكسبريس (1958م)، وظهرت فكرة بطاقة الائتمان (1970م) ثم بطاقة فيزا. ويتولى إصدار البطاقات العالمية جهتان رئيسيتان تُسميان «راعي البطاقة»: <strong class="hl-key">أمريكان إكسبريس، وفيزا</strong> (وماستر كارد).</li>
+  </ul>
+</div>
+
+<div class="issue">
+  <h3>2. أنواع البطاقات المصرفية ووصفها</h3>
+  <ul class="clean-ul">
+    <li><strong class="hl-key">من حيث الرصيد المرتبطة به:</strong> (1) <strong class="hl-key">بطاقات الحساب الجاري (الخصم الفوري):</strong> مرتبطة بالرصيد المودع ويُخصم منها فوراً، ولا تُعد بطاقة ائتمان حقيقية. (2) <strong class="hl-key">بطاقات الائتمان:</strong> وتنقسم بحسب وجود الغطاء وعدمه (مغطاة وغير مغطاة)، وهو التقسيم المؤثر في الحكم الشرعي.</li>
+    <li><strong class="hl-key">من حيث الشكل والمزايا:</strong> العادية، والذهبية، والبلاتينية؛ ولا فرق بينها في آلية الإصدار والاستخدام، وإنما تتفاوت في المزايا الإضافية (كتأمين السفر والحد الائتماني).</li>
+    <li><strong class="hl-key">الوصف المادي:</strong> قطعة بلاستيكية مستطيلة مقاساتها الدولية (8.572 سم طولاً × 5.403 سم عرضاً × 0.8 مم سُمكاً)، غير قابلة للاشتعال ومقاومة للكيماويات؛ على وجهها الأول بيانات المصدر والحامل وتاريخ الصلاحية ورقم من 13 أو 16 رقماً، وفي خلفها الشريط الممغنط المشفّر.</li>
+  </ul>
+</div>
+
+<div class="issue">
+  <h3>3. منافع بطاقات الائتمان وآثارها على الفرد والمجتمع</h3>
+  <table>
+    <thead>
+      <tr><th>الطرف</th><th>أبرز المنافع</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong class="hl-key">حامل البطاقة</strong></td><td>تسهيلات نقدية دولياً، السحب من الصراف الآلي محلياً وخارجياً، تسهيل حجز الفنادق والسيارات والشراء البريدي، وعدم الحاجة لحمل النقود أو تحويل العملات.</td></tr>
+      <tr><td><strong class="hl-key">التاجر</strong></td><td>جذب عملاء جدد، ميزة تنافسية، تقليل مخاطر الاحتفاظ بالنقد والسرقة، والاستفادة من الحملات الدعائية ودليل المُصدر.</td></tr>
+      <tr><td><strong class="hl-key">البنك المُصدر</strong></td><td>توظيف الأموال، ضم عملاء رئيسيين جدد، اضطرار الحامل والتاجر لفتح حسابات، والانتشار العالمي وسمعة البنك.</td></tr>
+    </tbody>
+  </table>
+  <ul class="clean-ul">
+    <li><strong class="hl-key">الآثار الإيجابية:</strong> توسع السوق وزيادة الطلب، توفير الأمان من السرقة، وزيادة حجم السيولة وخلق الائتمان.</li>
+    <li><strong class="hl-key">الآثار السلبية:</strong> منح الائتمان لغير المؤهلين (ديون معدومة للبنوك وتراكم ديون وغرامات على الأفراد)، زيادة الفوائد الربوية، مخاطر التزوير وتكاليفه الباهظة، وتوجيه الديون للحاجات الاستهلاكية غير الإنتاجية بدلاً من الاستثمار.</li>
+  </ul>
+</div>
+
+      </div>
+    </article>
+
+    <article class="chapter-card indigo-card" data-id="t1-u2" data-group="t1">
+      <div class="chapter-header flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer select-none" data-toggle="t1-u2">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <span class="w-11 h-10 rounded-xl bg-indigo-800 text-white font-bold flex items-center justify-center shrink-0 text-sm shadow-sm">1-2</span>
+          <div class="min-w-0">
+            <h2 class="chapter-title text-lg sm:text-xl font-extrabold leading-snug">البطاقات الائتمانية — الوحدة 2: أقسامها وحكمها وأثر الشروط الباطلة</h2>
+            <span class="chapter-meta text-xs sm:text-sm font-semibold opacity-80">الكتاب الأصلي: ص 22 – 37</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="study-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition" data-study="t1-u2">
+            تمت المذاكرة
+          </button>
+          <span class="chevron-icon w-8 h-8 rounded-lg flex items-center justify-center font-bold text-lg transition-transform" data-chevron="t1-u2">▾</span>
+        </div>
+      </div>
+      <div class="chapter-body px-4 sm:px-6 pb-5 pt-1 " data-body="t1-u2">
+        
+<div class="issue">
+  <h3>1. بطاقات الائتمان المغطاة (بوجود رصيد مقابل)</h3>
+  <ul class="clean-ul">
+    <li><strong class="hl-key">حقيقتها وخصائصها:</strong> يشترط المُصدر على حاملها إيداع مبلغ في حسابه ولا يتجاوز مشترياته هذا الرصيد؛ توفر السحب النقدي وتسديد الأثمان بالخصم الفوري، ولا يتحمل العميل رسوماً إلا عند السحب النقدي أو شراء عملة أخرى، وقد تصدر برسم إصدار أو بدونه. ولا تمثل مديونية حقيقية وإنما أُدخلت في الائتمان تغليباً.</li>
+    <li><strong class="hl-key">حكمها الشرعي:</strong> <mark class="hl-allow">جائزة</mark> شرعاً ما لم تتضمن شرط دفع فائدة عند التأخر في السداد؛ بناءً على القاعدة الراجحة عند الجمهور (الأصل في المعاملات <mark class="hl-allow">الإباحة</mark> لا الحظر، خلافاً للظاهرية).</li>
+  </ul>
+  <div class="rajih"><strong class="rajih-lead">قرار مجمع الفقه الإسلامي رقم 139 (15/5) بمسقط (2004م):</strong> <mark class="hl-allow">يجوز</mark> إصدار البطاقات المغطاة والتعامل بها إذا لم تتضمن شروطها دفع فائدة عند التأخر، وينطبق عليها قرار 108 في الرسوم والخصم والسحب، ويجوز شراء الذهب والفضة والعملات بالبطاقة المغطاة.</div>
+</div>
+
+<div class="issue">
+  <h3>2. بطاقات الائتمان غير المغطاة (المحددة والمتجددة)</h3>
+  <table>
+    <thead>
+      <tr><th>النوع</th><th>الحقيقة والخصائص</th><th>الحكم الشرعي</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong class="hl-key">الائتمان المحدد (الدفع الشهري)</strong></td><td>ائتمان في حدود مبلغ معين، يُطالب الحامل بتسديد المبلغ كاملاً دفعة واحدة بلا زيادة خلال فترة سماح (30–60 يوماً)، وإلا طُولب قضائياً وسُحبت البطاقة، وتُفرض فوائد تأخير في البنوك التقليدية.</td><td><mark class="hl-forbid">يحرم</mark> التعامل بها إذا تضمنت شرط زيادة ربوية على أصل الدين، ويجوز إصدارها وقبولها إن خلت من الفائدة الربوية والإنفاق في المحرمات.</td></tr>
+      <tr><td><strong class="hl-key">الائتمان المتجدد (فيزا وماستر كارد التقليدية)</strong></td><td>الدين قابل للتجديد والتقسيط؛ يُخيّر العميل بين السداد الكامل في <mark class="hl-key">فترة السماح</mark> أو تقسيط المبلغ بفائدة مركبة عالية، وتجري الفوائد فوراً عند السحب النقدي.</td><td><strong class="hl-key">محرمة بلا خلاف بين العلماء المعاصرين</strong> لاشتمالها على قرض ربوي وزيادة الدين بزيادة الأجل (كما نص معيار أيوفي 2000م).</td></tr>
+    </tbody>
+  </table>
+  <div class="rajih"><strong class="rajih-lead">قرار مجمع الفقه الإسلامي (الدورة 15، 2004م):</strong> <mark class="hl-forbid">لا يجوز</mark> إصدار البطاقة غير المغطاة ولا التعامل بها إذا كانت مشروطة بزيادة فائدة ربوية حتى لو عزم حاملها على السداد في فترة السماح؛ وتجوز إن خلت من شرط الزيادة الربوية مع <mark class="hl-allow">جواز</mark> الرسوم المقطوعة الفعلية وعمولة التاجر <mark class="hl-key">بشرط</mark> مماثلة <mark class="hl-key">سعر النقد</mark>.</div>
+</div>
+
+<div class="issue">
+  <h3>3. أثر الشروط الباطلة (شرط الفائدة عند التأخير) على صحة العقد</h3>
+  <p>إذا غلب على ظن العميل قدرته على السداد في <mark class="hl-key">فترة السماح</mark> المجاني دون فوائد، فهل <mark class="hl-allow">يجوز</mark> له إبرام العقد؟ اختلف المعاصرون على قولين (بناءً على خلاف المتقدمين: هل عقد <mark class="hl-forbid">الربا</mark> <mark class="hl-forbid">باطل</mark> كالمالكية والشافعية، أم فاسد <mark class="hl-allow">يصح</mark> بإسقاط الشرط كالحنفية والحنابلة في القرض):</p>
+  <ul class="clean-ul">
+    <li><strong class="hl-allow">القول الأول (الجواز):</strong> <mark class="hl-allow">يجوز</mark> إبرام العقد لمن يثق بالوفاء في <mark class="hl-key">فترة السماح</mark> (د. أبو غدة، د. أبو سليمان، الشيخ تقي العثماني، الشيخ الجواهري)؛ استدلالاً بقصة عتق بريرة وإسقاط الشرط الفاسد، وقياساً على عقود الكهرباء والهاتف التي تتضمن غرامات تأخير.</li>
+    <li><strong class="hl-forbid">القول الثاني (التحريم):</strong> <mark class="hl-forbid">لا يجوز</mark> الدخول في العقد مطلقاً (د. القري، د. الضرير، د. السالوس، وقرار المجمع)؛ لأن الشرط ملزم ولا يملك العميل إسقاطه، ولأن العقد يؤول إلى معاوضة ربوية.</li>
+  </ul>
+  <div class="rajih"><strong class="rajih-lead">القول الراجح في المقرر:</strong> رجّح الكتاب القول الأول (<mark class="hl-allow">الجواز</mark> للمحتاج الذي يغلب على ظنه الوفاء في مدة السماح مع أخذ الاحتياطات اللازمة)، مع الاتفاق التام على أن اشتراط المُصدر لفوائد التأخير <mark class="hl-forbid">حرام</mark> قطعاً لأنه من <mark class="hl-forbid">ربا</mark> الجاهلية «زدني أنظرك».</div>
+</div>
+
+      </div>
+    </article>
+
+    <article class="chapter-card indigo-card" data-id="t1-u3" data-group="t1">
+      <div class="chapter-header flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer select-none" data-toggle="t1-u3">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <span class="w-11 h-10 rounded-xl bg-indigo-800 text-white font-bold flex items-center justify-center shrink-0 text-sm shadow-sm">1-3</span>
+          <div class="min-w-0">
+            <h2 class="chapter-title text-lg sm:text-xl font-extrabold leading-snug">البطاقات الائتمانية — الوحدة 3: أطراف التعاقد والتكييف الفقهي</h2>
+            <span class="chapter-meta text-xs sm:text-sm font-semibold opacity-80">الكتاب الأصلي: ص 38 – 60</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="study-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition" data-study="t1-u3">
+            تمت المذاكرة
+          </button>
+          <span class="chevron-icon w-8 h-8 rounded-lg flex items-center justify-center font-bold text-lg transition-transform" data-chevron="t1-u3">▾</span>
+        </div>
+      </div>
+      <div class="chapter-body px-4 sm:px-6 pb-5 pt-1 hidden" data-body="t1-u3">
+        
+<div class="issue">
+  <h3>1. أطراف بطاقة الائتمان الأربعة</h3>
+  <ul class="clean-ul">
+    <li><strong class="hl-key">1- مُصدر البطاقة:</strong> البنك أو المؤسسة التي تصدر البطاقة بترخيص من المنظمة العالمية، وتسدد للتاجر وكالةً عن الحامل.</li>
+    <li><strong class="hl-key">2- حامل البطاقة:</strong> عميل البنك الصادرة باسمه ويلتزم بالوفاء بما ينشأ عن استعمالها.</li>
+    <li><strong class="hl-key">3- التاجر:</strong> المؤسسات والشركات التي تقبل البطاقة في البيع والخدمات وتقدم الفواتير للبنك.</li>
+    <li><strong class="hl-key">4- المنظمة العالمية (الراعية):</strong> المالكة للعلامة التجارية والمشرفة على البنوك المصدرة (فيزا، ماستر كارد، أمريكان إكسبريس).</li>
+  </ul>
+</div>
+
+<div class="issue">
+  <h3>2. التكييف الفقهي للعلاقات بين أطراف البطاقة</h3>
+  <table>
+    <thead>
+      <tr><th>العلاقة</th><th>أبرز الأقوال الفقهية</th><th>القول الراجح</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong class="hl-key">المُصدر والحامل</strong></td><td>(1) ضمان/كفالة (د. نزيه حماد، د. القري). (2) حوالة (د. الضرير، د. الزحيلي). (3) كفالة قبل الاستخدام وحوالة بعده (د. أبو غدة). (4) وكالة. (5) مركب من وكالة وحوالة وكفالة وقرض حسن. (6) إقراض ربوي (د. بكر أبو زيد). (7) <strong class="hl-key">معاملة مستجدة (عقود غير مسماة)</strong>.</td><td><strong class="hl-key">القول السابع:</strong> علاقة مستجدة تندرج تحت العقود غير المسماة، والأصل فيها المشروعية ما لم تعترها مخالفة شرعية.</td></tr>
+      <tr><td><strong class="hl-key">المُصدر والتاجر</strong></td><td>(1) كفالة مقترنة بحوالة. (2) وكالة بأجر (ونوقشت بأنها ليست من «ضع وتعجل» لأن السداد فوري). (3) حوالة. (4) سمسرة (رأي أيوفي ود. المصري والزحيلي والعثماني). (5) كفالة ووكالة. (6) <strong class="hl-allow">علاقة مستجدة الأصل فيها الإباحة</strong> (د. الأشقر).</td><td><strong class="hl-key">القول السادس:</strong> علاقة مستجدة الأصل فيها <mark class="hl-allow">الإباحة</mark> (تخضع لضوابط الشرع).</td></tr>
+      <tr><td><strong class="hl-key">الحامل والتاجر</strong></td><td>(1) <strong class="hl-key">عقد بيع أو عقد إجارة</strong> بحسب محل المعاملة (سلعة أو خدمة). (2) علاقة شبيهة بخصم الأوراق التجارية.</td><td><strong class="hl-key">القول الأول:</strong> بيع إن كان تمليك سلع، وإجارة إن كان تقديم خدمات، بشروطهما الشرعية.</td></tr>
+      <tr><td><strong class="hl-key">المنظمة والأطراف</strong></td><td>تغطي مصاريفها باشتراكات العضوية والإيرادات ربع السنوية والبرامج والرسوم، وتُكيّف علاقتها على أنها <strong class="hl-key">سمسرة / حق معنوي (ترخيص وامتياز)</strong> (د. أبو غدة والزحيلي والدبيان).</td><td><strong class="hl-key">سمسرة وحق امتياز</strong> مقابل الخبرة الفنية والإدارية.</td></tr>
+    </tbody>
+  </table>
+  <p><strong class="hl-key">فائدة فقهية (مسألة «ضع وتعجل»):</strong> هي المصالحة عن الدين المؤجل ببعضه حالاً؛ حرّمها الجمهور (الأئمة الأربعة في المشهور) قياساً على الربا، وأجازها الإمام أحمد في رواية وابن تيمية وابن القيم وأخذ بها <mark class="hl-decision">مجمع الفقه الإسلامي</mark> (الدورة 7) <mark class="hl-key">بشرط</mark> ألا تكون باتفاق مسبق وأن تبقى العلاقة ثنائية دون طرف ثالث.</p>
+</div>
+
+      </div>
+    </article>
+
+    <article class="chapter-card indigo-card" data-id="t1-u4" data-group="t1">
+      <div class="chapter-header flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer select-none" data-toggle="t1-u4">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <span class="w-11 h-10 rounded-xl bg-indigo-800 text-white font-bold flex items-center justify-center shrink-0 text-sm shadow-sm">1-4</span>
+          <div class="min-w-0">
+            <h2 class="chapter-title text-lg sm:text-xl font-extrabold leading-snug">البطاقات الائتمانية — الوحدة 4: العمولات والذهب والبدائل الشرعية</h2>
+            <span class="chapter-meta text-xs sm:text-sm font-semibold opacity-80">الكتاب الأصلي: ص 61 – 100</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="study-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition" data-study="t1-u4">
+            تمت المذاكرة
+          </button>
+          <span class="chevron-icon w-8 h-8 rounded-lg flex items-center justify-center font-bold text-lg transition-transform" data-chevron="t1-u4">▾</span>
+        </div>
+      </div>
+      <div class="chapter-body px-4 sm:px-6 pb-5 pt-1 hidden" data-body="t1-u4">
+        
+<div class="issue">
+  <h3>1. شروط البطاقة وحكم العمولات (الرسوم المالية)</h3>
+  <ul class="clean-ul">
+    <li><strong class="hl-key">الشروط الصحيحة:</strong> كاشتراط فتح حساب بالبنك المصدر. <strong class="hl-key">الشروط الباطلة:</strong> فرض نسبة عقوبة على التأخير، أو على تجاوز الحد المسموح، أو على تحويلات العملات الأجنبية، أو احتساب فائدة من يوم الشراء.</li>
+    <li><strong class="hl-key">رسوم الإصدار والتجديد والاستبدال من الحامل:</strong> اختلف المعاصرون على 3 أقوال (التحريم، الجواز، التفصيل بين رسوم الضمان المحرمة وأجور الخدمات الجائزة). <strong class="hl-allow">الراجح:</strong> <mark class="hl-allow">الجواز</mark> <mark class="hl-key">بشرطين</mark>: (1) أن يكون المبلغ <strong class="hl-key">ثابتاً مقطوعاً</strong> لا نسبة مئوية، (2) أن يكون <strong class="hl-key">مقابل خدمة فعلية حقيقية</strong> لا يزيد عنها (<mark class="hl-decision">قرار المجمع 13</mark> وندوة البركة 12).</li>
+    <li><strong class="hl-key">عمولة المنظمة الراعية:</strong> قولان (<mark class="hl-allow">الجواز</mark> مطلقاً، والتفصيل: <mark class="hl-forbid">تحرم</mark> في البطاقات الربوية وتجوز في الخالية من الفوائد).</li>
+    <li><strong class="hl-key">العمولة المقتطعة من التاجر (2% – 5%):</strong> قولان (الجواز، والتحريم لشبهها بخصم الأوراق التجارية). <strong class="hl-allow">الراجح:</strong> <mark class="hl-allow">الجواز</mark> دفعاً للحرج، ولكونها أجرة وكالة وسمسرة وتحصيل فواتير ودعاية، <mark class="hl-key">بشرط</mark> أن يبيع التاجر بالبطاقة بنفس <mark class="hl-key">سعر النقد</mark> (<mark class="hl-decision">قرار المجمع</mark> والهيئات الشرعية).</li>
+  </ul>
+</div>
+
+<div class="issue">
+  <h3>2. عمولة السحب النقدي وشراء الذهب والفضة بالبطاقة</h3>
+  <ul class="clean-ul">
+    <li><strong class="hl-key">أنواع السحب النقدي:</strong> (1) <strong class="hl-key">يدوي</strong> من موظف البنك: <mark class="hl-forbid">لا يجوز</mark> أخذ رسوم عليه لانعدام التكاليف الفعلية. (2) <strong class="hl-key">آلي</strong> من الصراف: اختلف فيه على قولين (المنع، والجواز بثلاثة اتجاهات: مطلقاً، أو بمبلغ مقطوع للتكلفة الفعلية، أو <mark class="hl-key">بشرط</mark> وجود تغطية لوقوع <mark class="hl-key">المقاصة</mark>). <strong class="hl-allow">الراجح في المقرر:</strong> الاتجاه الثالث (<mark class="hl-allow">الجواز</mark> <mark class="hl-key">بشرط</mark> وجود تغطية، أو في حدود النفقات الفعلية فقط دون زيادة لقرار المجمع رقم 13).</li>
+    <li><strong class="hl-key">شراء الذهب والفضة والعملات بالبطاقة:</strong> يشترط في الصرف التماثل عند اتحاد الجنس والتقابض في المجلس. واختلف في البطاقة على 3 أقوال: (1) <mark class="hl-allow">الجواز</mark> مطلقاً مغطاة أم لا (د. أبو غدة وحماد والشبيلي وبيت التمويل الكويتي)، (2) المنع مطلقاً، (3) التفصيل: <mark class="hl-allow">الجواز</mark> في المغطاة والمنع في غير المغطاة (د. شبير والزحيلي و<strong class="hl-key">قرار مجمع الفقه رقم 108</strong>).</li>
+  </ul>
+  <div class="rajih"><strong class="rajih-lead">الترجيح في الكتاب:</strong> رجّح الكتاب القول الأول (<mark class="hl-allow">الجواز</mark> مطلقاً) باعتبار البطاقة قبضاً حكمياً معتمداً عرفاً يفوق الأوراق النقدية؛ مع إثبات <mark class="hl-decision">قرار المجمع</mark> بالمنع في غير المغطاة في الملخص (ص 96).</div>
+</div>
+
+<div class="issue">
+  <h3>3. البدائل الشرعية لبطاقة الائتمان غير المغطاة</h3>
+  <ul class="clean-ul">
+    <li><strong class="hl-key">1- بطاقة البيع بالتقسيط:</strong> ينشئ البنك الإسلامي متاجر للبيع بالتقسيط ويربح من فرق السعر (لا تصلح للسحب النقدي).</li>
+    <li><strong class="hl-key">2- بطاقة المرابحة للآمر بالشراء:</strong> يوكل البنك العميل بالشراء والقبض ثم يبيعه البنك بزيادة (لا تصلح للخدمات كالمطاعم والفنادق).</li>
+    <li><strong class="hl-key">3- بطاقة الخصم الشهري (بضمان الراتب):</strong> تحدد المسحوبات بمقدار الراتب الشهري بلا فوائد؛ فإن وفى الحساب فهي وكالة، وإلا فهي قرض حسن بضمان الراتب (مشروع ومندوب إليه).</li>
+    <li><strong class="hl-key">4- تجديد الدين عبر التورق المصرفي:</strong> شراء سلعة نسيئة وبيعها لطرف ثالث نقداً لسداد الدين (محل نظر شرعي في التورق المنظم). ومن النماذج العملية: <strong class="hl-key">فيزا التمويل (بيت التمويل الكويتي)</strong> و<strong class="hl-allow">فيزا الراجحي</strong>.</li>
+  </ul>
+</div>
+
+      </div>
+    </article>
+
+    <article class="chapter-card gold-card" data-id="t2-u1" data-group="t2">
+      <div class="chapter-header flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer select-none" data-toggle="t2-u1">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <span class="w-11 h-10 rounded-xl bg-amber-700 text-white font-bold flex items-center justify-center shrink-0 text-sm shadow-sm">2-1</span>
+          <div class="min-w-0">
+            <h2 class="chapter-title text-lg sm:text-xl font-extrabold leading-snug">الشرط الجزائي — الوحدة 1: التعريف والعوامل والصور والشروط</h2>
+            <span class="chapter-meta text-xs sm:text-sm font-semibold opacity-80">الكتاب الأصلي: ص 101 – 110</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="study-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition" data-study="t2-u1">
+            تمت المذاكرة
+          </button>
+          <span class="chevron-icon w-8 h-8 rounded-lg flex items-center justify-center font-bold text-lg transition-transform" data-chevron="t2-u1">▾</span>
+        </div>
+      </div>
+      <div class="chapter-body px-4 sm:px-6 pb-5 pt-1 hidden" data-body="t2-u1">
+        
+<div class="issue">
+  <h3>1. تعريف الشرط والجزاء والشرط الجزائي</h3>
+  <ul class="clean-ul">
+    <li><strong class="hl-key">الشرط لغة:</strong> إلزام الشيء والتزامه، وبالتحريك: العلامة. <strong class="hl-key">وأصولياً:</strong> ما يلزم من عدمه العدم ولا يلزم من وجوده وجود ولا عدم لذاته.</li>
+    <li><strong class="hl-key">أقسام الشروط من حيث الحكم:</strong> (1) <strong class="hl-key">شرط صحيح</strong> وله 3 أقسام: ما يقتضيه العقد (صحيح اتفاقاً)، وما هو من مصلحة العقد (صحيح اتفاقاً)، وما فيه منفعة معلومة غير منافية (مختلف فيه). (2) <strong class="hl-forbid">شرط باطل:</strong> زائد لا يقتضيه العقد ولا يلائمه ولا ورد به نص ولا عرف ولا منفعة فيه.</li>
+    <li><strong class="hl-key">الجزاء لغة:</strong> المكافأة على الشيء ثواباً أو عقاباً.</li>
+    <li><strong class="hl-key">الشرط الجزائي اصطلاحاً (مجمع الفقه الإسلامي، قرار 109):</strong> اتفاق بين المتعاقدين على تقدير التعويض الذي يستحقه من شُرط له عن الضرر الذي يلحقه إذا لم ينفذ الطرف الآخر ما التزم به، أو تأخر في تنفيذه. (ويُسمى أيضاً: التعويض الاتفاقي، أو البند الجزائي).</li>
+  </ul>
+</div>
+
+<div class="issue">
+  <h3>2. صور الشرط الجزائي وعوامل ظهوره وشروط تطبيقه</h3>
+  <ul class="clean-ul">
+    <li><strong class="hl-key">أشهر صوره (عند السنهوري):</strong> (1) غرامة المقاول عن كل يوم أو أسبوع تأخير. (2) خصومات لائحة المصانع من أجر العامل عند الإخلال بالتزاماته. (3) اشتراط حلول جميع أقساط الدين عند تأخر المدين في دفع قسط منها.</li>
+    <li><strong class="hl-key">العوامل الخمسة التي ساعدت على العمل به:</strong> (1) تطور التجارة الداخلية والصنائع، (2) ضخامة القيمة المالية للمشاريع وفداحة الخسائر عند التأخر، (3) اتساع التجارة بين متباعدين لا يعرف بعضهم بعضاً، (4) ظهور عقود جديدة كالاستصناع والتوريد والمقاولات والنقل والامتياز، (5) شيوع المماطلة وضعف الثقة.</li>
+    <li><strong class="hl-key">شروط تطبيقه الأربعة:</strong> (1) <strong class="hl-key">ثبوت الضرر الفعلي</strong> (المالي الفعلي والخسارة الحقيقية والكسب المؤكد، لا الضرر الأدبي والمعنوي). (2) <strong class="hl-key">عدم المبالغة</strong> فيه مقارنة بقيمة الالتزام الأصلي. (3) <strong class="hl-key">ارتكاب المدين خطأً أو غشاً</strong> جسيماً. (4) <strong class="hl-key">إعذار المدين</strong> (التنبيه عليه بالتنفيذ).</li>
+    <li><strong class="hl-key">أحوال لا يُنفذ فيها:</strong> (1) إذا كان كثيراً عرفاً يراد به التهديد المالي؛ فيُرجع لأهل الخبرة والعدل لتعديله. (2) إذا وُجد عذر شرعي أو سبب خارج عن إرادة المدين؛ فيسقط وجوبه حتى يزول العذر، أو ثبت عدم لحوق ضرر بالدائن.</li>
+  </ul>
+</div>
+
+      </div>
+    </article>
+
+    <article class="chapter-card gold-card" data-id="t2-u2" data-group="t2">
+      <div class="chapter-header flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer select-none" data-toggle="t2-u2">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <span class="w-11 h-10 rounded-xl bg-amber-700 text-white font-bold flex items-center justify-center shrink-0 text-sm shadow-sm">2-2</span>
+          <div class="min-w-0">
+            <h2 class="chapter-title text-lg sm:text-xl font-extrabold leading-snug">الشرط الجزائي — الوحدة 2: التكييف الفقهي والنوعان (الأعمال والديون)</h2>
+            <span class="chapter-meta text-xs sm:text-sm font-semibold opacity-80">الكتاب الأصلي: ص 111 – 155</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="study-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition" data-study="t2-u2">
+            تمت المذاكرة
+          </button>
+          <span class="chevron-icon w-8 h-8 rounded-lg flex items-center justify-center font-bold text-lg transition-transform" data-chevron="t2-u2">▾</span>
+        </div>
+      </div>
+      <div class="chapter-body px-4 sm:px-6 pb-5 pt-1 hidden" data-body="t2-u2">
+        
+<div class="issue">
+  <h3>1. التكييف الفقهي للشرط الجزائي</h3>
+  <ul class="clean-ul">
+    <li><strong class="hl-key">الاتجاه الأول (من العقود المسماة):</strong> وفيه تخريجان: (أ) <strong class="hl-key">شبيه بالعربون</strong> (نوقش بأن العربون مقابل حق العدول ولا يُشترط فيه ضرر ولا يعدّله القاضي، بخلاف الشرط الجزائي). (ب) <strong class="hl-key">شبيه بالرهن</strong> (قرار هيئة كبار العلماء؛ ونوقش بأن الرهن عين مقبوضة قبل المماطلة ولا علاقة له بالتعويض عن الضرر).</li>
+    <li><strong class="hl-key">الاتجاه الثاني (معاملة مستجدة):</strong> ليس من العقود المسماة، والأصل في العقود والشروط <mark class="hl-allow">الإباحة</mark> والصحة (كما قرر ابن القيم).</li>
+  </ul>
+  <div class="rajih"><strong class="rajih-lead">القول الراجح في التكييف:</strong> الشرط الجزائي معاملة مستجدة <mark class="hl-allow">مباحة</mark> الأصل، تحقق مصلحة العقد وتسد أبواب الفوضى والتلاعب.</div>
+</div>
+
+<div class="issue">
+  <h3>2. النوع الأول: الشرط الجزائي على التأخير في تنفيذ الأعمال</h3>
+  <ul class="clean-ul">
+    <li><strong class="hl-key">أهم صوره السبع:</strong> عقد الاستصناع (على الصانع)، عقد البيع (تأخر البائع في تسليم عين لها منفعة)، الاعتماد المستندي (إلغاء الاستيراد)، الشركة والإجارة، عقود التوريد (على المورد)، عقود النقل والعمل، وعقد المقاولة (على المقاول).</li>
+    <li><strong class="hl-key">الخلاف الفقهي:</strong> (1) <strong class="hl-allow">الجواز:</strong> جمهور المعاصرين وهيئة كبار العلماء (قرار 25) ودار الإفتاء المصرية وبيت التمويل الكويتي ومجمع الفقه الإسلامي (قرار 109)؛ استدلالاً بآية ﴿أَوْفُوا بِالْعُقُودِ﴾، وحديث «المسلمون على شروطهم»، وأثر عمر وشريح القاضي «من شرط على نفسه طائعاً غير مكره فهو عليه». (2) <strong class="hl-key">المنع:</strong> استدلالاً بالنهي عن بيعتين في بيعة وعن بيع وشرط (ونوقشت).</li>
+  </ul>
+  <div class="rajih"><strong class="rajih-lead">القول الراجح وقرار المجمع رقم 109 (الدورة 12، 2000م):</strong> <mark class="hl-allow">جواز</mark> الشرط الجزائي في جميع العقود المالية (مقترناً بالعقد أو في اتفاق لاحق قبل الضرر) ما عدا العقود التي يكون الالتزام الأصلي فيها ديناً، ويجوز للمحكمة تعديله عند المبالغة.</div>
+</div>
+
+<div class="issue">
+  <h3>3. النوع الثاني: الشرط الجزائي على التأخير في سداد الديون</h3>
+  <p>العقود التي يكون الالتزام فيها ديناً ثلاثة: <strong class="hl-key">القرض، والبيع بالتقسيط، وعقد السلم</strong>. والمدين إما <strong class="hl-key">معسر</strong> (تجب إنظاره اتفاقاً ﴿فَنَظِرَةٌ إِلَىٰ مَيْسَرَةٍ﴾) أو <strong class="hl-key">موسر مماطل</strong> (ظالم لحديث «مطل الغني ظلم»).</p>
+  <table>
+    <thead>
+      <tr><th>المسألة</th><th>الحكم والخلاف الفقهي</th><th>القول الراجح والقرار</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong class="hl-key">المسألة 1: غرامة مطلقة دون شريطة</strong></td><td>لا خلاف بين الفقهاء قديماً وحديثاً على <strong class="hl-key">تحريمه وبطلانه</strong>؛ لأنه <mark class="hl-forbid">ربا</mark> الجاهلية الصريح «إما أن تقضي وإما أن تربي» (<mark class="hl-decision">قرار المجمع</mark> الفقهي لرابطة العالم الإسلامي، الدورة 11).</td><td><strong class="hl-forbid">محرم بالإجماع</strong> (<mark class="hl-forbid">ربا</mark> نسيئة صريح).</td></tr>
+      <tr><td><strong class="hl-key">المسألة 2: تعويض المدين المماطل عن الضرر الفعلي</strong></td><td>(1) <strong class="hl-allow">الجواز:</strong> د. الزرقا، د. الضرير، د. ابن منيع، وهيئة المحاسبة (<mark class="hl-key">بشرط</mark> أو بصرفها في الخير) استدلالاً بـ «مطل الغني ظلم» و«ليّ الواجد يحل عرضه وعقوبته» و«لا ضرر ولا ضرار». (2) <strong class="hl-forbid">التحريم:</strong> الشيخ الخفيف، د. زكي الدين شعبان، د. نزيه حماد، د. شبير، د. الزحيلي.</td><td><strong class="hl-forbid">الراجح التحريم مطلقاً</strong> (قرار مجمع الفقه رقم 51 في التقسيط، ورقم 85 في السلم)؛ لأن كل زيادة مشروطة في الدين <mark class="hl-forbid">ربا</mark>. ويجوز اشتراط <strong class="hl-key">حلول الأقساط</strong> عند التأخير، واللجوء للبدائل الشرعية (القائمة السوداء، الكفالة، الرهن، التشهير بالمماطل).</td></tr>
+    </tbody>
+  </table>
+</div>
+
+      </div>
+    </article>
+
+    <article class="chapter-card indigo-card" data-id="t3-u1" data-group="t3">
+      <div class="chapter-header flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer select-none" data-toggle="t3-u1">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <span class="w-11 h-10 rounded-xl bg-indigo-800 text-white font-bold flex items-center justify-center shrink-0 text-sm shadow-sm">3-1</span>
+          <div class="min-w-0">
+            <h2 class="chapter-title text-lg sm:text-xl font-extrabold leading-snug">الإجارة المنتهية بالتمليك — الوحدة 1: المدخل والفروق والمزايا</h2>
+            <span class="chapter-meta text-xs sm:text-sm font-semibold opacity-80">الكتاب الأصلي: ص 156 – 183</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="study-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition" data-study="t3-u1">
+            تمت المذاكرة
+          </button>
+          <span class="chevron-icon w-8 h-8 rounded-lg flex items-center justify-center font-bold text-lg transition-transform" data-chevron="t3-u1">▾</span>
+        </div>
+      </div>
+      <div class="chapter-body px-4 sm:px-6 pb-5 pt-1 hidden" data-body="t3-u1">
+        
+<div class="issue">
+  <h3>1. تعريف الإجارة ومشروعيتها والإجارة المنتهية بالتمليك</h3>
+  <ul class="clean-ul">
+    <li><strong class="hl-key">الإجارة لغة:</strong> الكراء على العمل، وجبر العظم الكسير. <strong class="hl-key">وشرعاً (تعريف الحنابلة الجامع):</strong> عقد على منفعة <mark class="hl-allow">مباحة</mark> معلومة من عين معينة أو موصوفة في الذمة أو عمل بعوض معلوم. وهي مشروعة بالكتاب والسنة والإجماع (ولم يعتد بخلاف الأصم) والقياس والمعقول. وتنقسم إلى: إجارة أعيان (عقار، عروض، دواب؛ مرئية أو موصوفة في الذمة) وإجارة أعمال (أجير خاص وأجير مشترك).</li>
+    <li><strong class="hl-key">تعريف الإجارة المنتهية بالتمليك:</strong> عقد تمليك لمنفعة عين معلومة مدة معلومة يتبعه تمليك العين على صفة مخصوصة بعوض معلوم (أو عقد إجارة يقترن بها وعد بتمليك العين للمستأجر في نهاية المدة أو أثنائها).</li>
+    <li><strong class="hl-key">مصطلحاتها القانونية والفقهية:</strong> البيع الإيجاري، الإيجار الساتر للبيع، الإيجار الذي ينقلب بيعاً، الإيجار المقترن بوعد بالبيع.</li>
+    <li><strong class="hl-key">النشأة:</strong> نشأت في إنجلترا عام 1846م (تاجر آلات موسيقية)، ثم طوّرتها شركة «سنجر» لآلات الخياطة، ونُظمت قانونياً (<mark class="hl-decision">المادة 430 مدني مصري</mark>)، ثم دخلت البنوك الإسلامية كبنك ماليزيا الإسلامي وبنك مصر إيران للتنمية.</li>
+  </ul>
+</div>
+
+<div class="issue">
+  <h3>2. الفرق بين الإجارة المنتهية بالتمليك والبيع بالتقسيط ومزاياها</h3>
+  <table>
+    <thead>
+      <tr><th>وجه المقارنة</th><th>البيع بالتقسيط</th><th>الإجارة المنتهية بالتمليك</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong class="hl-key">انتقال الملكية</strong></td><td>تنتقل ملكية العين للمشتري بمجرد إبرام العقد، وله حرية التصرف فيها.</td><td>تبقى العين على ملك المؤجر، ولا تنتقل الملكية إلا بعد انتهاء الإجارة وإبرام عقد التمليك.</td></tr>
+      <tr><td><strong class="hl-key">طبيعة الأقساط</strong></td><td>دَين لازم مستقر في ذمة المشتري بمجرد العقد.</td><td>دفعات غير مستقرة إلا بعد التمكن من استيفاء المنفعة.</td></tr>
+      <tr><td><strong class="hl-key">التصكيك والتداول</strong></td><td><mark class="hl-forbid">لا يجوز</mark> بيع الدين ولا تصكيكه لأنه من تداول الديون.</td><td><mark class="hl-allow">يجوز</mark> تصكيك الأعيان المؤجرة لبقائها على ملك المؤجر.</td></tr>
+    </tbody>
+  </table>
+  <ul class="clean-ul">
+    <li><strong class="hl-key">مزاياها للمستأجر:</strong> حيازة الأصل دون دفع الثمن نقداً، حفظ السيولة، تمويل كامل دون دفعة مقدمة، تفادي القروض الربوية، تخفيض الضرائب بخصم الأقساط كمصروفات، وعدم إرهاق الميزانية بالديون.</li>
+    <li><strong class="hl-key">مزاياها للمؤجر:</strong> الاحتفاظ بحق الرقابة واسترجاع الأصل عند التعثر، عدم مزاحمة الغرماء عند إفلاس المستأجر، مرونة التعاقد، وتوفير تكاليف تفكيك المعدات وإرجاعها بعد التمليك.</li>
+    <li><strong class="hl-key">مزاياها للاقتصاد القومي:</strong> إقامة مشروعات إنتاجية، زيادة فرص التشغيل وتقليل البطالة، والتعجيل بالصناعات المتقدمة.</li>
+  </ul>
+</div>
+
+      </div>
+    </article>
+
+    <article class="chapter-card indigo-card" data-id="t3-u2" data-group="t3">
+      <div class="chapter-header flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer select-none" data-toggle="t3-u2">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <span class="w-11 h-10 rounded-xl bg-indigo-800 text-white font-bold flex items-center justify-center shrink-0 text-sm shadow-sm">3-2</span>
+          <div class="min-w-0">
+            <h2 class="chapter-title text-lg sm:text-xl font-extrabold leading-snug">الإجارة المنتهية بالتمليك — الوحدة 2: الصور الخمس والمسائل المبنية عليها</h2>
+            <span class="chapter-meta text-xs sm:text-sm font-semibold opacity-80">الكتاب الأصلي: ص 184 – 212</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="study-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition" data-study="t3-u2">
+            تمت المذاكرة
+          </button>
+          <span class="chevron-icon w-8 h-8 rounded-lg flex items-center justify-center font-bold text-lg transition-transform" data-chevron="t3-u2">▾</span>
+        </div>
+      </div>
+      <div class="chapter-body px-4 sm:px-6 pb-5 pt-1 hidden" data-body="t3-u2">
+        
+<div class="issue">
+  <h3>1. الصور الخمس للإجارة المنتهية بالتمليك</h3>
+  <ul class="clean-ul">
+    <li><strong class="hl-key">الصورة 1 (التمليك التلقائي):</strong> ينقلب عقد الإيجار تمليكاً تلقائياً بمجرد سداد القسط الأخير دون عقد جديد.</li>
+    <li><strong class="hl-key">الصورة 2 (التمليك بثمن رمزي أو حقيقي):</strong> إجارة محددة يتلوها حق المستأجر في تملك العين نهاية المدة بثمن رمزي أو حقيقي.</li>
+    <li><strong class="hl-key">الصورة 3 (إجارة مقترنة بوعد ملزم بالبيع):</strong> يعد المؤجر المستأجر وعداً ملزماً ببيع العين عند وفائه بالأقساط بمبلغ معين.</li>
+    <li><strong class="hl-key">الصورة 4 (إجارة مقترنة بوعد ملزم بالهبة):</strong> يعد المؤجر بهبة العين للمستأجر عند سداد جميع الأقساط (أو هبة معلقة على السداد).</li>
+    <li><strong class="hl-key">الصورة 5 (إجارة مقترنة بوعد التخيير):</strong> يُخيّر المستأجر نهاية المدة بين ثلاثة أمور: تملك السلعة، أو مدّ الإجارة، أو إعادة العين للمؤجر.</li>
+  </ul>
+</div>
+
+<div class="issue">
+  <h3>2. المسائل الفقهية الأربع التي ينبني عليها تكييف العقد</h3>
+  <table>
+    <thead>
+      <tr><th>المسألة</th><th>أقوال الفقهاء</th><th>القول الراجح</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong class="hl-key">1- اجتماع البيع والإجارة في عقد واحد</strong></td><td>(أ) <mark class="hl-allow">الجواز</mark> (جمهور المالكية والأصح عند الشافعية والمذهب عند الحنابلة وابن تيمية). (ب) المنع (الحنفية وسحنون في المحل الواحد).</td><td><strong class="hl-allow">الجواز</strong> بشروط (تحديد المدة والشروع والعلم بالصفة)، لكن لا يُقاس عليه العقد المعلق على شرط في عين واحدة.</td></tr>
+      <tr><td><strong class="hl-key">2- إلزام المستأجر بالصيانة والتأمين</strong></td><td>يد المستأجر <strong class="hl-key">يد أمانة</strong> باتفاق الفقهاء (خلافاً للزيدية)، فلا <mark class="hl-allow">يجوز</mark> اشتراط ضمان العين عليه وإلا فسدت الإجارة لجهالة الأجرة.</td><td><strong class="hl-key">الصيانة الأساسية (غير التشغيلية) والتأمين التعاوني على المؤجر</strong>، والصيانة التشغيلية (كالزيت والبنزين) على المستأجر (<mark class="hl-decision">قرارا المجمع 110</mark> و94).</td></tr>
+      <tr><td><strong class="hl-key">3- بيع المؤجر العين للمستأجر وأثره</strong></td><td><mark class="hl-allow">يصح</mark> البيع اتفاقاً؛ واختلف في أثره على الإجارة: (أ) لا تنفسخ (المالكية والأصح عند الشافعية). (ب) تنفسخ الإجارة فيما بقي ويسقط الأجر (الحنفية).</td><td><strong class="hl-key">فسخ الإجارة فيما بقي من المدة</strong>؛ لأن المنافع صارت مملوكة له بملك الرقبة.</td></tr>
+      <tr><td><strong class="hl-key">4- حكم الوفاء بالوعد</strong></td><td>(1) مستحب لا يلزم إلا إن كان معلقاً عند الحنفية (الجمهور). (2) يلزم قضاءً إذا ارتبط بسبب ودخل الموعود فيه (مشهور المالكية). (3) يلزم قضاءً بمجرد السبب (أصبغ). (4) واجب مطلقاً إلا لعذر (ابن العربي وابن شبرمة والغزالي ورواية لأحمد).</td><td><strong class="hl-key">وجوب الوفاء بالوعد ديانةً إلا لعذر، ويجبر عليه قضاءً إذا ترتب عليه ضرر يلحق بالموعود</strong> (جمعاً بين الأدلة).</td></tr>
+    </tbody>
+  </table>
+</div>
+
+      </div>
+    </article>
+
+    <article class="chapter-card indigo-card" data-id="t3-u3" data-group="t3">
+      <div class="chapter-header flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer select-none" data-toggle="t3-u3">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <span class="w-11 h-10 rounded-xl bg-indigo-800 text-white font-bold flex items-center justify-center shrink-0 text-sm shadow-sm">3-3</span>
+          <div class="min-w-0">
+            <h2 class="chapter-title text-lg sm:text-xl font-extrabold leading-snug">الإجارة المنتهية بالتمليك — الوحدة 3: التكييف والحكم وضوابط المجمع</h2>
+            <span class="chapter-meta text-xs sm:text-sm font-semibold opacity-80">الكتاب الأصلي: ص 213 – 258</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="study-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition" data-study="t3-u3">
+            تمت المذاكرة
+          </button>
+          <span class="chevron-icon w-8 h-8 rounded-lg flex items-center justify-center font-bold text-lg transition-transform" data-chevron="t3-u3">▾</span>
+        </div>
+      </div>
+      <div class="chapter-body px-4 sm:px-6 pb-5 pt-1 hidden" data-body="t3-u3">
+        
+<div class="issue">
+  <h3>1. الحكم الشرعي لصور الإجارة المنتهية بالتمليك</h3>
+  <ul class="clean-ul">
+    <li><strong class="hl-key">الصورة الأولى (التمليك تلقائياً دون عقد جديد):</strong> كُيّفت على أنها بيع بالتقسيط أو اجتماع عقدين؛ <strong class="hl-allow">والراجح عدم جوازها</strong> (<mark class="hl-decision">قرار المجمع</mark> واللجنة الدائمة والأكثرون) لتوارد عقدين مختلفين على عين واحدة في زمن واحد وللغرر والجهالة. <strong class="hl-key">البديل الشرعي:</strong> الفصل بين عقد الإجارة وعقد البيع مع ضمان المؤجر للعين وتأمين تعاوني إسلامي.</li>
+    <li><strong class="hl-key">الصورة الثانية (بثمن رمزي أو حقيقي):</strong> في <strong class="hl-key">الثمن الرمزي</strong> رأيان (المنع كد. قحف ود. الشاذلي، والجواز بشروط كابن منيع والسلامي والزحيلي والراجحي ودلة البركة) <strong class="hl-allow">والراجح الجواز</strong> <mark class="hl-key">بشرط</mark> انفصال عقد البيع عن الإجارة. وفي <strong class="hl-key">الثمن الحقيقي</strong> <mark class="hl-allow">جائزة</mark> شرعاً باتفاق معاصرين وأقرها المجمع.</li>
+    <li><strong class="hl-key">الصورة الثالثة (إجارة مقرونة بوعد بالبيع):</strong> تكيّف إجارة طوال المدة، وتصح بـ <strong class="hl-key">4 خطوات</strong>: (1) شراء العين من المورد، (2) إبرام عقد إجارة مستقل، (3) وثيقة مستقلة بالوعد بالبيع، (4) تنفيذ نقل الملكية بإيجاب وقبول جديدين عند النهاية.</li>
+    <li><strong class="hl-key">الصورة الرابعة (عن طريق الهبة):</strong> إما وعد بالهبة (<mark class="hl-allow">جائز</mark> على الراجح من لزوم الوعد) أو هبة معلقة على شرط سداد الأقساط (اختلف السلف في تعليق الهبة: منعه الجمهور وأجازه المالكية ورواية لأحمد وابن القيم لحديث النجاشي وحديث جابر، <strong class="hl-allow">والراجح صحة تعليق الهبة</strong> وأقرها المجمع).</li>
+  </ul>
+</div>
+
+<div class="issue">
+  <h3>2. ضوابط قرار مجمع الفقه الإسلامي رقم 110 (الدورة 12 بالرياض، 2000م)</h3>
+  <div class="rajih"><strong class="rajih-lead">ضابط المنع:</strong> أن يرد عقدان مختلفان في وقت واحد على عين واحدة في زمن واحد.</div>
+  <ul class="clean-ul">
+    <li><strong class="hl-allow">ضوابط الجواز الستة:</strong> (1) وجود عقدين منفصلين يستقل كل منهما زماناً، أو وجود وعد بالتمليك نهاية المدة (والخيار يوازي الوعد). (2) أن تكون الإجارة فعلية غير ساترة للبيع. (3) أن يكون <strong class="hl-key">ضمان العين على المالك المؤجر</strong> لا المستأجر إلا بالتعدي أو التفريط. (4) إن وُجد تأمين فيكون <strong class="hl-key">تعاونياً إسلامياً على المالك</strong>. (5) تطبيق أحكام الإجارة طوال مدتها وأحكام البيع عند التملك. (6) <strong class="hl-key">نفقات الصيانة غير التشغيلية على المؤجر</strong>، والتشغيلية على المستأجر.</li>
+  </ul>
+</div>
+
+      </div>
+    </article>
+
+    <article class="chapter-card gold-card" data-id="t4-u1" data-group="t4">
+      <div class="chapter-header flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer select-none" data-toggle="t4-u1">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <span class="w-11 h-10 rounded-xl bg-amber-700 text-white font-bold flex items-center justify-center shrink-0 text-sm shadow-sm">4-1</span>
+          <div class="min-w-0">
+            <h2 class="chapter-title text-lg sm:text-xl font-extrabold leading-snug">أحكام المناقصات — الوحدة 1: المفهوم والإجراءات والأسس والأنواع</h2>
+            <span class="chapter-meta text-xs sm:text-sm font-semibold opacity-80">الكتاب الأصلي: ص 259 – 272</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="study-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition" data-study="t4-u1">
+            تمت المذاكرة
+          </button>
+          <span class="chevron-icon w-8 h-8 rounded-lg flex items-center justify-center font-bold text-lg transition-transform" data-chevron="t4-u1">▾</span>
+        </div>
+      </div>
+      <div class="chapter-body px-4 sm:px-6 pb-5 pt-1 hidden" data-body="t4-u1">
+        
+<div class="issue">
+  <h3>1. تعريف المناقصة والفرق بينها وبين المزايدة</h3>
+  <ul class="clean-ul">
+    <li><strong class="hl-key">المناقصة لغة:</strong> من النقص والتناقص شيئاً فشيئاً؛ وهي عكس المزايدة (تنافس في عرض أقل الأسعار).</li>
+    <li><strong class="hl-key">المناقصة اصطلاحاً:</strong> إجراء بمقتضاه تلتزم الجهة المعلنة عنه بالتعاقد مع صاحب عرض العوض الأقل من عروض المتنافسين للفوز فيه، نظير الوفاء بما التزم به مطابقاً للشروط والمواصفات المقررة.</li>
+    <li><strong class="hl-key">الفرق عن المزايدة:</strong> المزايدة يجريها البائعون للوصول لأعلى سعر، أما المناقصة فتجريها الجهة الطالبة للسلعة أو الخدمة للوصول لأقل سعر؛ وتُجرى في المقاولات (استصناع إن قدّم العمل والمادة، وإجارة إن قدّم العمل فقط) وفي التوريدات.</li>
+  </ul>
+</div>
+
+<div class="issue">
+  <h3>2. إجراءات المناقصة الستة والأسس التي تقوم عليها</h3>
+  <ul class="clean-ul">
+    <li><strong class="hl-key">الإجراءات الستة:</strong> (1) تقدير القيمة وتشكيل لجنة المواصفات والإعلان بالصحف. (2) شراء دفتر/<mark class="hl-key">كراسة الشروط</mark>. (3) تقديم العروض في مظاريف مختومة بالشمع الأحمر (ولا <mark class="hl-allow">يجوز</mark> تعديل الأسعار بعدها). (4) لجنة فتح المظاريف بحضور المتناقصين. (5) لجنة فحص العروض ومطابقتها. (6) لجنة البت واختيار أقل عرض مستوفٍ للشروط (مع الضمان الابتدائي والسجل التجاري).</li>
+    <li><strong class="hl-key">مبدأ المنافسة:</strong> إتاحة الفرصة لكل مستوفٍ للشروط؛ وفوائد الإعلان: تجنب الريبة، إيجاد منافسة شريفة، وتأكيد حرية التجارة والمساواة.</li>
+    <li><strong class="hl-key">مبدأ المساواة (8 مظاهر):</strong> الإعلان الواسع، تجنب مواصفات تنطبق على مورد بعينه، مهلة كافية، عدم تعديل الشروط لصالح أحد، عدم العدول عن أقل عرض إلا بقرار مسبب، المساواة في المعلومات والمواعيد، التفاوض ثم القسمة أو القرعة عند تساوي عرضين، والرقابة الفعالة لمنع الرشوة وإفشاء السرية.</li>
+  </ul>
+</div>
+
+<div class="issue">
+  <h3>3. طرفا المناقصة وأنواعها (لا تؤثر في الحكم الشرعي)</h3>
+  <ul class="clean-ul">
+    <li><strong class="hl-key">الطرفان:</strong> الجهة الإدارية صاحبة المناقصة (المناقَص له)، والموردون أو المقاولون (المناقِصون).</li>
+    <li><strong class="hl-key">الأنواع الأربعة:</strong> (1) <strong class="hl-key">باعتبار النظام:</strong> عامة (الأصل، مفتوحة للجميع) ومحدودة (استثناء لعدد محدود ذوي كفاءة). (2) <strong class="hl-key">باعتبار الحدود:</strong> داخلية وخارجية. (3) <strong class="hl-key">باعتبار طرق الإجراء:</strong> علنية (أسعار مكشوفة) وسرية (السائدة حديثاً لتجنب الاندفاع لأسعار غير معقولة). (4) <strong class="hl-key">باعتبار الموضوع:</strong> شراء، إجارة، واستثمار (مضاربة، مزارعة، مساقاة).</li>
+  </ul>
+</div>
+
+      </div>
+    </article>
+
+    <article class="chapter-card gold-card" data-id="t4-u2" data-group="t4">
+      <div class="chapter-header flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer select-none" data-toggle="t4-u2">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <span class="w-11 h-10 rounded-xl bg-amber-700 text-white font-bold flex items-center justify-center shrink-0 text-sm shadow-sm">4-2</span>
+          <div class="min-w-0">
+            <h2 class="chapter-title text-lg sm:text-xl font-extrabold leading-snug">أحكام المناقصات — الوحدة 2: التكييف والمزايدة والبيوع الملتبسة وكراسة الشروط</h2>
+            <span class="chapter-meta text-xs sm:text-sm font-semibold opacity-80">الكتاب الأصلي: ص 273 – 310</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="study-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition" data-study="t4-u2">
+            تمت المذاكرة
+          </button>
+          <span class="chevron-icon w-8 h-8 rounded-lg flex items-center justify-center font-bold text-lg transition-transform" data-chevron="t4-u2">▾</span>
+        </div>
+      </div>
+      <div class="chapter-body px-4 sm:px-6 pb-5 pt-1 hidden" data-body="t4-u2">
+        
+<div class="issue">
+  <h3>1. التكييف الفقهي للمناقصات وحكم بيع المزايدة</h3>
+  <ul class="clean-ul">
+    <li><strong class="hl-key">التكييف الفقهي (5 آراء):</strong> (1) كالمزايدة تماماً (د. المصري، د. السالوس، د. أبو سليمان، السلامي). (2) تشبه عقد المسابقة (قول ثانٍ للمصري). (3) تختلف باختلاف موضوعها (العثماني والجواهري). (4) منظومة عقود مركبة (بيع كراسة + ضمان + توريد/مقاولة). (5) مجرد إجراءات للدخول في العقد (ابن منيع والقره داغي). <strong class="hl-allow">الراجح:</strong> أنها تشبه المزايدة مع التقابل، وأنها <strong class="hl-key">منظومة عقود</strong> وليست عقداً واحداً.</li>
+    <li><strong class="hl-key">حكم بيع المزايدة (3 آراء):</strong> (1) <strong class="hl-allow">الجواز مطلقاً</strong> (جمهور الفقهاء الأربعة والظاهرية والزيدية؛ لحديث أنس في بيع الحِلس والقدح «من يزيد على درهم» وحديث جابر في المدبّر وإجماع الأسواق). (2) المنع إلا في الميراث والغنيمة (الأوزاعي وإسحاق). (3) الكراهة (إبراهيم النخعي). <strong class="hl-allow">الراجح:</strong> <mark class="hl-allow">الجواز</mark> مطلقاً.</li>
+  </ul>
+</div>
+
+<div class="issue">
+  <h3>2. البيوع المنهي عنها الملتبسة بالمناقصات</h3>
+  <table>
+    <thead>
+      <tr><th>البيع المنهي عنه</th><th>معناه وحكمه</th><th>الفرق عن المناقصة</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong class="hl-key">بيع الرجل على بيع أخيه</strong></td><td>عرض سلعة أرخص أو خير منها في زمن الخيارين بعد التراضي ليفسخ البيع؛ <strong class="hl-forbid">محرم عند الجمهور</strong> (ومكروه تحريماً عند الحنفية)، <strong class="hl-allow">والراجح صحة العقد مع الإثم</strong>.</td><td>في المناقصة لم يحصل ركون ولا موافقة على عطاء بعد، فهي قبل العقد واللزوم.</td></tr>
+      <tr><td><strong class="hl-key">السوم على السوم</strong></td><td>التدخل بعد استقرار الثمن وتراضي الطرفين وقبل إبرام العقد؛ <strong class="hl-forbid">محرم عند الجمهور</strong> ومكروه تحريماً عند الحنفية.</td><td>المناقصة قبل استقرار الثمن وبإذن مسبق من صاحب المناقصة للتنافس.</td></tr>
+      <tr><td><strong class="hl-key">النَّجَش</strong></td><td>الزيادة في الثمن أو مدح السلعة كذباً دون رغبة في الشراء لتغرير الغير؛ <strong class="hl-forbid">محرم عند الجمهور</strong> (الراجح: <strong class="hl-allow">يصح البيع ويثبت الخيار للمشتري</strong> مع مواطأة البائع وغبنه).</td><td>النجش قد يقع معكوساً في المناقصة بتقديم عرض منخفض صورياً دون قصد البيع فيحرم؛ أما المناقصة الشريفة فقصد البيع فيها حقيقي.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="issue">
+  <h3>3. حكم بيع كراسة الشروط</h3>
+  <p>تشمل تكاليفها 5 عناصر: المجهود الذهني، الخرائط والمخططات، الاستشارات الهندسية، قيمة الأوراق، وحصة (10%) للمصاريف الإدارية. واختلف فيمن يتحملها على 4 آراء: (1) <mark class="hl-allow">جواز</mark> بيعها لكل راغب (السلامي والمنيع والجواهري)، (2) يتحملها الفائز فقط (أبو سليمان)، (3) تُبذل مجاناً مع تأمين مسترد (د. المصري)، (4) <mark class="hl-allow">يجوز</mark> بيعها إن تضمنت دراسات فنية وخرائط بالتكلفة لا إن كانت مجرد شروط (العثماني).</p>
+  <div class="rajih"><strong class="rajih-lead">الترجيح في الكتاب:</strong> <mark class="hl-allow">جواز</mark> بيع <mark class="hl-key">كراسة الشروط</mark> لمن يرغب في المشاركة بما لا يزيد عن قيمتها الفعلية؛ لأن فيها منفعة للمشارك ومجهوداً للجهة، ولقوله ﷺ «المسلمون على شروطهم».</div>
+</div>
+
+      </div>
+    </article>
+
+    <article class="chapter-card gold-card" data-id="t4-u3" data-group="t4">
+      <div class="chapter-header flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer select-none" data-toggle="t4-u3">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <span class="w-11 h-10 rounded-xl bg-amber-700 text-white font-bold flex items-center justify-center shrink-0 text-sm shadow-sm">4-3</span>
+          <div class="min-w-0">
+            <h2 class="chapter-title text-lg sm:text-xl font-extrabold leading-snug">أحكام المناقصات — الوحدة 3: الضمان وخطاب الضمان والالتزامات والجوائح</h2>
+            <span class="chapter-meta text-xs sm:text-sm font-semibold opacity-80">الكتاب الأصلي: ص 311 – 347</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="study-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition" data-study="t4-u3">
+            تمت المذاكرة
+          </button>
+          <span class="chevron-icon w-8 h-8 rounded-lg flex items-center justify-center font-bold text-lg transition-transform" data-chevron="t4-u3">▾</span>
+        </div>
+      </div>
+      <div class="chapter-body px-4 sm:px-6 pb-5 pt-1 hidden" data-body="t4-u3">
+        
+<div class="issue">
+  <h3>1. الضمان الابتدائي والنهائي وعلاقته ببيع العربون</h3>
+  <ul class="clean-ul">
+    <li><strong class="hl-key">تعريف الضمان ومشروعيته:</strong> ضم ذمة الضامن إلى ذمة المضمون عنه في التزام الحق، وهو <mark class="hl-allow">جائز</mark> بالكتاب ﴿وَأَنَا بِهِ زَعِيمٌ﴾ والسنة «الزعيم غارم» والإجماع.</li>
+    <li><strong class="hl-key">الضمان الابتدائي:</strong> للتأكد من جدية المتناقصين (لا يتجاوز 10%)، ويُرد لمن لم ترسُ عليه المناقصة، وهو أمانة. أما <strong class="hl-key">مصادرته</strong> عند انسحاب المناقص فتشبه <strong class="hl-key">بيع العربون</strong> (اختلف فيه: منعه الجمهور وأجازه الحنابلة، <strong class="hl-allow">ورجّح الكتاب في هذا الموضع قول الجمهور بمنع العربون وعدم جواز مصادرة الضمان الابتدائي</strong>).</li>
+    <li><strong class="hl-key">الضمان النهائي:</strong> يقدمه الفائز لضمان التنفيذ، ولا <mark class="hl-allow">تجوز</mark> مصادرته إلا إذا أخلّ بالتنفيذ ولحق بالجهة ضرر مالي، فتقع <mark class="hl-key">المقاصة</mark> بقدر <mark class="hl-key">الضرر الفعلي</mark>.</li>
+  </ul>
+</div>
+
+<div class="issue">
+  <h3>2. خطاب الضمان المصرفي وحكم أخذ العمولة عليه</h3>
+  <ul class="clean-ul">
+    <li><strong class="hl-key">تعريفه وفائدته:</strong> تعهد كتابي قطعي غير قابل للرجوع يصدر من البنك بناءً على طلب عميله بدفع مبلغ معين لجهة مستفيدة خلال زمن محدد، ويحمي المستفيد ويوفر على المناقص تجميد نقوده أو تحويل العملات.</li>
+    <li><strong class="hl-key">أقسامه:</strong> باعتبار الغطاء (غطاء كامل، أو جزئي)، وباعتبار الغرض (ابتدائي، ونهائي). ويصح شرعاً لأن ضمان ما سيجب <mark class="hl-allow">جائز</mark> عند الجمهور للحاجة.</li>
+    <li><strong class="hl-key">حكم أخذ البنك عمولة لإصداره (3 آراء):</strong> (1) المنع مطلقاً لأنه كفالة (د. بكر أبو زيد، د. أبو غدة، د. المشيقح). (2) <mark class="hl-allow">الجواز</mark> مطلقاً لأنه وكالة (د. زكريا البري). (3) <strong class="hl-key">التفصيل:</strong> <mark class="hl-allow">يجوز</mark> الأجر إن كان له غطاء (لأنه وكالة)، ولا <mark class="hl-allow">يجوز</mark> إن لم يكن له غطاء إلا تكاليف الإصدار الفعلية دون ربطها بمبلغ الضمان.</li>
+  </ul>
+  <div class="rajih"><strong class="rajih-lead">الترجيح وقرار المجمع الفقهي (الدورة 2 بجدة، 1985م):</strong> رجّح الكتاب القول الثالث (التفريق بين المغطى وغير المغطى)، وقرر المجمع: <mark class="hl-forbid">لا يجوز</mark> أخذ أجر على عملية الضمان ذاتها بغطاء أو بدونه، وتجوز المصاريف الإدارية الفعلية دون زيادة على أجر المثل.</div>
+</div>
+
+<div class="issue">
+  <h3>3. حكمة المناقصة وخصائصها والالتزامات والعجز عن التنفيذ (الجوائح)</h3>
+  <ul class="clean-ul">
+    <li><strong class="hl-key">الحكمة والخصائص التسع:</strong> تحقيق أكبر منفعة بأقل تكلفة وحفظ المال العام ودفع التهمة. ومن خصائصها التسع: عقد رضائي، معاوضة، إذعان، مركب، مُلزم، محدد، مستمر (متراخٍ)، إجرائي، ومستحدث.</li>
+    <li><strong class="hl-key">الالتزامات:</strong> على <strong class="hl-key">المناقِص</strong> (تنفيذ العمل وفق المواصفات، تسليمه في الموعد، وضمان حسن الأداء بعد التسليم). وعلى <strong class="hl-key">المناقَص له</strong> (تمكين المناقص من التنفيذ، دفع العوض، وتعويضه عن الإضافات المفيدة اللازمة).</li>
+    <li><strong class="hl-key">العجز عن التنفيذ لظروف طارئة (الجائحة):</strong> الجائحة حدث عام طارئ غير متوقع يتعذر دفعه يسبب خسارة فادحة؛ فيجوز اللجوء للقضاء عملاً بوضع الجوائح وبـ <strong class="hl-decision">قرار المجمع الفقهي</strong>: للقاضي تعديل الالتزامات لتوزيع الخسارة العارضة بين الطرفين، أو فسخ العقد مع تعويض عادل، أو إمهال الملتزم إذا كان السبب قابلاً للزوال قريباً.</li>
+  </ul>
+</div>
+
+      </div>
+    </article>
+
+    <article class="chapter-card indigo-card" data-id="t5-u1" data-group="t5">
+      <div class="chapter-header flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer select-none" data-toggle="t5-u1">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <span class="w-11 h-10 rounded-xl bg-indigo-800 text-white font-bold flex items-center justify-center shrink-0 text-sm shadow-sm">5-1</span>
+          <div class="min-w-0">
+            <h2 class="chapter-title text-lg sm:text-xl font-extrabold leading-snug">عقد التوريد — الوحدة 1: التعريف والأركان والشروط والأقسام والمميزات</h2>
+            <span class="chapter-meta text-xs sm:text-sm font-semibold opacity-80">الكتاب الأصلي: ص 348 – 372</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="study-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition" data-study="t5-u1">
+            تمت المذاكرة
+          </button>
+          <span class="chevron-icon w-8 h-8 rounded-lg flex items-center justify-center font-bold text-lg transition-transform" data-chevron="t5-u1">▾</span>
+        </div>
+      </div>
+      <div class="chapter-body px-4 sm:px-6 pb-5 pt-1 hidden" data-body="t5-u1">
+        
+<div class="issue">
+  <h3>1. تعريف عقد التوريد وأهميته والغرض منه</h3>
+  <ul class="clean-ul">
+    <li><strong class="hl-key">العقد لغة:</strong> الربط والشد والإحكام؛ <strong class="hl-key">واصطلاحاً (خاصاً):</strong> ارتباط الإيجاب بالقبول على وجه يثبت أثره في المعقود عليه. <strong class="hl-key">والتوريد لغة:</strong> الإحضار والجلب.</li>
+    <li><strong class="hl-decision">تعريف عقد التوريد (قرار المجمع الفقهي، الدورة 12):</strong> عقد يتعهد بمقتضاه طرف أول بأن يسلم سلعاً معلومة مؤجلة بصفة دورية خلال فترة معينة لطرف آخر، مقابل مبلغ معين مؤجل كله أو بعضه.</li>
+    <li><strong class="hl-key">أهميته وسببه والغرض منه:</strong> عصب الحركة التجارية محلياً ودولياً؛ ظهر لحاجة الناس ودخول الآلة وتنظيم ميزانيات الدول، ويحقق اطمئنان المشتري لوصول السلعة في موعدها واطمئنان البائع لتصريف إنتاجه ومعرفة التكاليف والإيرادات مسبقاً.</li>
+  </ul>
+</div>
+
+<div class="issue">
+  <h3>2. أركان عقد التوريد وشروطه وأقسامه العشرة</h3>
+  <ul class="clean-ul">
+    <li><strong class="hl-key">الأركان:</strong> عند الجمهور ثلاثة: <strong class="hl-key">العاقدان</strong> (المورّد والمستورد، <mark class="hl-key">بشرط</mark> البلوغ والعقل والاختيار)، <strong class="hl-key">والمعقود عليه</strong> (السلعة والثمن معاً، وقصره الحنفية على المبيع)، <strong class="hl-key">والصيغة</strong> (الإيجاب والقبول؛ وهما الركن الوحيد عند الحنفية).</li>
+    <li><strong class="hl-key">الشروط الخمسة:</strong> (1) ملكية المورد للسلعة أو وكالته عنها وقدرته على التسليم. (2) أن تكون <mark class="hl-allow">مباحة</mark> شرعاً (لا خمر ولا خنزير). (3) العلم بالسلعة وصفاً منضبطاً ينفي الجهالة. (4) أن تكون موجودة غالباً وقت حلول الأجل. (5) العلم بالثمن جنساً ونوعاً وقدراً وصفة.</li>
+    <li><strong class="hl-key">أقسامه العشرة:</strong> (1) إداري (طرفه جهة حكومية لمرفق عام)، (2) خاص، (3) موحّد (إذعان، كالماء والكهرباء)، (4) حر (بالاتفاق التام)، (5) عادي (لا يتطلب صناعة)، (6) صناعي (يصنعه المورد كالأثاث المكتبي)، (7) محلي، (8) دولي، (9) توريد سلع (منقولات)، (10) توريد خدمات (كهرباء، غاز، صحف).</li>
+  </ul>
+</div>
+
+<div class="issue">
+  <h3>3. صوره ومميزاته التسع وما ينفرد به</h3>
+  <ul class="clean-ul">
+    <li><strong class="hl-key">موضوعه وصوره:</strong> يرد على عموم السلع المنقولة؛ وصوره: تأجيل الثمن مع التسليم، أو دفع عربون/تأمين، أو إيداع ضمان من الطرفين لدى طرف ثالث، أو التسليم على دفعات دورية (كعقود تغذية المستشفيات).</li>
+    <li><strong class="hl-key">مميزاته التسع:</strong> يرد على المنقولات فقط لا العقار، رضائي (وقد يكون إذعاناً)، ملزم للطرفين، معاوضة، محدد، مؤقت مستمر (الزمن عنصر جوهري)، ناقل للملكية، تجاري، ومستحدث.</li>
+    <li><strong class="hl-key">ما ينفرد به عن غيره من البيوع:</strong> (1) غياب المبيع عن مجلس العقد والاكتفاء برؤية متقدمة أو وصف أو نموذج، (2) تأجيل الثمن كله حتى الاستلام الكامل أو تقسيمه حسب دفعات التسليم.</li>
+  </ul>
+</div>
+
+      </div>
+    </article>
+
+    <article class="chapter-card indigo-card" data-id="t5-u2" data-group="t5">
+      <div class="chapter-header flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer select-none" data-toggle="t5-u2">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <span class="w-11 h-10 rounded-xl bg-indigo-800 text-white font-bold flex items-center justify-center shrink-0 text-sm shadow-sm">5-2</span>
+          <div class="min-w-0">
+            <h2 class="chapter-title text-lg sm:text-xl font-extrabold leading-snug">عقد التوريد — الوحدة 2: التكييف الفقهي وحكمه وقرار المجمع</h2>
+            <span class="chapter-meta text-xs sm:text-sm font-semibold opacity-80">الكتاب الأصلي: ص 373 – 396</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="study-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition" data-study="t5-u2">
+            تمت المذاكرة
+          </button>
+          <span class="chevron-icon w-8 h-8 rounded-lg flex items-center justify-center font-bold text-lg transition-transform" data-chevron="t5-u2">▾</span>
+        </div>
+      </div>
+      <div class="chapter-body px-4 sm:px-6 pb-5 pt-1 hidden" data-body="t5-u2">
+        
+<div class="issue">
+  <h3>1. الآراء الستة في التكييف الفقهي لعقد التوريد</h3>
+  <table>
+    <thead>
+      <tr><th>الرأي</th><th>التكييف والقائلون به</th><th>أبرز وجه أو ملاحظة</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong class="hl-key">الأول</strong></td><td><strong class="hl-allow">عقد جديد مستقل مستحدث جائز</strong> بشروطه (د. أبو سليمان في قول، د. الزرقا، الجواهري، د. الزحيلي في قول).</td><td>استدلوا بـ ﴿أَوْفُوا بِالْعُقُودِ﴾ و﴿أَحَلَّ اللَّهُ الْبَيْعَ﴾، والأصل في العقود الإباحة، والحاجة العامة تنزل منزلة الضرورة، والعرف.</td></tr>
+      <tr><td><strong class="hl-key">الثاني</strong></td><td><strong class="hl-key">عقد استصناع</strong> إذا كانت السلعة تتطلب صناعة (مجمع الفقه، القاضي تقي العثماني).</td><td><mark class="hl-allow">يجوز</mark> فيه تأجيل الثمن وتقسيطه عند الحنفية، لكن التوريد خاص بالمنقول بينما الاستصناع يشمل العقار أيضاً.</td></tr>
+      <tr><td><strong class="hl-key">الثالث</strong></td><td><strong class="hl-key">عقد سلم</strong> إذا لم تتطلب صناعة وعُجّل الثمن في المجلس (مجمع الفقه، د. رفيق المصري).</td><td>الفرق أن السلم يُشترط فيه قبض الثمن في المجلس، بينما الغالب في التوريد تأجيل الثمن والمثمن معاً.</td></tr>
+      <tr><td><strong class="hl-key">الرابع</strong></td><td><strong class="hl-key">البيع على الصفة (بيع الصفات)</strong> (د. أبو سليمان في تخريجه الآخر).</td><td>يتفقان في التوصيف وغياب السلعة، ونوقش بتأجيل العوضين في متن العقد، وأن بيع الغائب يرد على العقار بخلاف التوريد.</td></tr>
+      <tr><td><strong class="hl-key">الخامس</strong></td><td><strong class="hl-key">بيع الاستجرار</strong> عند الحنفية (بيعة أهل المدينة / البيع بالسعر) (د. الزحيلي، د. الزرقا).</td><td>الفرق أن الاستجرار على سلعة حاضرة مرئية تُؤخذ شيئاً فشيئاً، بينما التوريد على موصوف في الذمة أو غائب.</td></tr>
+      <tr><td><strong class="hl-key">السادس</strong></td><td><strong class="hl-key">التوقف</strong> حتى تتبين الفائدة وانطباق مبدأ الحاجة (الشيخ الصديق الضرير).</td><td>رأي احتياطي لحين التحقق من تحقق الضوابط.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="issue">
+  <h3>2. الرأي الراجح وقرار مجمع الفقه الإسلامي (الدورة 12 بالرياض، 2000م)</h3>
+  <div class="rajih"><strong class="rajih-lead">الترجيح في الكتاب:</strong> الرأي الأول بأن عقد التوريد عقد مستحدث مستقل <mark class="hl-allow">جائز</mark> لحاجة الناس وأصل الإباحة، <mark class="hl-key">بشرط</mark> خلوه من المحظورات الشرعية وعدم معارضة النص والإجماع.</div>
+  <div class="rajih"><strong class="rajih-lead">قرار مجمع الفقه الإسلامي الدولي (الدورة 12):</strong>
+    (1) إذا كان محل التوريد سلعة <strong class="rajih-lead">تتطلب صناعة</strong> فهو <strong class="rajih-lead">استصناع</strong> (قرار 65) <mark class="hl-allow">يجوز</mark> فيه تأجيل الثمن.
+    (2) إذا كانت <strong class="rajih-lead">لا تتطلب صناعة</strong> وموصوفة في الذمة: إن <strong class="rajih-lead">عجّل المستورد الثمن كاملاً</strong> عند العقد فهو <strong class="rajih-lead">سلم</strong> <mark class="hl-allow">جائز</mark> بشروطه (قرار 85)؛ وإن لم يعجّل الثمن فلا <mark class="hl-allow">يجوز</mark> على سبيل <mark class="hl-key">المواعدة الملزمة</mark> للطرفين (لأنه بيع الكالئ بالكالئ)، وتجوز <strong class="rajih-lead">المواعدة غير الملزمة</strong> لأحد الطرفين أو كليهما على أن يتم البيع بعقد جديد أو بالتسليم.</div>
+</div>
+
+      </div>
+    </article>
+
+    <article class="chapter-card indigo-card" data-id="t5-u3" data-group="t5">
+      <div class="chapter-header flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 cursor-pointer select-none" data-toggle="t5-u3">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <span class="w-11 h-10 rounded-xl bg-indigo-800 text-white font-bold flex items-center justify-center shrink-0 text-sm shadow-sm">5-3</span>
+          <div class="min-w-0">
+            <h2 class="chapter-title text-lg sm:text-xl font-extrabold leading-snug">عقد التوريد — الوحدة 3: الضوابط والالتزامات والتوريد من الباطن والانتهاء</h2>
+            <span class="chapter-meta text-xs sm:text-sm font-semibold opacity-80">الكتاب الأصلي: ص 397 – 416</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" class="study-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition" data-study="t5-u3">
+            تمت المذاكرة
+          </button>
+          <span class="chevron-icon w-8 h-8 rounded-lg flex items-center justify-center font-bold text-lg transition-transform" data-chevron="t5-u3">▾</span>
+        </div>
+      </div>
+      <div class="chapter-body px-4 sm:px-6 pb-5 pt-1 hidden" data-body="t5-u3">
+        
+<div class="issue">
+  <h3>1. ضوابط عقد التوريد والعناصر المؤثرة والالتزامات</h3>
+  <ul class="clean-ul">
+    <li><strong class="hl-key">الضوابط الخمسة:</strong> (1) سد حاجة مشروعة ومصلحة معتبرة. (2) الخلو من الغرر الفاحش والغش والتدليس والربا والضرر. (3) عدم معارضة نص صريح أو إجماع أو قاعدة شرعية. (4) توفر رضا المتعاقدين ﴿تِجَارَةً عَن تَرَاضٍ﴾. (5) اعتبار العرف ما لم يخالف الشرع.</li>
+    <li><strong class="hl-key">العناصر المؤثرة والمحاذير:</strong> غياب السلعة عن المجلس، الاعتماد على الوصف أو العينة، وتأجيل الثمن؛ وأجيب عن محذور البعد المكاني بتطور النقل والتأمين، وعن اختلاف الصفة بثبوت <strong class="hl-key">خيار الصفة وخيار الرؤية</strong> للمشتري.</li>
+    <li><strong class="hl-key">التزامات المورّد:</strong> التسليم في المواعيد، الالتزام بالمواصفات، وتنفيذ العقد بنفسه إذا شُرط ذلك. <strong class="hl-key">التزامات المستورد:</strong> تمكين المورّد من التنفيذ (كتهيئة المكان)، دفع الثمن المتفق عليه، واستلام السلعة المطابقة في موعدها.</li>
+  </ul>
+</div>
+
+<div class="issue">
+  <h3>2. عقد التوريد من الباطن والفرق بينه وبين التنازل عن العقد</h3>
+  <ul class="clean-ul">
+    <li><strong class="hl-key">تعريف التوريد من الباطن:</strong> أن يتقبل شخص (مورد ثانٍ) من المورد الأصلي تنفيذ عقد التوريد أو بعضه بعقد مستقل معه، ثم يسلم العمل بعد إنجازه. وأركانه: مستورد أصلي، ومورد أول (الوسيط المشترك في العقدين)، ومورد ثانٍ من الباطن (لا علاقة عقدية مباشرة بينه وبين المستورد الأصلي).</li>
+    <li><strong class="hl-key">حكمه وضوابطه الثلاثة:</strong> <strong class="hl-allow">جائز</strong> بـ 3 ضوابط: (1) ألا يشترط المستورد الأصلي أن يورّد المورد الأول بنفسه. (2) ألا يختلف العمل باختلاف الموردين. (3) ألا يكون عقداً صورياً تحايلاً على الربا، وأن يبقى المورد الأول مسؤولاً عن التزامات العقد الأصلي.</li>
+    <li><strong class="hl-key">الفرق عن التنازل عن العقد:</strong> في <strong class="hl-key">التوريد من الباطن</strong> يبقى المورد الأول طرفاً مسؤولاً أمام المستورد الأصلي ولا علاقة مباشرة بين المستورد والمورد الثاني؛ أما في <strong class="hl-key">التنازل عن العقد</strong> فيخرج المتنازل نهائياً وتنشأ علاقة مباشرة بين المالك الأصلي والمتنازل له (كحوالة حق ودين معاً).</li>
+  </ul>
+</div>
+
+<div class="issue">
+  <h3>3. أسباب انتهاء عقد التوريد الستة</h3>
+  <ul class="clean-ul">
+    <li><strong class="hl-key">1- تمامه ووفاء الطرفين</strong> بالتزاماتهما (النهاية الطبيعية).</li>
+    <li><strong class="hl-key">2- انتهاء المدة المحددة</strong> للعقد (كالإجارة).</li>
+    <li><strong class="hl-key">3- الإقالة:</strong> رفع أثر العقد بتراضي الطرفين (تصح ولو قبل قبض السلعة لأنها فسخ).</li>
+    <li><strong class="hl-key">4- هلاك المعقود عليه</strong> بآفة سماوية قبل التمكين من القبض (ينفسخ العقد بلا ضمان).</li>
+    <li><strong class="hl-key">5- مخالفة المواصفات والشروط</strong> أو ظهور عيب مؤثر لم يُصلح؛ فللمستورد الفسخ والرجوع بالثمن.</li>
+    <li><strong class="hl-key">6- الموت:</strong> لا يرد على الشخصيات الاعتبارية؛ وإذا كان العاقد فرداً طبيعياً ومات فلا ينفسخ العقد بل <strong class="hl-key">يقوم ورثته مقامه</strong> في الحقوق والالتزامات باتفاق الفقهاء (لأنه عقد معاوضة لازم كالبيع).</li>
+  </ul>
+</div>
+
+      </div>
+    </article>
+      </div>
+
+      <div id="emptySearchMsg" class="hidden text-center py-12 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 mt-4">
+        <p class="text-base font-bold opacity-80">لا توجد نتائج مطابقة لبحثك. جرّب كلمة أخرى مثل «الضمان» أو «الاستصناع».</p>
+      </div>
+    </section>
+
+    <!-- ==================== QUIZ VIEW ==================== -->
+    <section id="quizView" class="hidden">
+      <div class="quiz-card mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-indigo-900 dark:text-indigo-300">بنك الأسئلة الشامل المحلول (115 سؤالاً)</h2>
+            <p class="text-xs sm:text-sm opacity-80">75 سؤال اختيار من متعدد بتصحيح فوري وتعليل + 40 سؤال مقالي بإجابات نموذجية (شاملة أسئلة الكتاب)</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" id="toggleAllEssaysBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-600 text-white hover:bg-amber-700 transition">إظهار كل الإجابات المقالية</button>
+            <button type="button" id="resetQuizBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-300 transition">إعادة تعيين الاختبار</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+          <div class="p-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800">
+            <div class="text-xs font-bold opacity-75">إجابات صحيحة</div>
+            <div id="scoreCorrect" class="text-xl font-extrabold text-indigo-700 dark:text-indigo-400">0</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800">
+            <div class="text-xs font-bold opacity-75">إجابات خاطئة</div>
+            <div id="scoreWrong" class="text-xl font-extrabold text-red-700 dark:text-red-400">0</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800">
+            <div class="text-xs font-bold opacity-75">تم حلّه</div>
+            <div id="scoreAnswered" class="text-xl font-extrabold text-amber-700 dark:text-amber-300">0 / 75</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/70 border border-slate-300 dark:border-slate-700">
+            <div class="text-xs font-bold opacity-75">نسبة الدقة</div>
+            <div id="scorePct" class="text-xl font-extrabold">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 mb-3" id="qTypeFilters">
+        <button type="button" class="filter-pill active px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition" data-qtype="all">كل الأنواع (115)</button>
+        <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition" data-qtype="mcq">اختيار من متعدد (75)</button>
+        <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition" data-qtype="essay">أسئلة مقالية محلولة (40)</button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 mb-5" id="qCatFilters">
+        <button type="button" class="filter-pill active-gold px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition" data-qcat="all">جميع الموضوعات</button>
+        <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition" data-qcat="t1">البطاقات الائتمانية</button>
+        <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition" data-qcat="t2">الشرط الجزائي</button>
+        <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition" data-qcat="t3">الإجارة المنتهية بالتمليك</button>
+        <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition" data-qcat="t4">أحكام المناقصات</button>
+        <button type="button" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition" data-qcat="t5">عقد التوريد</button>
+      </div>
+
+      <div id="quizContainer" class="space-y-4"></div>
+    </section>
+
+  </div>
+
+<script>
+(function() {
+  const QUESTIONS = [{"id": "q1", "type": "mcq", "cat": "t1", "q": "يتولى إصدار بطاقات الائتمان العالمية جهتان رئيسيتان يُطلق عليهما اسم «راعي البطاقة» هما:", "opts": ["البنك الدولي وصندوق النقد", "أمريكان إكسبريس وفيزا", "بنك مصر والراجحي", "غرفة التجارة والبورصة"], "ans": 1, "exp": "الجهتان العالميتان الرئيسيتان المذكورتان في المقرر هما: أمريكان إكسبريس وفيزا (إلى جانب ماستر كارد)، ويطلق عليهما «راعي البطاقة»."}, {"id": "q2", "type": "mcq", "cat": "t1", "q": "مصطلح «مُصدِر البطاقة» يُطلق على:", "opts": ["العميل", "التاجر", "البنك أو المؤسسة المصدرة", "الحساب الجاري"], "ans": 2, "exp": "مُصدِر البطاقة هو البنك أو المؤسسة المالية التي تصدر البطاقة بناءً على ترخيص من المنظمة العالمية وتسدد للتاجر."}, {"id": "q3", "type": "mcq", "cat": "t1", "q": "تصدر بطاقة الائتمان المغطاة:", "opts": ["لمن ليس له رصيد مطلقاً", "لمن له رصيد في حسابه المصرفي", "للتاجر فقط دون العميل", "بفائدة ربوية مركبة دائماً"], "ans": 1, "exp": "بطاقة الائتمان المغطاة يشترط مُصدرها وجود رصيد مودَع في الحساب المصرفي ولا يتجاوز العميل في مشترياته هذا الرصيد."}, {"id": "q4", "type": "mcq", "cat": "t1", "q": "يُعدّ شرط «فتح حساب بالبنك المُصدر للبطاقة» من:", "opts": ["الشروط الباطلة", "الشروط الصحيحة", "الشروط الربوية", "الشروط المنهي عنها"], "ans": 1, "exp": "اشتراط فتح حساب بالبنك المصدر من الشروط الصحيحة التي لا محذور فيها شرعاً."}, {"id": "q5", "type": "mcq", "cat": "t1", "q": "حكم شرط «دفع نسبة معينة على تسديد الدفع للعمليات النقدية تُحسب من يوم الشراء»:", "opts": ["جائز", "مكروه تنزيهاً", "باطل محرم", "مندوب إليه"], "ans": 2, "exp": "هذا من الشروط الباطلة في عقود بطاقات الائتمان؛ لأنه زيادة ربوية محرمة على القرض."}, {"id": "q6", "type": "mcq", "cat": "t1", "q": "يمكن تكييف العلاقة بين مُصدر البطاقة وحاملها عند الفقهاء المعاصرين بأنها:", "opts": ["حوالة أو ضمان أو وكالة", "عقد مستحدث غير مسمى", "كفالة قبل الاستخدام وحوالة بعده", "جميع ما سبق ورد ضمن أقوال الفقهاء"], "ans": 3, "exp": "تعددت أقوال المعاصرين إلى سبعة أقوال منها الضمان والحوالة والوكالة والقرض والعقد غير المسمى (وهو الراجح)."}, {"id": "q7", "type": "mcq", "cat": "t1", "q": "القول الراجح في المقرر في التكييف الفقهي للعلاقة بين مُصدر البطاقة وحاملها أنها:", "opts": ["عقد قرض ربوي", "عقد حوالة محضة", "علاقة مستجدة تندرج تحت العقود غير المسماة", "عقد رهن"], "ans": 2, "exp": "الراجح أنها علاقة مستجدة تندرج تحت العقود غير المسماة، والأصل في العقود الإباحة ما لم تخالف الشرع."}, {"id": "q8", "type": "mcq", "cat": "t1", "q": "القول الراجح في العلاقة بين حامل البطاقة والتاجر أنها لا تخرج عن عقدين هما:", "opts": ["البيع أو الإجارة", "القرض أو الرهن", "السمسرة أو المضاربة", "الهبة أو الإعارة"], "ans": 0, "exp": "إن كان محل التعامل سلعاً فهو عقد بيع، وإن كان خدمات معلومة فهو عقد إجارة، بشروطهما الشرعية."}, {"id": "q9", "type": "mcq", "cat": "t1", "q": "من البدائل الشرعية المقترحة لبطاقة الائتمان غير المغطاة:", "opts": ["بطاقة الخصم الشهري بضمان الراتب", "بطاقة البيع بالتقسيط", "بطاقة المرابحة للآمر بالشراء", "جميع ما سبق"], "ans": 3, "exp": "من أبرز البدائل الشرعية: بطاقة البيع بالتقسيط، والمرابحة للآمر بالشراء، وبطاقة الخصم الشهري بضمان الراتب."}, {"id": "q10", "type": "mcq", "cat": "t1", "q": "التقسيم المؤثر في الحكم الشرعي لبطاقات الائتمان هو تقسيمها بحسب:", "opts": ["لون البطاقة (ذهبية وبلاتينية)", "مادة التصنيع والمقاسات", "وجود الغطاء وعدمه ونوع العلاقة بين أطرافها", "اسم المنظمة العالمية فقط"], "ans": 2, "exp": "وجود الغطاء وعدمه ونوع العلاقة بين الأطراف هما المؤثران في التكييف والحكم، وبقية التقسيمات لا يتعلق بها حكم."}, {"id": "q11", "type": "mcq", "cat": "t1", "q": "حكم بطاقة الائتمان المتجدد (التي تُقسّط الدين بفائدة مركبة عند عدم السداد الكامل):", "opts": ["جائزة مطلقاً", "محرمة بلا خلاف بين العلماء المعاصرين", "مكروهة تنزيهاً", "جائزة للبنوك الإسلامية"], "ans": 1, "exp": "لا خلاف بين العلماء المعاصرين على تحريمها لاشتمالها على قرض ربوي وزيادة الدين بزيادة الأجل."}, {"id": "q12", "type": "mcq", "cat": "t1", "q": "اشترط القول الراجح لجواز أخذ رسوم الإصدار أو التجديد على بطاقة الائتمان شرطين، هما:", "opts": ["أن تكون نسبة مئوية وتُدفع بالدولار", "أن تكون مبلغاً ثابتاً مقطوعاً ومقابل خدمة فعلية حقيقية", "أن تؤخذ من التاجر فقط", "ألا تقل عن 5% من المشتريات"], "ans": 1, "exp": "يجوز أخذ الرسوم بشرطين: أن يكون المبلغ ثابتاً غير متزايد بنسبة، وأن يكون في حدود التكلفة الفعلية للخدمة."}, {"id": "q13", "type": "mcq", "cat": "t1", "q": "حكم العمولة التي يقتطعها البنك المُصدر من التاجر (2% إلى 5%) على الراجح وقرار المجمع:", "opts": ["محرمة مطلقاً", "جائزة بشرط أن يبيع التاجر بالبطاقة بنفس سعر النقد", "جائزة حتى لو رفع التاجر السعر على حامل البطاقة", "تُعد من ربا الفضل"], "ans": 1, "exp": "الراجح جوازها بوصفها أجر وكالة ووساطة وتحصيل ودعاية، بشرط أن يكون البيع بالبطاقة بمثل السعر النقدي."}, {"id": "q14", "type": "mcq", "cat": "t1", "q": "حكم أخذ البنك رسوماً على السحب النقدي اليدوي (من موظف البنك) ببطاقة الائتمان:", "opts": ["جائز مطلقاً", "لا يجوز لأنه ربا ولا تقابله تكاليف فعلية", "جائز بنسبة 2%", "مختلف فيه بين السلف"], "ans": 1, "exp": "في السحب اليدوي من الموظف لا يجوز أخذ رسوم لأنها لا تقابلها تكاليف أجهزة وصيانة فتكون زيادة ربوية."}, {"id": "q15", "type": "mcq", "cat": "t1", "q": "قرار مجمع الفقه الإسلامي رقم 108 في شراء الذهب والفضة والعملات ببطاقة الائتمان غير المغطاة هو:", "opts": ["الجواز مطلقاً", "عدم الجواز (المنع)", "الجواز في الذهب دون الفضة", "الكراهة التنزيهية"], "ans": 1, "exp": "نص قرار المجمع رقم 108 على أنه لا يجوز شراء الذهب والفضة والعملات النقدية بالبطاقة غير المغطاة، وأجازه في المغطاة (قرار 139)."}, {"id": "q16", "type": "mcq", "cat": "t1", "q": "القول الراجح عند الجمهور في مسألة «الأصل في المعاملات» هو:", "opts": ["الحظر والمنع إلا بدليل", "الإباحة ما لم يدل دليل على التحريم", "التوقف مطلقاً", "الكراهة"], "ans": 1, "exp": "ذهب جمهور الفقهاء (الحنفية والمالكية والشافعية والحنابلة) إلى أن الأصل في المعاملات الإباحة، وخالفهم الظاهرية."}, {"id": "q17", "type": "mcq", "cat": "t1", "q": "مسألة «ضع وتعجل» (المصالحة عن الدين المؤجل ببعضه حالاً) أخذ مجمع الفقه الإسلامي بجوازها بشرط:", "opts": ["وجود بنك وسيط ثالث", "ألا تكون باتفاق مسبق وأن تبقى العلاقة ثنائية بين الدائن والمدين", "أن تكون في القروض الربوية فقط", "أن يُزاد في الأجل"], "ans": 1, "exp": "أجازها المجمع (الدورة 7) بشرط عدم الاتفاق المسبق وثنائية العلاقة؛ فإن دخل طرف ثالث لم تجز لأنها تأخذ حكم خصم الأوراق التجارية."}, {"id": "q18", "type": "mcq", "cat": "t1", "q": "التخريج الفقهي للعلاقة بين المنظمة الراعية (كفيزا) وأطراف البطاقة عند د. أبو غدة والزحيلي هو:", "opts": ["قرض حسن", "سمسرة (وحق معنوي للترخيص والامتياز)", "مزارعة", "إعارة"], "ans": 1, "exp": "تُخرّج علاقة المنظمة الراعية بالبنوك والأطراف على السمسرة والترخيص بالحق المعنوي وتقديم الخبرة الفنية والإدارية."}, {"id": "e1", "type": "essay", "cat": "t1", "q": "اذكر أطراف بطاقة الائتمان الأربعة، وبيّن أبرز المنافع التي تقدمها لحاملها.", "model": "• الأطراف الأربعة: (1) مُصدر البطاقة (البنك)، (2) حامل البطاقة (العميل)، (3) التاجر، (4) المنظمة العالمية الراعية (فيزا، ماستر كارد، أمريكان إكسبريس).\n• منافعها لحاملها: (1) تسهيلات نقدية دولياً، (2) السحب من أجهزة الصراف الآلي محلياً وخارجياً، (3) تسهيل حجز الفنادق وتأجير السيارات والشراء البريدي بضمان البنك، (4) الاستخدام محلياً ودولياً دون الحاجة لحمل النقد أو تحويل العملات."}, {"id": "e2", "type": "essay", "cat": "t1", "q": "وضّح الفرق بين بطاقة الائتمان المغطاة وغير المغطاة، مع ذكر خصائص وحكم كل منهما.", "model": "• البطاقة المغطاة: لها رصيد مودع مسبقاً في حساب العميل ولا تتجاوز مشترياته هذا الرصيد، ويتم الخصم فوراً، ولا تمثل مديونية حقيقية. وحكمها: جائزة شرعاً ما لم تشترط فائدة تأخير (قرار المجمع 139).\n• البطاقة غير المغطاة: لا يقابلها رصيد مسبق بل ائتمان من البنك يسدده العميل لاحقاً (وتنقسم لمحددة ومتجددة). وحكمها: المتجددة محرمة اتفاقاً للفوائد المركبة، والمحددة تحرم إذا تضمنت شرط فائدة ربوية وتجوز إن خلت من الزيادة الربوية."}, {"id": "e3", "type": "essay", "cat": "t1", "q": "بيّن حكم العمولة التي يأخذها مُصدر البطاقة من حاملها مقابل السحب النقدي، مع بيان أنواعه.", "model": "• للسحب النقدي نوعان: (1) سحب يدوي من موظف البنك: لا يجوز أخذ أي رسوم عليه لعدم وجود تكاليف فعلية فيكون ربا. (2) سحب آلي عبر الصراف: اختلف فيه بين مانع ومجيز (بثلاثة اتجاهات: مطلقاً، أو بمبلغ مقطوع للتكلفة الفعلية، أو بشرط وجود تغطية).\n• الراجح وقرار المجمع (13): يجوز أخذ أجر مقطوع في حدود النفقات الفعلية فقط (أو مع وجود تغطية)، وكل زيادة على التكلفة الفعلية محرمة لأنها ربا."}, {"id": "e4", "type": "essay", "cat": "t1", "q": "اذكر أقوال العلماء في حكم شراء الذهب والفضة ببطاقة الائتمان، مع بيان سبب الخلاف والقول المختار.", "model": "• سبب الخلاف: هل تمرير البطاقة وتوقيع القسيمة يُعد قبضاً حكمياً فورياً أم لا؟ وهل الشراء بها من قبيل الصرف؟\n• الأقوال الثلاثة: (1) الجواز مطلقاً مغطاة أو لا (أبو غدة وحماد والشبيلي). (2) المنع مطلقاً لعدم التقابض الفوري. (3) التفصيل: الجواز في المغطاة والمنع في غير المغطاة (شبير والزحيلي وقرار المجمع 108).\n• الترجيح: رجّح الكتاب القول الأول لاعتبار القبض بالبطاقة قبضاً حكمياً عرفاً، بينما أقرّ مجمع الفقه التفصيل (الجواز في المغطاة والمنع في غير المغطاة)."}, {"id": "e5", "type": "essay", "cat": "t1", "q": "اذكر الآثار الإيجابية والسلبية للتعامل ببطاقات الائتمان على الفرد والمجتمع.", "model": "• الإيجابيات: توسع السوق وزيادة الطلب، توفير الأمان للأفراد من السرقة، زيادة حجم السيولة وقدرة البنوك على خلق الائتمان.\n• السلبيات: منح الائتمان لغير المؤهلين (ديون معدومة وغرامات)، ارتفاع الفوائد الربوية، مخاطر التزوير وتكاليفه الباهظة، وتوجيه الديون للحاجات الاستهلاكية غير الإنتاجية بدلاً من الاستثمار."}, {"id": "e6", "type": "essay", "cat": "t1", "q": "وضّح الخلاف في أثر الشرط الباطل (شرط فائدة التأخير) على صحة عقد البطاقة غير المغطاة لمن يعزم على السداد في فترة السماح.", "model": "• القول الأول (الجواز): يجوز إبرام العقد لمن يثق بقدرته على السداد في فترة السماح وإسقاط الشرط الفاسد، قياساً على قصة بريرة وعقود الكهرباء (أبو غدة والعثماني وأبو سليمان)، وهو ما رجّحه الكتاب للمحتاج.\n• القول الثاني (التحريم): لا يجوز الدخول في العقد مطلقاً (القري والضرير والسالوس وقرار المجمع بالدورة 15) لأن الشرط ملزم ولا يملك الحامل إسقاطه."}, {"id": "e7", "type": "essay", "cat": "t1", "q": "ما حكم العمولة التي يقتطعها البنك المُصدر من التاجر (2%–5%)؟ اذكر القولين والقول الراجح.", "model": "• القول الأول (الجواز): جائزة لأنها أجر وكالة ووساطة وسمسرة وتحصيل فواتير ودعاية (أبو غدة والضرير وحماد والزحيلي وقرار المجمع والهيئات الشرعية).\n• القول الثاني (التحريم): غير جائزة لشبهها بخصم الأوراق التجارية والقرض الذي جرّ نفعاً.\n• الراجح: الجواز دفعاً للحرج، بشرط أن يبيع التاجر بالبطاقة بنفس السعر الذي يبيع به نقداً."}, {"id": "e8", "type": "essay", "cat": "t1", "q": "عدّد البدائل الشرعية الأربعة لبطاقة الائتمان غير المغطاة مع بيان نبذة عن كل بديل.", "model": "1- بطاقة البيع بالتقسيط: ينشئ البنك متاجر للتقسيط ويربح من فرق السعر (لا تصلح للسحب النقدي).\n2- بطاقة المرابحة للآمر بالشراء: يوكل البنك العميل بالشراء ثم يبيعه بزيادة (لا تصلح للخدمات كالمطاعم).\n3- بطاقة الخصم الشهري بضمان الراتب: بحد الراتب بلا فوائد، فتكون وكالة عند وجود رصيد وقرضاً حسناً عند نقصه.\n4- التورق المصرفي لتجديد الدين (مع ملاحظة الانتقادات الشرعية للتورق المنظم). ومن النماذج العملية: فيزا التمويل (الكويتي) وفيزا الراجحي."}, {"id": "e9", "type": "essay", "cat": "t1", "q": "ما حكم أخذ رسوم الإصدار والتجديد والاستبدال من حامل البطاقة؟ وما شرطا الجواز؟", "model": "اختلف المعاصرون بين التحريم والجواز والتفصيل؛ والراجح (وقرار المجمع 13 وندوة البركة 12) جواز أخذها بشرطين: (1) أن يكون المبلغ ثابتاً مقطوعاً لا نسبة مئوية تتزايد بزيادة المبلغ، (2) أن يكون في حدود التكلفة الفعلية للخدمات الإدارية المقدمة دون زيادة."}, {"id": "q19", "type": "mcq", "cat": "t2", "q": "«ما يلزم من عدمه العدم، ولا يلزم من وجوده وجود ولا عدم لذاته» هو التعريف الأصولي لـ:", "opts": ["التوريد", "الشرط", "المزايدة", "الضمان"], "ans": 1, "exp": "هذا هو التعريف الأصولي المشهور للشرط عند علماء الأصول."}, {"id": "q20", "type": "mcq", "cat": "t2", "q": "من الأسماء المعاصرة للشرط الجزائي:", "opts": ["التعويض الاتفاقي", "البند الجزائي", "غرامات التأخير", "جميع ما سبق"], "ans": 3, "exp": "يُطلق على الشرط الجزائي في الفقه والقانون المعاصر: التعويض الاتفاقي، والبند الجزائي، وغرامات التأخير."}, {"id": "q21", "type": "mcq", "cat": "t2", "q": "من التكييفات الفقهية التي ذُكرت للشرط الجزائي ضمن العقود المسماة:", "opts": ["شبيه بعقد الاستصناع", "شبيه بعقد الإجارة", "شبيه بعقد العربون أو الرهن", "شبيه بعقد المضاربة"], "ans": 2, "exp": "الاتجاه الأول خرّجه على أنه شبيه بالعربون أو شبيه بالرهن، بينما رجّح الكتاب الاتجاه الثاني (معاملة مستجدة)."}, {"id": "q22", "type": "mcq", "cat": "t2", "q": "الراجح في التكييف الفقهي للشرط الجزائي أنه من:", "opts": ["العقود الباطلة", "العقود المستحدثة (غير المسماة) المباحة الأصل", "عقود التبرعات", "عقود الرهن"], "ans": 1, "exp": "الراجح أنه معاملة مستجدة لا تندرج تماماً تحت العربون ولا الرهن، والأصل في العقود والشروط الإباحة."}, {"id": "q23", "type": "mcq", "cat": "t2", "q": "من العقود التي يكون الالتزام الأصلي فيها بالشرط الجزائي دَيناً (فلا يجوز فيها الشرط الجزائي):", "opts": ["عقد القرض", "عقد البيع بالتقسيط", "عقد السلم", "جميع ما سبق"], "ans": 3, "exp": "العقود الثلاثة التي يكون الالتزام فيها ديناً هي: القرض، والبيع بالتقسيط، وعقد السلم، ويحرم الشرط الجزائي فيها."}, {"id": "q24", "type": "mcq", "cat": "t2", "q": "الضرر الذي يجوز التعويض عنه بالشرط الجزائي (قرار المجمع 109) يشمل:", "opts": ["الضرر الأدبي والمعنوي فقط", "الضرر المالي الفعلي والخسارة الحقيقية والكسب المؤكد (لا الضرر الأدبي)", "الأرباح المحتملة غير المؤكدة", "كل ضرر ولو لم يثبت"], "ans": 1, "exp": "نص البند الخامس من قرار المجمع 109 على أنه يشمل الضرر المالي الفعلي والخسارة الحقيقية والكسب المؤكد، ولا يشمل الضرر الأدبي أو المعنوي."}, {"id": "q25", "type": "mcq", "cat": "t2", "q": "إذا كان الشرط الجزائي مبالغاً فيه عرفاً ويُراد به التهديد المالي:", "opts": ["يُنفّذ كما هو وجوباً", "لا يُعمل به ويُرجع للقاضي وأهل الخبرة لتعديله بما يتناسب مع الضرر", "يبطل العقد الأصلي كله", "يُضاعف على المدين"], "ans": 1, "exp": "نص قرار هيئة كبار العلماء والمجمع الفقهي على أنه إذا كان مبالغاً فيه يُرجع للعدل والإنصاف وللمحكمة تعديله."}, {"id": "q26", "type": "mcq", "cat": "t2", "q": "الفرق الجوهري بين الشرط الجزائي وبيع العربون أن:", "opts": ["العربون يُعدّله القاضي بخلاف الشرط الجزائي", "العربون مقابل العدول ولو بلا ضرر ولا يُعدّله القاضي، أما الشرط الجزائي فمرتبط بوقوع الضرر ويجوز تعديله", "كلاهما عقوبة جنائية", "لا فرق بينهما"], "ans": 1, "exp": "الشرط الجزائي تعويض عن ضرر فعلي ويجوز تعديله، أما العربون فمقابل حق العدول ولو لم يقع ضرر ولا يعدله القاضي."}, {"id": "q27", "type": "mcq", "cat": "t2", "q": "يُعدّ الشرط الجزائي في عقد المقاولة وعقد التوريد وعقد الاستصناع (على المقاول والمورد والصانع):", "opts": ["محرماً بالإجماع", "جائزاً بضوابطه الشرعية (قرار المجمع 109)", "من ربا النسيئة", "غير ملزم"], "ans": 1, "exp": "يجوز الشرط الجزائي على التأخير في تنفيذ الأعمال كالمقاولات والتوريد والاستصناع (بالنسبة للصانع) بضوابطه."}, {"id": "q28", "type": "mcq", "cat": "t2", "q": "حكم الشرط الجزائي على التأخير في سداد الديون (القول الراجح وقرار المجمع 51 و85):", "opts": ["جائز مطلقاً", "محرم لا يجوز العمل به لأنه من الربا الصريح", "جائز في السلم دون التقسيط", "جائز على المعسر دون الموسر"], "ans": 1, "exp": "الراجح تحريم الشرط الجزائي في الديون مطلقاً سواء أكان المدين معسراً أم مماطلاً؛ لأن كل زيادة مشروطة في الدين ربا."}, {"id": "q29", "type": "mcq", "cat": "t2", "q": "حكم اشتراط البائع بالتقسيط «حلول جميع الأقساط المتبقية قبل مواعيدها» عند تأخر المدين عن دفع قسط منها (قرار المجمع 51):", "opts": ["محرم لأنه ربا", "جائز شرعاً ما دام المدين قد رضي به عند التعاقد", "باطل بالإجماع", "مكروه تحريماً"], "ans": 1, "exp": "أجاز مجمع الفقه الإسلامي في الفقرة الخامسة من القرار 51 اشتراط حلول الأقساط عند التأخير برضا المدين عند العقد."}, {"id": "q30", "type": "mcq", "cat": "t2", "q": "أثر القاضي شريح المشهور الذي استدل به المجيزون للشرط الجزائي في الأعمال هو:", "opts": ["«الزعيم غارم»", "«من شرط على نفسه طائعاً غير مكره فهو عليه»", "«لا ضرر ولا ضرار»", "«ضعوا وتعجلوا»"], "ans": 1, "exp": "استدلوا بأثر ابن سيرين في قصة المكاري وقول شريح القاضي: «من شرط على نفسه طائعاً غير مكره فهو عليه»."}, {"id": "q31", "type": "mcq", "cat": "t2", "q": "إذا ثبت أن إخلال المدين بالعقد كان بسبب عذر شرعي أو قوة قاهرة خارجة عن إرادته، فإن الشرط الجزائي:", "opts": ["يُنفذ بنصف القيمة", "يسقط وجوبه ولا يُعمل به حتى يزول العذر", "يتضاعف", "يتحول إلى رهن"], "ans": 1, "exp": "العذر الشرعي أو السبب الخارج عن الإرادة مسقط لوجوب الشرط الجزائي (قرار المجمع 109 وهيئة كبار العلماء 25)."}, {"id": "q32", "type": "mcq", "cat": "t2", "q": "حكم «إنظار المدين المعسر» في الشريعة الإسلامية:", "opts": ["مستحب فقط", "واجب باتفاق الفقهاء لقوله تعالى ﴿فَنَظِرَةٌ إِلَىٰ مَيْسَرَةٍ﴾", "جائز بشرط غرامة", "ممنوع في البنوك"], "ans": 1, "exp": "اتفق الفقهاء على وجوب إنظار المعسر الذي لا يجد ما يقضي به دينه فائضاً عن حوائجه الأصلية."}, {"id": "e10", "type": "essay", "cat": "t2", "q": "عرّف الشرط الجزائي اصطلاحاً، واذكر أربعة من العوامل التي ساعدت على العمل به في العصر الحديث.", "model": "• تعريفه (مجمع الفقه): اتفاق بين المتعاقدين على تقدير التعويض الذي يستحقه من شُرط له عن الضرر الذي يلحقه إذا لم ينفذ الطرف الآخر ما التزم به أو تأخر في تنفيذه.\n• العوامل: (1) تطور أساليب التجارة والصنائع، (2) ضخامة القيمة المالية للمشاريع وفداحة الخسائر عند التأخر، (3) اتساع التجارة بين متباعدين لا يعرف بعضهم بعضاً، (4) ظهور عقود حديثة كالمقاولات والتوريد والاستصناع، (5) شيوع المماطلة."}, {"id": "e11", "type": "essay", "cat": "t2", "q": "وضّح الخلاف في التكييف الفقهي للشرط الجزائي مع بيان أوجه الفرق بينه وبين العربون والرهن، والقول الراجح.", "model": "• الاتجاه الأول: تخريجه على عقود مسماة كالعربون (ونوقش بأن العربون مقابل حق العدول بلا اشتراط ضرر ولا يعدله القاضي، بخلاف الشرط الجزائي)، أو الرهن (ونوقش بأن الرهن عين مقبوضة قبل المماطلة وليس تعويضاً عن ضرر).\n• الاتجاه الثاني (الراجح): معاملة مستجدة مباحة الأصل لتحقيقها مصلحة العقد والوفاء بالعهود."}, {"id": "e12", "type": "essay", "cat": "t2", "q": "ما شروط تطبيق الشرط الجزائي الأربعة؟ ومتى لا يُعمل به؟", "model": "• شروط تطبيقه: (1) ثبوت الضرر المالي الفعلي، (2) عدم المبالغة فيه مقارنة بقيمة الالتزام الأصلي، (3) ارتكاب المدين خطأً أو غشاً جسيماً، (4) إعذار المدين (التنبيه عليه بالتنفيذ).\n• لا يُعمل به: (1) إذا كان كثيراً عرفاً للتهديد المالي فيعدل بالعدل والخبرة، (2) إذا وُجد عذر شرعي أو سبب خارج عن إرادة المدين، أو ثبت عدم لحوق ضرر بالدائن."}, {"id": "e13", "type": "essay", "cat": "t2", "q": "اذكر أقوال العلماء وأدلتهم في حكم الشرط الجزائي على التأخير في تنفيذ الأعمال مع بيان الراجح.", "model": "• القول الأول (الجواز): جمهور المعاصرين وهيئة كبار العلماء (25) والمجمع الفقهي (109)؛ لقوله تعالى ﴿أَوْفُوا بِالْعُقُودِ﴾، و«المسلمون على شروطهم»، وأثر شريح، وأصل الإباحة ومصلحة العقد.\n• القول الثاني (المنع): استدلوا بالنهي عن بيعتين في بيعة وبيع وشرط (ونوقشت بأن الشرط الجزائي تابع وليس عقداً مستقلاً).\n• الراجح: الجواز بضوابطه الشرعية في جميع العقود غير الديون."}, {"id": "e14", "type": "essay", "cat": "t2", "q": "فصّل القول في حكم الشرط الجزائي عن الضرر الواقع فعلاً من التأخير في سداد الديون مع بيان الراجح والبدائل الشرعية.", "model": "• القول الأول (الجواز على المماطل): الزرقا والضرير وابن منيع وأيوفي؛ استدلالاً بـ «مطل الغني ظلم» و«ليّ الواجد يحل عرضه وعقوبته» و«لا ضرر ولا ضرار».\n• القول الثاني (التحريم — الراجح وقرار المجمع 51 و85): الخفيف وشعبان وحماد وشبير والزحيلي؛ لأن كل زيادة مشروطة على الدين ربا صريح، وعقوبة المماطل الحبس والتعزير لا التغريم لصالح الدائن.\n• البدائل الشرعية: إنظار المعسر، القائمة السوداء، التشهير بالمماطل، الكفالة والرهن، اشتراط حلول الأقساط، ودراسة الجدوى."}, {"id": "e15", "type": "essay", "cat": "t2", "q": "اذكر أهم صور الشرط الجزائي على تأخير تنفيذ الأعمال (خمس صور على الأقل).", "model": "1- عقد الاستصناع (على الصانع إذا تأخر في الصنع والتسليم).\n2- عقد المقاولة (مبلغ محدد عن كل يوم أو شهر تأخير).\n3- عقود التوريد (على المورد عند الإخلال أو التأخر في توريد المواد).\n4- عقد البيع (إذا تأخر البائع في تسليم عين لها منفعة كالعقار والآلات).\n5- الاعتماد المستندي (تحمل العميل تكاليف فتح الاعتماد إذا ألغى الاستيراد)، وكذلك عقود الشركة والإجارة والنقل والعمل."}, {"id": "e16", "type": "essay", "cat": "t2", "q": "فرّق بين أقسام الشرط الصحيح والشرط الباطل عند الفقهاء.", "model": "• الشرط الصحيح ثلاثة أقسام: (1) ما يقتضيه العقد كالتسليم والرد بالعيب (صحيح اتفاقاً)، (2) ما هو من مصلحة العقد كصفة مباحة في المبيع (صحيح اتفاقاً)، (3) ما فيه منفعة معلومة غير منافية للعقد (مختلف فيه).\n• الشرط الباطل: ما لا يقتضيه العقد ولا يلائمه ولا ورد به نص ولا عرف ولا منفعة فيه لأحد."}, {"id": "e17", "type": "essay", "cat": "t2", "q": "اذكر خلاصة قرار مجمع الفقه الإسلامي رقم 109 (الدورة 12) بشأن الشرط الجزائي.", "model": "1- يجوز أن يكون الشرط الجزائي مقترناً بالعقد الأصلي أو في اتفاق لاحق قبل حدوث الضرر.\n2- يجوز في جميع العقود المالية (كالمقاولات والتوريد والاستصناع للصانع) ما عدا العقود التي يكون الالتزام الأصلي فيها ديناً.\n3- يقتصر التعويض على الضرر المالي الفعلي والكسب المؤكد دون الضرر الأدبي.\n4- لا يُعمل به عند السبب الخارج عن الإرادة أو انتفاء الضرر، ويجوز للمحكمة تعديله عند المبالغة."}, {"id": "q33", "type": "mcq", "cat": "t3", "q": "نشأ عقد الإجارة المنتهية بالتمليك لأول مرة عام 1846م في:", "opts": ["فرنسا", "إنجلترا (على يد تاجر للآلات الموسيقية)", "الولايات المتحدة", "مصر"], "ans": 1, "exp": "نشأ عام 1846م في إنجلترا على يد تاجر للآلات الموسيقية ثم طورته شركة سنجر لآلات الخياطة."}, {"id": "q34", "type": "mcq", "cat": "t3", "q": "في عقد الإجارة المنتهية بالتمليك، حيازة العين المؤجرة أثناء مدة الإجارة تكون:", "opts": ["للمؤجر", "للمستأجر", "للطرف الثالث", "للبنك المركزي"], "ans": 1, "exp": "تكون الحيازة والانتفاع للمستأجر، بينما تبقى ملكية الرقبة وضمان العين على المؤجر."}, {"id": "q35", "type": "mcq", "cat": "t3", "q": "يد المستأجر على العين المؤجرة في عقد الإجارة المنتهية بالتمليك هي:", "opts": ["يد ضمان مطلقاً", "يد أمانة لا يضمن إلا بالتعدي أو التفريط", "يد غصب", "يد ملكية تامة"], "ans": 1, "exp": "اتفق الفقهاء (عدا الزيدية) على أن يد المستأجر يد أمانة فلا يضمن إلا بالتعدي أو التقصير."}, {"id": "q36", "type": "mcq", "cat": "t3", "q": "إذا اشترط المؤجر ضمان العين المؤجرة على المستأجر في عقد الإجارة كانت الإجارة:", "opts": ["صحيحة لازمة", "فاسدة باتفاق جمهور الفقهاء (لجهالة الأجرة)", "مكروهة تنزيهاً", "منقلبة بيعاً فوراً"], "ans": 1, "exp": "اشتراط ضمان العين أو الصيانة الجوهرية على المستأجر يفسد الإجارة لجهالة تكاليف الضمان والأجرة."}, {"id": "q37", "type": "mcq", "cat": "t3", "q": "النفقات الخاصة بتشغيل العين المؤجرة (كالزيت والبنزين) تكون على:", "opts": ["المؤجر دائماً", "المستأجر", "شركة التأمين", "بيت المال"], "ans": 1, "exp": "الصيانة التشغيلية الدورية على المستأجر، أما الصيانة الأساسية غير التشغيلية والتأمين التعاوني فعلى المؤجر."}, {"id": "q38", "type": "mcq", "cat": "t3", "q": "في البيع بالتقسيط تُعتبر الأقساط في ذمة المشتري بمجرد إبرام العقد:", "opts": ["ديناً لازماً مستقراً", "ديناً غير لازم", "غير مستقر إلا بعد استيفاء المنفعة", "أمانة غير مضمونة"], "ans": 0, "exp": "في البيع بالتقسيط الأقساط دين لازم مستقر بمجرد العقد، بخلاف الإجارة المنتهية بالتمليك فدفعاتها لا تستقر إلا بالتمكن من المنفعة."}, {"id": "q39", "type": "mcq", "cat": "t3", "q": "القول الراجح في حكم «الإجارة المنتهية بالتمليك تلقائياً» بمجرد سداد القسط الأخير دون عقد جديد:", "opts": ["جائزة بالإجماع", "غير جائزة (قرار المجمع واللجنة الدائمة والأكثرين)", "واجبة في البنوك الإسلامية", "مكروهة تنزيهاً"], "ans": 1, "exp": "الراجح عدم جواز التمليك التلقائي لتوارد عقدين مختلفين (إجارة وبيع) على عين واحدة في زمن واحد."}, {"id": "q40", "type": "mcq", "cat": "t3", "q": "ضابط المنع الذي قرره مجمع الفقه الإسلامي (قرار 110) في الإجارة المنتهية بالتمليك هو:", "opts": ["أن يطول زمن الإجارة", "أن يرد عقدان مختلفان في وقت واحد على عين واحدة في زمن واحد", "أن يكون الثمن رمزياً في عقد مستقل", "أن يكون المؤجر بنكاً إسلامياً"], "ans": 1, "exp": "ضابط المنع في قرار المجمع 110: أن يرد عقدان مختلفان في وقت واحد على عين واحدة في زمن واحد."}, {"id": "q41", "type": "mcq", "cat": "t3", "q": "القول الراجح في أثر «بيع المؤجر العين المؤجرة للمستأجر» على عقد الإجارة هو:", "opts": ["بقاء الإجارة والأجر معاً", "فسخ الإجارة فيما بقي من المدة وسقوط الأجر عنه (مذهب الحنفية)", "بطلان البيع", "تضاعف الأجرة"], "ans": 1, "exp": "الراجح في الكتاب مذهب الحنفية بفسخ الإجارة فيما بقي من المدة؛ لأن المستأجر بملك الرقبة ملك منافعها."}, {"id": "q42", "type": "mcq", "cat": "t3", "q": "القول الراجح في حكم «الوفاء بالوعد» في المقرر:", "opts": ["مستحب ولا يُجبر عليه قضاءً بحال", "واجب ديانةً إلا لعذر، ويُجبر الواعد عليه قضاءً إذا ترتب عليه ضرر بالموعود", "مباح فقط", "محرم في المعاملات المالية"], "ans": 1, "exp": "الراجح وجوب الوفاء بالوعد مطلقاً ديانةً إلا لعذر، والإلزام به قضاءً إذا دخل الموعود في كلفة وترتب عليه ضرر."}, {"id": "q43", "type": "mcq", "cat": "t3", "q": "حكم الإجارة المنتهية بالتمليك بثمن رمزي على الترجيح في الكتاب:", "opts": ["محرمة مطلقاً", "صحيحة بشرط أن يكون عقد البيع منفصلاً عن عقد الإجارة ومراعاة بقية الضوابط", "جائزة مع دمج العقدين في صيغة واحدة", "خاصة بالعقارات فقط"], "ans": 1, "exp": "رجّح الكتاب صحتها بثمن رمزي بشرط انفصال عقد البيع عن عقد الإجارة ومراعاة ضوابط الإجارة الشرعية."}, {"id": "q44", "type": "mcq", "cat": "t3", "q": "القول الراجح في حكم «تعليق الهبة على شرط مستقبل» (كسداد جميع أقساط الإجارة):", "opts": ["البطلان مطلقاً", "صحة تعليق الهبة على شرط (المالكية ورواية لأحمد وابن القيم وأقره المجمع)", "الجواز في العقار دون المنقول", "لا يجوز إلا بعوض"], "ans": 1, "exp": "رجّح الكتاب صحة تعليق الهبة على شرط مستدلاً بحديث هدية النجاشي وحديث جابر واختيار ابن القيم وقرار المجمع."}, {"id": "q45", "type": "mcq", "cat": "t3", "q": "إذا اشتمل عقد الإجارة المنتهية بالتمليك على تأمين للعين المؤجرة، فيجب أن يكون:", "opts": ["تأميناً تجارياً على المستأجر", "تأميناً تعاونياً إسلامياً يتحمله المالك المؤجر", "تأميناً تجارياً على المؤجر", "تأميناً تعاونياً على المستأجر وجوباً"], "ans": 1, "exp": "نص قرار المجمع 110 على أن التأمين يجب أن يكون تعاونياً إسلامياً لا تجارياً، ويتحمله المالك المؤجر لا المستأجر."}, {"id": "q46", "type": "mcq", "cat": "t3", "q": "من باع داراً على أن يسكنها البائع شهراً ثم يسلمها إليه، فالبيع عند الحنفية:", "opts": ["صحيح لازم", "فاسد لعدم جواز اجتماع البيع والإجارة في عقد واحد عندهم", "موقوف على الإجازة", "مستحب"], "ans": 1, "exp": "يرى الحنفية عدم جواز اجتماع البيع والإجارة في عقد واحد لما فيه من شرط منفعة مفسد للعقد."}, {"id": "q47", "type": "mcq", "cat": "t3", "q": "الشخص الذي شذّ عن إجماع الأمة فأنكر مشروعية عقد الإجارة بدعوى الغرر هو:", "opts": ["ابن قدامة", "عبد الرحمن بن الأصم", "الكاساني", "القرافي"], "ans": 1, "exp": "نقل ابن قدامة والكاساني الإجماع على جواز الإجارة، ولم يُعتدّ بشذوذ عبد الرحمن بن الأصم لسبْق الإجماع له."}, {"id": "e18", "type": "essay", "cat": "t3", "q": "عرّف الإجارة المنتهية بالتمليك، واذكر ثلاثة فروق جوهرية بينها وبين البيع بالتقسيط.", "model": "• تعريفها: عقد تمليك لمنفعة عين معلومة مدة معلومة يتبعه تمليك العين على صفة مخصوصة بعوض معلوم.\n• الفروق عن البيع بالتقسيط:\n1- في البيع بالتقسيط تنتقل ملكية العين فوراً بالعقد؛ وفي الإجارة المنتهية بالتمليك تبقى على ملك المؤجر حتى انتهاء المدة وعقد التمليك.\n2- في البيع بالتقسيط الأقساط دين لازم مستقر؛ وفي الإجارة لا تستقر الدفعات إلا بالتمكن من المنفعة.\n3- في البيع بالتقسيط لا يجوز تصكيك الدين؛ وفي الإجارة يجوز تصكيك الأعيان المؤجرة لبقائها مملوكة للمؤجر."}, {"id": "e19", "type": "essay", "cat": "t3", "q": "اذكر أربع مزايا لعقد الإجارة المنتهية بالتمليك بالنسبة للمؤجر، وأربع مزايا للمستأجر.", "model": "• للمؤجر: (1) الاحتفاظ بحق الرقابة واسترجاع الأصل عند التعثر، (2) عدم مزاحمة الغرماء عند إعسار المستأجر، (3) مرونة التعاقد واختيار العميل، (4) توفير تكاليف تفكيك المعدات وإرجاعها بعد التمليك.\n• للمستأجر: (1) حيازة الأصل دون دفع الثمن نقداً، (2) الحفاظ على السيولة، (3) تفادي القروض الربوية، (4) تخفيض الضرائب بخصم الأقساط وعدم إرهاق الميزانية بالديون."}, {"id": "e20", "type": "essay", "cat": "t3", "q": "اذكر آراء العلماء في حكم الإجارة المنتهية بالتمليك تلقائياً مع الأدلة والراجح والبديل الشرعي.", "model": "• الرأي الأول (المنع — الراجح وقرار المجمع واللجنة الدائمة): لتوارد عقدين متناقضين (إجارة وبيع) على عين واحدة، والغرر والجهالة، والجمع بين ضمان البيع وسحب الإجارة.\n• الرأي الثاني (الجواز): محمد بن جبير والألفي والشثري؛ باعتبارها بيع تقسيط مع شرط عدم نقل الملكية كرهن.\n• البديل الشرعي: الفصل التام بين عقد الإجارة وعقد البيع (أو الوعد بالتمليك)، مع تحمل المؤجر ضمان العين والصيانة الجوهرية والتأمين التعاوني."}, {"id": "e21", "type": "essay", "cat": "t3", "q": "عدّد الصور الخمس للإجارة المنتهية بالتمليك بإيجاز.", "model": "1- إجارة تنتهي بالتمليك تلقائياً بمجرد سداد القسط الأخير دون عقد جديد.\n2- إجارة تنتهي بحق التملك بثمن رمزي أو حقيقي.\n3- إجارة مقترنة بوعد ملزم بالبيع عند الوفاء بالأقساط.\n4- إجارة مقترنة بوعد ملزم بالهبة (أو هبة معلقة على السداد).\n5- إجارة مقترنة بوعد التخيير (بين التملك أو مد الإجارة أو إعادة العين)."}, {"id": "e22", "type": "essay", "cat": "t3", "q": "اذكر ضوابط الجواز الستة التي قررها مجمع الفقه الإسلامي (قرار 110) للإجارة المنتهية بالتمليك.", "model": "1- وجود عقدين منفصلين يستقل كل منهما زماناً، أو وعد بالتمليك نهاية المدة.\n2- أن تكون الإجارة فعلية لا ساترة للبيع.\n3- أن يكون ضمان العين المؤجرة على المالك المؤجر لا المستأجر إلا بالتعدي أو التفريط.\n4- إن وُجد تأمين فيجب أن يكون تعاونياً إسلامياً على المالك.\n5- تطبيق أحكام الإجارة طوال مدتها وأحكام البيع عند التملك.\n6- نفقات الصيانة غير التشغيلية على المؤجر طوال مدة الإجارة."}, {"id": "e23", "type": "essay", "cat": "t3", "q": "ما حكم إلزام المستأجر بنفقات الصيانة والتأمين؟ فرّق بين الصيانة الأساسية والتشغيلية.", "model": "يد المستأجر يد أمانة فلا يجوز اشتراط ضمان العين ولا الصيانة الأساسية (التي يتوقف عليها استيفاء المنفعة) على المستأجر، وإلا فسدت الإجارة لجهالة الأجرة، بل تلزم المؤجر. أما الصيانة التشغيلية العادية (كالزيت والبنزين) فتكون على المستأجر، والتأمين يكون تعاونياً إسلامياً على المالك المؤجر."}, {"id": "e24", "type": "essay", "cat": "t3", "q": "اذكر الخطوات الأربع التي يُبرم بها عقد الإجارة المقرونة بوعد بالبيع ليقع صحيحاً شرعاً.", "model": "1- عقد شراء العين من المورد (أو بتوكيل سابق مستقل للراغب في الاستئجار).\n2- إبرام عقد إجارة بشكله المستقل.\n3- اتفاق الطرفين بوثيقة مستقلة على كيفية نقل الملكية (وعد بالبيع بسعر رمزي أو متفق عليه، أو هبة معلقة).\n4- تنفيذ عملية نقل الملكية بإيجاب وقبول جديدين عند انتهاء الإجارة."}, {"id": "e25", "type": "essay", "cat": "t3", "q": "لخّص أقوال الفقهاء الأربعة في حكم الوفاء بالوعد وبيّن الرأي الراجح.", "model": "1- مستحب لا يلزم قضاءً إلا إن كان معلقاً عند الحنفية (الجمهور).\n2- يجب الوفاء قضاءً إذا ارتبط بسبب ودخل الموعود في السبب (مشهور المالكية).\n3- يجب قضاءً بمجرد ارتباطه بسبب ولو لم يباشره الموعود (أصبغ).\n4- واجب مطلقاً إلا لعذر (ابن العربي وابن شبرمة والغزالي ورواية لأحمد).\n• الراجح: وجوب الوفاء بالوعد ديانةً إلا لعذر، وإجبار الواعد عليه قضاءً إذا ترتب عليه ضرر بالموعود."}, {"id": "q48", "type": "mcq", "cat": "t4", "q": "المناقصة عكس المزايدة، والذي يجري المناقصة هو:", "opts": ["البائعون للوصول لأعلى سعر", "الجهة الإدارية أو الطالبة للسلعة/الخدمة للوصول لأقل سعر", "القاضي الشرعي فقط", "البنك المركزي"], "ans": 1, "exp": "المزايدة يجريها البائعون للوصول لأعلى سعر، أما المناقصة فتجريها الجهة الطالبة للوصول لأقل عرض مطابق للمواصفات."}, {"id": "q49", "type": "mcq", "cat": "t4", "q": "تقوم المناقصات على مبدأين رئيسيين هما:", "opts": ["الاحتكار والسرعة", "المنافسة والمساواة", "التبرع والإرفاق", "الإلزام والغبن"], "ans": 1, "exp": "المبدآن الرئيسيان للمناقصات هما: مبدأ المنافسة ومبدأ المساواة وتكافؤ الفرص."}, {"id": "q50", "type": "mcq", "cat": "t4", "q": "تنقسم المناقصات باعتبار طرق إجرائها إلى:", "opts": ["داخلية وخارجية", "علنية وسرية", "عامة ومحدودة", "شراء وإجارة واستثمار"], "ans": 1, "exp": "باعتبار طرق الإجراء: علنية وسرية؛ أما داخلية وخارجية فباعتبار الحدود، وعامة ومحدودة فباعتبار النظام."}, {"id": "q51", "type": "mcq", "cat": "t4", "q": "هل يتغير الحكم الشرعي للمناقصة تبعاً لاختلاف أنواعها وتقسيماتها (عامة/محدودة، داخلية/خارجية)؟", "opts": ["نعم يتغير تماماً", "لا تؤثر هذه التقسيمات في تغيير الحكم الشرعي لها", "تحرم المحدودة وتجوز العامة فقط", "تحرم الخارجية فقط"], "ans": 1, "exp": "نص المقرر صراحة على أن للمناقصات أنواعاً وتقسيمات متعددة لكنها لا تؤثر في تغيير الحكم الشرعي لها."}, {"id": "q52", "type": "mcq", "cat": "t4", "q": "القول الراجح في التكييف الفقهي للمناقصة أنها أقرب إلى كونها:", "opts": ["تشبه عقد المزايدة مع التقابل، ومنظومة عقود مركبة", "عقد قرض حسن", "عقد سلم محض", "عقد هبة"], "ans": 0, "exp": "رجّح الكتاب أنها تشبه عقد المزايدة مع التقابل، وأنها منظومة عقود (بيع كراسة الشروط + الضمان + عقد التوريد أو المقاولة)."}, {"id": "q53", "type": "mcq", "cat": "t4", "q": "القول الراجح في حكم «بيع المزايدة» (بيع من يزيد):", "opts": ["المنع مطلقاً", "الجواز مطلقاً (مذهب الجمهور الأربعة)", "الجواز في الميراث والغنيمة فقط", "الكراهة التنزيهية"], "ans": 1, "exp": "الراجح مذهب الجمهور بجواز بيع المزايدة مطلقاً لحديث أنس في بيع الحلس والقدح والحاجة العامة."}, {"id": "q54", "type": "mcq", "cat": "t4", "q": "الفرق بين «البيع على البيع» و«السوم على السوم» أن:", "opts": ["كلاهما قبل العقد", "البيع على البيع يكون بعد تمام العقد في زمن الخيارين، أما السوم على السوم فبعد التراضي وقبل العقد", "السوم على السوم حلال والبيع على البيع حرام", "لا فرق بينهما"], "ans": 1, "exp": "البيع على البيع بعد إبرام العقد وقبل لزومه (في زمن خيار المجلس أو الشرط)، والسوم على السوم بعد استقرار الثمن وقبل العقد."}, {"id": "q55", "type": "mcq", "cat": "t4", "q": "القول الراجح في حكم البيع إذا وقع معه «النَّجَش» (الزيادة الصورية في الثمن دون رغبة الشراء):", "opts": ["يبطل البيع مطلقاً", "يصح البيع ويثبت الخيار للمشتري إذا كان بمواطأة البائع وغُبن", "يصح ولا خيار للمشتري مطلقاً", "يُباح النجش في المزادات"], "ans": 1, "exp": "رجّح الكتاب صحة البيع مع ثبوت الخيار للمشتري جبراً للغبن متى كان ذلك بمواطأة البائع ووقع بأكثر من قيمته."}, {"id": "q56", "type": "mcq", "cat": "t4", "q": "القول الراجح في المقرر في حكم «بيع كراسة الشروط» لمن يرغب في المشاركة في المناقصة:", "opts": ["يحرم مطلقاً", "يجوز بما لا يزيد عن قيمتها الفعلية", "لا يجوز إلا مجاناً", "يلزم الفائز وحده دائماً"], "ans": 1, "exp": "رجّح الكتاب جواز بيع كراسة الشروط لمن يرغب في المشاركة بما لا يزيد على قيمتها الفعلية؛ لتحقق المنفعة والمجهود."}, {"id": "q57", "type": "mcq", "cat": "t4", "q": "حكم مطالبة الجهة الإدارية للداخلين في المناقصة بتقديم «الضمان الابتدائي» و«الضمان النهائي»:", "opts": ["محرم في الابتدائي وجائز في النهائي", "جائز شرعاً في كليهما", "محرم في كليهما", "جائز في الابتدائي فقط"], "ans": 1, "exp": "لا مانع شرعاً من المطالبة بالضمان الابتدائي أو النهائي، ولا يختلفان في جواز المطالبة بهما."}, {"id": "q58", "type": "mcq", "cat": "t4", "q": "رجّح الكتاب في مبحث الضمان الابتدائي (ص 317–318) أن مصادرة الضمان الابتدائي تشبه بيع العربون، وحكمه:", "opts": ["تجوز المصادرة مطلقاً", "لا يحق لصاحب المناقصة مصادرته أخذاً بمنع بيع العربون عند الجمهور", "يُصادر نصفه فقط", "يُصرف للبنك"], "ans": 1, "exp": "رجّح الكتاب في هذا المبحث قول الجمهور بمنع بيع العربون، ومن ثم عدم جواز مصادرة الضمان الابتدائي، وفي النهائي تكون المقاصة بقدر الضرر الفعلي فقط."}, {"id": "q59", "type": "mcq", "cat": "t4", "q": "قرر مجمع الفقه الإسلامي (الدورة 2 بجدة، 1985م) في عمولة «خطاب الضمان المصرفي» أنه:", "opts": ["يجوز أخذ الأجر على الضمان بنسبة مئوية", "لا يجوز أخذ أجر على عملية الضمان ذاتها بغطاء أو بدونه، وتجوز المصاريف الإدارية الفعلية فقط", "يحرم خطاب الضمان نفسه", "تجوز العمولة في غير المغطى فقط"], "ans": 1, "exp": "قرر المجمع منع الأجر على عملية الضمان ذاتها (لأن الكفالة تبرع)، وإباحة المصاريف الإدارية الفعلية بما لا يزيد على أجر المثل."}, {"id": "q60", "type": "mcq", "cat": "t4", "q": "في حالة تساوي عرضين أو أكثر في المناقصة وبقاء التساوي بعد التفاوض:", "opts": ["تُلغى المناقصة وجوباً", "تُقسم الكمية بينهما إن أمكن، وإلا اختير أحدهما بالقرعة", "يُختار الأكبر سناً", "تُرفع الأسعار"], "ans": 1, "exp": "من مظاهر مبدأ المساواة: اللجوء للتفاوض، فإن بقي التساوي قُسمت الكمية إن أمكن، وإلا فالقرعة."}, {"id": "q61", "type": "mcq", "cat": "t4", "q": "إذا عجز المناقص عن تنفيذ العقد لظروف طارئة عامة (جائحة) غير متوقعة بعد إرساء العطاء، فله اللجوء للقضاء (قرار المجمع):", "opts": ["لتعديل الالتزامات وتوزيع الخسارة العارضة بين الطرفين أو الفسخ بتعويض عادل أو الإمهال", "لإلزامه بالتنفيذ مهما بلغت الخسارة", "لمصادرة كل أمواله", "لإلغاء جميع المناقصات بالدولة"], "ans": 0, "exp": "أقر المجمع الفقهي (عملاً بوضع الجوائح) حق القاضي في تعديل الالتزامات وتوزيع الخسارة أو الفسخ بتعويض عادل أو الإمهال."}, {"id": "e26", "type": "essay", "cat": "t4", "q": "عرّف كلاً من: المناقصة، ومبدأ المنافسة، وخطاب الضمان المصرفي.", "model": "• المناقصة: إجراء بمقتضاه تلتزم الجهة المعلنة بالتعاقد مع صاحب عرض العوض الأقل من عروض المتنافسين نظير الوفاء بالشروط والمواصفات المقررة.\n• مبدأ المنافسة: إتاحة الفرصة لكل من تتوافر فيه الشروط للتقدم بعطائه عبر الإعلان العام لتختار الإدارة الأفضل.\n• خطاب الضمان المصرفي: تعهد كتابي قطعي غير قابل للرجوع يصدر من البنك بناءً على طلب عميله بدفع مبلغ معين لجهة مستفيدة خلال زمن محدد عند إخلال العميل."}, {"id": "e27", "type": "essay", "cat": "t4", "q": "وضّح الفرق بين المناقصات وكل من: السوم على السوم، والبيع على البيع، والنجش.", "model": "• السوم على السوم والبيع على البيع: يقعان بعد استقرار الثمن والتراضي (أو بعد العقد في زمن الخيار) دون إذن؛ أما المناقصة فتقع قبل استقرار الثمن وبإذن مسبق من الجهة الداعية للتنافس.\n• النجش: يشترك مع المناقصة في تنقيص الثمن إن تواطأ أحد المشاركين مع الإدارة على تقديم عرض منخفض صورياً بلا قصد بيع (وهذا محرم آثم)، أما المناقصة الشريفة فيقصد فيها المتنافس البيع والتنفيذ حقيقة."}, {"id": "e28", "type": "essay", "cat": "t4", "q": "اذكر آراء الفقهاء في حكم «بيع المزايدة» مع أدلة المجيزين والقول الراجح.", "model": "• الآراء: (1) الجواز مطلقاً (جمهور الفقهاء الأربعة والظاهرية والزيدية). (2) المنع إلا في الميراث والغنيمة (الأوزاعي وإسحاق). (3) الكراهة (إبراهيم النخعي).\n• أدلة الجمهور: حديث أنس أن النبي ﷺ باع حلساً وقدحاً وقال «من يزيد على درهم»، وحديث جابر في بيع المدبّر، وإجماع المسلمين في أسواقهم، وحاجة الناس.\n• الراجح: الجواز مطلقاً."}, {"id": "e29", "type": "essay", "cat": "t4", "q": "اذكر التكييف الفقهي للمناقصة عند المعاصرين وبيّن القول الراجح.", "model": "تعددت الآراء إلى خمسة: (1) كالمزايدة، (2) تشبه المسابقة، (3) تختلف باختلاف موضوعها، (4) منظومة عقود مركبة، (5) مجرد إجراءات للدخول في العقد.\n• الراجح: أنها تشبه عقد المزايدة في كثير من الإجراءات مع مراعاة التقابل، وأنها منظومة عقود (بيع كراسة الشروط + الضمان + عقد التوريد أو المقاولة)."}, {"id": "e30", "type": "essay", "cat": "t4", "q": "ما حكم بيع كراسة الشروط؟ اذكر الآراء الأربعة والقول الراجح مع دليله.", "model": "• الآراء: (1) جواز بيعها لكل راغب، (2) يتحملها الفائز فقط، (3) تُبذل مجاناً مع تأمين مسترد، (4) يجوز بيعها إن تضمنت دراسات وخرائط فنية لا مجرد شروط.\n• الراجح: جواز بيعها لمن يرغب في المشاركة بما لا يزيد عن تكلفتها الفعلية؛ لأن فيها منفعة للمشارك وتكلفة حقيقية للجهة، وعملاً بـ ﴿وَأَحَلَّ اللَّهُ الْبَيْعَ﴾ و«المسلمون على شروطهم»."}, {"id": "e31", "type": "essay", "cat": "t4", "q": "وضّح الخلاف في حكم أخذ المصرف عمولة على إصدار «خطاب الضمان»، واذكر الترجيح وقرار المجمع.", "model": "• الآراء الثلاثة: (1) المنع مطلقاً لأنه كفالة (تبرع). (2) الجواز مطلقاً لأنه وكالة. (3) التفصيل: يجوز الأجر في المغطى (وكالة) ولا يجوز في غير المغطى إلا التكلفة الفعلية.\n• الترجيح وقرار المجمع (الدورة 2): رجّح الكتاب القول الثالث، وقرر المجمع منع الأجر على عملية الضمان ذاتها بغطاء أو بدونه، وإباحة المصاريف الإدارية الفعلية دون زيادة على أجر المثل."}, {"id": "e32", "type": "essay", "cat": "t4", "q": "اذكر التزامات كل من المناقِص والمناقَص له في عقد المناقصة.", "model": "• التزامات المناقِص: (1) تنفيذ العمل وفق الشروط والمواصفات، (2) تسليمه منجزاً في الموعد والمكان المتفق عليهما، (3) ضمان حسن أداء العمل بعد التسليم مدة معينة.\n• التزامات المناقَص له: (1) تمكين المناقِص من التنفيذ وعدم الحيلولة دونه، (2) دفع العوض المتفق عليه، (3) تعويض المناقِص عن الإضافات المفيدة واللازمة."}, {"id": "e33", "type": "essay", "cat": "t4", "q": "ما حكم عجز المناقص عن تنفيذ العقد لظروف طارئة عامة (الجائحة)؟ اذكر قرار مجمع الفقه الإسلامي.", "model": "الجائحة حدث عام طارئ غير متوقع يتعذر دفعه يسبب خسارة فادحة؛ وقرر مجمع الفقه الإسلامي أنه يحق للقاضي في العقود متراخية التنفيذ (بناءً على رأي أهل الخبرة): (1) تعديل الحقوق والالتزامات لتوزيع القدر المتجاوز من الخسارة على الطرفين، أو (2) فسخ العقد مع تعويض عادل، أو (3) إمهال الملتزم إذا كان السبب الطارئ قابلاً للزوال قريباً."}, {"id": "q62", "type": "mcq", "cat": "t5", "q": "في عقد التوريد، الطرف الذي يلتزم بإحضار السلعة أو تقديم الخدمة وتسليمها هو:", "opts": ["المستورد", "المورّد", "الكفيل", "السمسار"], "ans": 1, "exp": "العاقدان في التوريد هما: المورّد (يلتزم بإحضار السلعة وتسليمها)، والمستورد (يتملكها ويدفع الثمن)."}, {"id": "q63", "type": "mcq", "cat": "t5", "q": "العقد الذي تكون الجهة الحكومية طرفاً فيه ويتصل بمرفق عام من مرافق الدولة يُسمى:", "opts": ["عقد توريد خاص", "عقد توريد إداري", "عقد توريد حر", "عقد توريد عادي"], "ans": 1, "exp": "عقد التوريد الإداري هو ما كانت الجهة الحكومية أو شخص معنوي عام طرفاً فيه لخدمة مرفق عام."}, {"id": "q64", "type": "mcq", "cat": "t5", "q": "العقد الذي يضع أحد طرفيه شروط التعاقد مقدماً دون أن يعطي الطرف الآخر حق مناقشتها (كالماء والكهرباء) هو:", "opts": ["عقد التوريد الحر", "عقد التوريد الصناعي", "عقد التوريد الموحد (الإذعان)", "عقد التوريد المحلي"], "ans": 2, "exp": "عقد التوريد الموحد يكون فيه أحد الطرفين في موقف المذعن يقبل الشروط كاملة أو يرفضها كاملة."}, {"id": "q65", "type": "mcq", "cat": "t5", "q": "محل عقد التوريد يكون دائماً في:", "opts": ["العقارات فقط", "المنقولات (ولا يرد على العقار بحال)", "العقارات والمنقولات معاً", "المنافع غير المعلومة"], "ans": 1, "exp": "يختص عقد التوريد بالسلع المنقولة ولا يرد على العقار، بخلاف الاستصناع والبيع على الصفة اللذين يردان على العقار أيضاً."}, {"id": "q66", "type": "mcq", "cat": "t5", "q": "أركان عقد التوريد عند جمهور الفقهاء (المالكية والشافعية والحنابلة) ثلاثة، أما عند الحنفية فالركن هو:", "opts": ["العاقدان فقط", "الإيجاب والقبول (الصيغة) فقط", "الثمن فقط", "المستورد فقط"], "ans": 1, "exp": "عند الجمهور الأركان ثلاثة: المتعاقدان والمعقود عليه والصيغة؛ وعند الحنفية الصيغة (الإيجاب والقبول) فقط."}, {"id": "q67", "type": "mcq", "cat": "t5", "q": "ينفرد عقد التوريد عن غيره من البيوع بميزتين أساسيتين هما:", "opts": ["كونه في العقار ودفع الثمن حالاً", "غياب المبيع عن المجلس والاكتفاء بالوصف/النموذج، وتأجيل الثمن حتى الاستلام أو على دفعات", "عدم اللزوم والغرر", "المجانية والتبرع"], "ans": 1, "exp": "ينفرد عقد التوريد بغياب المبيع والاكتفاء بالوصف أو الرؤية المتقدمة أو النموذج، وتأجيل الثمن كله أو تقسيطه حسب الدفعات."}, {"id": "q68", "type": "mcq", "cat": "t5", "q": "العالم الذي ذهب إلى «التوقف» في حكم عقد التوريد حتى تتبين فائدته وانطباق مبدأ الحاجة عليه هو:", "opts": ["د. مصطفى الزرقا", "الشيخ الصديق محمد الأمين الضرير", "د. وهبة الزحيلي", "د. رفيق المصري"], "ans": 1, "exp": "الرأي السادس في تكييف عقد التوريد هو التوقف، وهو قول الشيخ الصديق محمد الأمين الضرير."}, {"id": "q69", "type": "mcq", "cat": "t5", "q": "وفق قرار مجمع الفقه الإسلامي (الدورة 12)، إذا كان محل عقد التوريد سلعة «تتطلب صناعة» فإنه يأخذ حكم:", "opts": ["عقد السلم", "عقد الاستصناع (قرار 65) ويجوز فيه تأجيل الثمن", "عقد الإجارة", "بيع الكالئ بالكالئ"], "ans": 1, "exp": "قرر المجمع أن التوريد في سلعة تتطلب صناعة هو عقد استصناع تنطبق عليه أحكامه (قرار رقم 65)."}, {"id": "q70", "type": "mcq", "cat": "t5", "q": "وفق قرار مجمع الفقه الإسلامي (الدورة 12)، إذا كانت السلعة لا تتطلب صناعة ولم يُعجّل المستورد الثمن كاملاً عند العقد:", "opts": ["يجوز بالمواعدة الملزمة للطرفين", "لا يجوز بالمواعدة الملزمة (لأنه بيع الكالئ بالكالئ)، وتجوز المواعدة غير الملزمة على أن يتم البيع بعقد جديد أو بالتسليم", "يأخذ حكم الاستصناع", "يصح مطلقاً بلا شروط"], "ans": 1, "exp": "إن لم يُعجّل الثمن فلا يجوز بالمواعدة الملزمة للطرفين، وتجوز المواعدة غير الملزمة لأحدهما أو كليهما مع عقد جديد أو تسليم."}, {"id": "q71", "type": "mcq", "cat": "t5", "q": "أطلق المالكية على «بيع الاستجرار» (الذي شبّه به بعضهم عقد التوريد) اسم:", "opts": ["بيع الكالئ بالكالئ", "بيعة أهل المدينة", "بيع العينة", "بيع الملامسة"], "ans": 1, "exp": "أطلق المالكية على بيع الاستجرار «بيعة أهل المدينة» لاشتهارها بينهم، وأطلق عليه ابن تيمية وابن القيم «البيع بالسعر»."}, {"id": "q72", "type": "mcq", "cat": "t5", "q": "ينتهي عقد التوريد بـ:", "opts": ["تمامه ووفاء الطرفين وانتهاء المدة", "الإقالة وهلاك المعقود عليه قبل التمكين من القبض", "مخالفة المواصفات والشروط", "جميع ما سبق"], "ans": 3, "exp": "أسباب انتهاء عقد التوريد: تمامه، انتهاء مدته، الإقالة، هلاك المعقود عليه بآفة سماوية، مخالفة المواصفات، (والموت لا ينهيه بل ينتقل للورثة)."}, {"id": "q73", "type": "mcq", "cat": "t5", "q": "إذا مات المورّد أو المستورد (وكان فرداً طبيعياً) أثناء سريان عقد التوريد، فإن العقد:", "opts": ["ينفسخ فوراً وتبطل التزاماته", "لا ينفسخ بل يقوم ورثته مقامه في الحقوق والالتزامات باتفاق الفقهاء", "يتحول إلى تبرع", "يسقط الثمن عن المشتري"], "ans": 1, "exp": "عقد التوريد من عقود المعاوضات اللازمة كالبيع فلا يبطل بموت أحد المتعاقدين، بل يقوم ورثته مقامه."}, {"id": "q74", "type": "mcq", "cat": "t5", "q": "في «عقد التوريد من الباطن»، العلاقة بين المستورد الأصلي والمورّد الثاني من الباطن:", "opts": ["علاقة عقدية مباشرة", "لا تجمعهما علاقة عقدية مباشرة، ويبقى المورد الأول مسؤولاً أمام المستورد الأصلي", "تُلغي مسؤولية المورد الأول نهائياً", "محرمة مطلقاً"], "ans": 1, "exp": "في التوريد من الباطن يظل المورد الأول هو الطرف المشترك المسؤول أمام المستورد الأصلي، بخلاف التنازل عن العقد."}, {"id": "q75", "type": "mcq", "cat": "t5", "q": "الفرق بين «عقد توريد السلع» و«عقد توريد الخدمات» أن توريد السلع محله:", "opts": ["سلع خدمية كالكهرباء والغاز فقط", "سلع منقولة كالأغذية والأدوية والملابس والوقود", "العقارات فقط", "العمل اليدوي المجرد"], "ans": 1, "exp": "توريد السلع محله سلع منقولة (أغذية، أدوية، ملابس، وقود)، أما توريد الخدمات فمحله سلع خدمية (ماء، كهرباء، غاز، صحف)."}, {"id": "e34", "type": "essay", "cat": "t5", "q": "عرّف عقد التوريد اصطلاحاً، واذكر أهميته وأركانه وشروطه الخمسة.", "model": "• تعريفه (المجمع): عقد يتعهد بمقتضاه طرف أول بتسليم سلع معلومة مؤجلة بصفة دورية خلال فترة معينة لطرف آخر مقابل مبلغ معين مؤجل كله أو بعضه.\n• أهميته: عصب التجارة محلياً ودولياً، يطمئن المشتري لوصول السلعة في موعدها والبائع لتسويق إنتاجه ومعرفة التكاليف والإيرادات.\n• أركانه: عند الجمهور (العاقدان، المعقود عليه، الصيغة)، وعند الحنفية (الإيجاب والقبول).\n• شروطه: (1) ملكية المورد أو وكالته وقدرته على التسليم، (2) إباحة السلعة شرعاً، (3) وصفها وصفاً منضبطاً، (4) وجودها غالباً وقت الأجل، (5) العلم بالثمن."}, {"id": "e35", "type": "essay", "cat": "t5", "q": "اذكر الآراء الستة في التكييف الفقهي لعقد التوريد، وبيّن القول الراجح وقرار مجمع الفقه الإسلامي.", "model": "• الآراء الستة: (1) عقد مستحدث مستقل جائز (الراجح في الكتاب لأصل الإباحة والحاجة والعرف)، (2) عقد استصناع، (3) عقد سلم، (4) بيع على الصفة، (5) بيع استجرار، (6) التوقف (الشيخ الضرير).\n• قرار المجمع (الدورة 12): إن تطلبت السلعة صناعة فهو استصناع (قرار 65)؛ وإن لم تتطلب صناعة فعُجّل الثمن فهو سلم (قرار 85)، وإن لم يُعجّل الثمن فلا يجوز بالمواعدة الملزمة (بيع الكالئ بالكالئ) وتجوز المواعدة غير الملزمة مع عقد جديد أو تسليم."}, {"id": "e36", "type": "essay", "cat": "t5", "q": "ما ضوابط عقد التوريد الخمسة؟ وما العناصر المؤثرة في صحته؟", "model": "• الضوابط الخمسة: (1) سد حاجة مشروعة ومصلحة معتبرة، (2) الخلو من الغرر الفاحش والغش والربا والضرر، (3) عدم معارضة نص أو إجماع أو قاعدة شرعية، (4) توفر التراضي، (5) اعتبار العرف الموافق للشرع.\n• العناصر المؤثرة: (1) غياب السلعة عن المجلس، (2) التعاقد على الوصف أو العينة (ويثبت خيار الصفة والرؤية عند الاختلاف)، (3) تأجيل الثمن لحين التسليم أو على أقساط."}, {"id": "e37", "type": "essay", "cat": "t5", "q": "اذكر خمساً من مميزات عقد التوريد، وبيّن الميزتين اللتين ينفرد بهما عن غيره من البيوع.", "model": "• من مميزاته: يرد على المنقولات فقط، رضائي (وقد يكون إذعاناً)، ملزم للطرفين، معاوضة، محدد، مستمر مؤقت (الزمن عنصر جوهري)، ناقل للملكية، تجاري، ومستحدث.\n• ما ينفرد به: (1) غياب المبيع عن مجلس العقد والاكتفاء برؤية متقدمة أو وصف أو نموذج، (2) تأجيل الثمن كله حتى استلام المبيع كاملاً أو تقسيمه حسب دفعات التسليم."}, {"id": "e38", "type": "essay", "cat": "t5", "q": "وضّح الفرق بين عقد التوريد وكل من: عقد السلم، وعقد الاستصناع، وبيع الاستجرار.", "model": "• الفرق عن السلم: السلم يُشترط فيه قبض الثمن في مجلس العقد وقد يرد على المنافع، أما التوريد فالغالب فيه تأجيل الثمن ويرد على المنقولات فقط.\n• الفرق عن الاستصناع: الاستصناع خاص بما يتطلب صناعة ويرد على العقار والمنقول، أما التوريد فيرد على المنقولات فقط سواء تطلبت صناعة أم لا.\n• الفرق عن الاستجرار: الاستجرار على سلعة حاضرة مرئية تُؤخذ شيئاً فشيئاً بانتظام، أما التوريد فعلى موصوف في الذمة أو غائب بدفعة واحدة أو دفعات."}, {"id": "e39", "type": "essay", "cat": "t5", "q": "عرّف التوريد من الباطن، واذكر ضوابط جوازه الثلاثة والفرق بينه وبين التنازل عن العقد.", "model": "• تعريفه: أن يتقبل مورد ثانٍ من المورد الأصلي تنفيذ عقد التوريد أو بعضه بعقد مستقل معه.\n• ضوابط جوازه: (1) ألا يشترط المستورد أن يورد المورد الأول بنفسه، (2) ألا يختلف العمل باختلاف الموردين، (3) ألا يكون صورياً تحايلاً على الربا وأن يبقى المورد الأول مسؤولاً أمام المستورد الأصلي.\n• الفرق عن التنازل عن العقد: في التوريد من الباطن يبقى المورد الأول مسؤولاً ولا علاقة مباشرة بين المستورد والمورد الثاني؛ أما في التنازل فيخرج المتنازل نهائياً وتنشأ علاقة مباشرة بين المالك الأصلي والمتنازل له."}, {"id": "e40", "type": "essay", "cat": "t5", "q": "اذكر أسباب انتهاء عقد التوريد الستة، وبيّن حكم موت أحد المتعاقدين فيه.", "model": "• أسباب الانتهاء: (1) تمام العقد ووفاء الطرفين، (2) انتهاء مدته المحددة، (3) الإقالة (تصح ولو قبل القبض)، (4) هلاك المعقود عليه بآفة سماوية قبل التمكين من القبض، (5) مخالفة المواصفات والشروط أو ظهور عيب مؤثر لم يُصلح.\n• حكم الموت (السبب السادس): لا يرد على الشخصيات الاعتبارية؛ وفي الفرد الطبيعي لا يبطل العقد بموت البائع أو المشتري لأنه عقد معاوضة لازم كالبيع، بل يقوم ورثته مقامه في الحقوق والالتزامات اتفاقاً."}];
+  const CAT_LABELS = {
+    t1: 'البطاقات الائتمانية',
+    t2: 'الشرط الجزائي',
+    t3: 'الإجارة المنتهية بالتمليك',
+    t4: 'أحكام المناقصات',
+    t5: 'عقد التوريد'
+  };
+
+  const tabSummaryBtn = document.getElementById('tabSummaryBtn');
+  const tabQuizBtn = document.getElementById('tabQuizBtn');
+  const summaryView = document.getElementById('summaryView');
+  const quizView = document.getElementById('quizView');
+
+  function setMainTab(tab) {
+    const isSummary = tab === 'summary';
+    summaryView.classList.toggle('hidden', !isSummary);
+    quizView.classList.toggle('hidden', isSummary);
+    tabSummaryBtn.classList.toggle('active', isSummary);
+    tabQuizBtn.classList.toggle('active', !isSummary);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  tabSummaryBtn.addEventListener('click', () => setMainTab('summary'));
+  tabQuizBtn.addEventListener('click', () => setMainTab('quiz'));
+
+  const STUDY_KEY = 'muamalat_studied_v1';
+  let studied = {};
+  try {
+    const raw = localStorage.getItem(STUDY_KEY);
+    if (raw) studied = JSON.parse(raw) || {};
+  } catch (e) {}
+
+  const cards = Array.from(document.querySelectorAll('.chapter-card'));
+  const progressBar = document.getElementById('progressBar');
+  const progressText = document.getElementById('progressText');
+
+  function updateProgressUI() {
+    const total = cards.length;
+    let doneCount = 0;
+    cards.forEach(card => {
+      const id = card.getAttribute('data-id');
+      const isDone = Boolean(studied[id]);
+      if (isDone) doneCount++;
+      card.classList.toggle('studied', isDone);
+      const btn = card.querySelector('[data-study="' + id + '"]');
+      if (btn) {
+        btn.classList.toggle('done', isDone);
+        btn.textContent = isDone ? 'تمت المذاكرة ✓' : 'تمت المذاكرة';
+      }
+    });
+    const pct = total ? Math.round((doneCount / total) * 100) : 0;
+    progressBar.style.width = pct + '%';
+    progressText.textContent = doneCount + ' / ' + total + ' وحدة (' + pct + '%)';
+  }
+
+  function setCardOpen(id, open) {
+    const body = document.querySelector('[data-body="' + id + '"]');
+    const chev = document.querySelector('[data-chevron="' + id + '"]');
+    if (body) body.classList.toggle('hidden', !open);
+    if (chev) chev.classList.toggle('rotated', open);
+  }
+
+  cards.forEach(card => {
+    const id = card.getAttribute('data-id');
+    const body = card.querySelector('[data-body="' + id + '"]');
+    const chev = card.querySelector('[data-chevron="' + id + '"]');
+    if (body && chev && !body.classList.contains('hidden')) chev.classList.add('rotated');
+  });
+
+  document.getElementById('chaptersList').addEventListener('click', (e) => {
+    const studyBtn = e.target.closest('[data-study]');
+    if (studyBtn) {
+      e.stopPropagation();
+      const id = studyBtn.getAttribute('data-study');
+      studied[id] = !studied[id];
+      try { localStorage.setItem(STUDY_KEY, JSON.stringify(studied)); } catch (err) {}
+      updateProgressUI();
+      return;
+    }
+    const header = e.target.closest('[data-toggle]');
+    if (header) {
+      const id = header.getAttribute('data-toggle');
+      const body = document.querySelector('[data-body="' + id + '"]');
+      if (body) setCardOpen(id, body.classList.contains('hidden'));
+    }
+  });
+
+  document.getElementById('expandAllBtn').addEventListener('click', () => {
+    cards.forEach(c => setCardOpen(c.getAttribute('data-id'), true));
+  });
+
+  document.getElementById('collapseAllBtn').addEventListener('click', () => {
+    cards.forEach(c => setCardOpen(c.getAttribute('data-id'), false));
+  });
+
+  let activeGroup = 'all';
+  const searchInput = document.getElementById('searchInput');
+  const emptySearchMsg = document.getElementById('emptySearchMsg');
+  const groupBtns = Array.from(document.querySelectorAll('#groupFilters [data-group]'));
+
+  function filterChapters() {
+    const q = (searchInput.value || '').trim().toLowerCase();
+    let visible = 0;
+    cards.forEach(card => {
+      const grp = card.getAttribute('data-group');
+      const matchesGroup = activeGroup === 'all' || grp === activeGroup;
+      const matchesQuery = !q || card.textContent.toLowerCase().includes(q);
+      const show = matchesGroup && matchesQuery;
+      card.classList.toggle('hidden', !show);
+      if (show) {
+        visible++;
+        if (q) setCardOpen(card.getAttribute('data-id'), true);
+      }
+    });
+    emptySearchMsg.classList.toggle('hidden', visible > 0);
+  }
+
+  searchInput.addEventListener('input', filterChapters);
+
+  groupBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeGroup = btn.getAttribute('data-group');
+      groupBtns.forEach(b => b.classList.toggle('active', b === btn));
+      filterChapters();
+    });
+  });
+
+  let activeQType = 'all';
+  let activeQCat = 'all';
+  let answered = {};
+  let openEssays = {};
+  let allEssaysOpen = false;
+
+  const quizContainer = document.getElementById('quizContainer');
+  const scoreCorrectEl = document.getElementById('scoreCorrect');
+  const scoreWrongEl = document.getElementById('scoreWrong');
+  const scoreAnsweredEl = document.getElementById('scoreAnswered');
+  const scorePctEl = document.getElementById('scorePct');
+  const toggleAllEssaysBtn = document.getElementById('toggleAllEssaysBtn');
+
+  function updateScoreUI() {
+    const totalMcqs = QUESTIONS.filter(q => q.type === 'mcq').length;
+    let correct = 0;
+    let wrong = 0;
+    Object.keys(answered).forEach(qid => {
+      const qObj = QUESTIONS.find(x => x.id === qid);
+      if (!qObj) return;
+      if (answered[qid] === qObj.ans) correct++;
+      else wrong++;
+    });
+    const done = correct + wrong;
+    const pct = done ? Math.round((correct / done) * 100) : 0;
+    scoreCorrectEl.textContent = String(correct);
+    scoreWrongEl.textContent = String(wrong);
+    scoreAnsweredEl.textContent = done + ' / ' + totalMcqs;
+    scorePctEl.textContent = pct + '%';
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function renderQuiz() {
+    const filtered = QUESTIONS.filter(q => {
+      const okType = activeQType === 'all' || q.type === activeQType;
+      const okCat = activeQCat === 'all' || q.cat === activeQCat;
+      return okType && okCat;
+    });
+
+    const letters = ['أ', 'ب', 'ج', 'د'];
+    let html = '';
+
+    filtered.forEach((q, idx) => {
+      const num = idx + 1;
+      const catLabel = CAT_LABELS[q.cat] || '';
+      const badgeCls = q.type === 'mcq'
+        ? 'bg-indigo-100 text-indigo-900 dark:bg-indigo-900/60 dark:text-indigo-200'
+        : 'bg-amber-100 text-amber-900 dark:bg-amber-900/60 dark:text-amber-200';
+      const typeLabel = q.type === 'mcq' ? 'اختيار من متعدد' : 'سؤال مقالي';
+
+      if (q.type === 'mcq') {
+        const chosen = answered[q.id];
+        const isAnswered = chosen !== undefined;
+        let optsHtml = '';
+        q.opts.forEach((opt, oi) => {
+          let cls = 'opt-btn';
+          if (isAnswered) {
+            if (oi === q.ans) cls += ' correct';
+            else if (oi === chosen) cls += ' wrong';
+          }
+          optsHtml += '<button type="button" class="' + cls + '" data-qid="' + q.id + '" data-opt="' + oi + '"' + (isAnswered ? ' disabled' : '') + '>' +
+            '<span class="w-7 h-7 rounded-lg bg-black/10 dark:bg-white/10 flex items-center justify-center font-extrabold text-xs shrink-0">' + letters[oi] + '</span>' +
+            '<span>' + escapeHtml(opt) + '</span>' +
+          '</button>';
+        });
+
+        html += '<div class="quiz-card">' +
+          '<div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">' +
+            '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold ' + badgeCls + '">' + typeLabel + ' · ' + num + '</span>' +
+            '<span class="text-xs font-bold opacity-75">' + catLabel + '</span>' +
+          '</div>' +
+          '<p class="text-base sm:text-lg font-extrabold mb-3 leading-relaxed">' + escapeHtml(q.q) + '</p>' +
+          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' + optsHtml + '</div>' +
+          (isAnswered ? '<div class="exp-box"><strong>التوضيح:</strong> ' + escapeHtml(q.exp) + '</div>' : '') +
+        '</div>';
+      } else {
+        const isOpen = allEssaysOpen || Boolean(openEssays[q.id]);
+        html += '<div class="quiz-card">' +
+          '<div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">' +
+            '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold ' + badgeCls + '">' + typeLabel + ' · ' + num + '</span>' +
+            '<span class="text-xs font-bold opacity-75">' + catLabel + '</span>' +
+          '</div>' +
+          '<p class="text-base sm:text-lg font-extrabold mb-3 leading-relaxed">' + escapeHtml(q.q) + '</p>' +
+          '<button type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-600 text-white hover:bg-amber-700 transition" data-essay="' + q.id + '">' +
+            (isOpen ? 'إخفاء الإجابة النموذجية' : 'عرض الإجابة النموذجية') +
+          '</button>' +
+          (isOpen ? '<div class="essay-ans">' + escapeHtml(q.model) + '</div>' : '') +
+        '</div>';
+      }
+    });
+
+    quizContainer.innerHTML = html || '<div class="quiz-card text-center font-bold opacity-80">لا توجد أسئلة في هذا التصنيف.</div>';
+    updateScoreUI();
+  }
+
+  quizContainer.addEventListener('click', (e) => {
+    const optBtn = e.target.closest('[data-qid]');
+    if (optBtn) {
+      const qid = optBtn.getAttribute('data-qid');
+      const oi = parseInt(optBtn.getAttribute('data-opt'), 10);
+      if (answered[qid] === undefined) {
+        answered[qid] = oi;
+        renderQuiz();
+      }
+      return;
+    }
+    const essayBtn = e.target.closest('[data-essay]');
+    if (essayBtn) {
+      const eid = essayBtn.getAttribute('data-essay');
+      if (allEssaysOpen) {
+        allEssaysOpen = false;
+        QUESTIONS.forEach(q => { if (q.type === 'essay') openEssays[q.id] = true; });
+        openEssays[eid] = false;
+        toggleAllEssaysBtn.textContent = 'إظهار كل الإجابات المقالية';
+      } else {
+        openEssays[eid] = !openEssays[eid];
+      }
+      renderQuiz();
+    }
+  });
+
+  const qTypeBtns = Array.from(document.querySelectorAll('#qTypeFilters [data-qtype]'));
+  qTypeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeQType = btn.getAttribute('data-qtype');
+      qTypeBtns.forEach(b => b.classList.toggle('active', b === btn));
+      renderQuiz();
+    });
+  });
+
+  const qCatBtns = Array.from(document.querySelectorAll('#qCatFilters [data-qcat]'));
+  qCatBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeQCat = btn.getAttribute('data-qcat');
+      qCatBtns.forEach(b => b.classList.toggle('active-gold', b === btn));
+      renderQuiz();
+    });
+  });
+
+  toggleAllEssaysBtn.addEventListener('click', () => {
+    allEssaysOpen = !allEssaysOpen;
+    openEssays = {};
+    toggleAllEssaysBtn.textContent = allEssaysOpen ? 'إخفاء كل الإجابات المقالية' : 'إظهار كل الإجابات المقالية';
+    renderQuiz();
+  });
+
+  document.getElementById('resetQuizBtn').addEventListener('click', () => {
+    answered = {};
+    openEssays = {};
+    allEssaysOpen = false;
+    toggleAllEssaysBtn.textContent = 'إظهار كل الإجابات المقالية';
+    renderQuiz();
+  });
+
+  const FONT_KEY = 'muamalat_font_scale_v1';
+  const fontSteps = [0.85, 0.92, 1, 1.12, 1.25, 1.38];
+  let fontScale = 1;
+  try {
+    const savedScale = parseFloat(localStorage.getItem(FONT_KEY));
+    if (savedScale && savedScale >= 0.8 && savedScale <= 1.45) fontScale = savedScale;
+  } catch (e) {}
+
+  const fontIncBtn = document.getElementById('fontIncBtn');
+  const fontDecBtn = document.getElementById('fontDecBtn');
+  const fontResetBtn = document.getElementById('fontResetBtn');
+
+  function applyFontScale() {
+    document.documentElement.style.setProperty('--font-scale', String(fontScale));
+    document.documentElement.style.fontSize = (16.5 * fontScale).toFixed(2) + 'px';
+    if (fontResetBtn) fontResetBtn.textContent = Math.round(fontScale * 100) + '%';
+    try { localStorage.setItem(FONT_KEY, String(fontScale)); } catch (e) {}
+  }
+
+  fontIncBtn.addEventListener('click', () => {
+    const next = fontSteps.find(s => s > fontScale + 0.01);
+    if (next) { fontScale = next; applyFontScale(); }
+  });
+  fontDecBtn.addEventListener('click', () => {
+    const prev = [...fontSteps].reverse().find(s => s < fontScale - 0.01);
+    if (prev) { fontScale = prev; applyFontScale(); }
+  });
+  fontResetBtn.addEventListener('click', () => {
+    fontScale = 1;
+    applyFontScale();
+  });
+  applyFontScale();
+
+  const THEME_KEY = 'muamalat_theme_v1';
+  const themeToggleBtn = document.getElementById('themeToggleBtn');
+  let isDark = false;
+  try {
+    isDark = localStorage.getItem(THEME_KEY) === 'dark';
+  } catch (e) {}
+
+  function applyTheme() {
+    document.documentElement.classList.toggle('dark', isDark);
+    themeToggleBtn.textContent = isDark ? '☀️ نهاري' : '🌙 ليلي';
+    themeToggleBtn.className = isDark
+      ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-slate-950 border border-amber-300 hover:bg-amber-300 transition'
+      : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-amber-300 border border-slate-700 hover:bg-slate-800 transition';
+    try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+  }
+
+  themeToggleBtn.addEventListener('click', () => {
+    isDark = !isDark;
+    applyTheme();
+  });
+  applyTheme();
+
+  updateProgressUI();
+  renderQuiz();
+
+  const hlToggleBtn = document.getElementById('hlToggleBtn');
+  if (hlToggleBtn) {
+    let hlOn = true;
+    try { hlOn = localStorage.getItem('muamalat_hl') !== 'off'; } catch (e) {}
+    const applyHlState = () => {
+      document.documentElement.classList.toggle('no-hl', !hlOn);
+      hlToggleBtn.classList.toggle('hl-btn-active', hlOn);
+      hlToggleBtn.textContent = hlOn ? '🖍️ التظليل: مفعل' : '🖍️ التظليل: متوقف';
+    };
+    applyHlState();
+    hlToggleBtn.addEventListener('click', () => {
+      hlOn = !hlOn;
+      try { localStorage.setItem('muamalat_hl', hlOn ? 'on' : 'off'); } catch (e) {}
+      applyHlState();
+    });
+  }
+})();
+</script>
+</body>
+</html>
